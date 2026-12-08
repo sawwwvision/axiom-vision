@@ -1,0 +1,83 @@
+build/test_admin_v097.js	20s	 "no_errors_ok": true } ALL PASS 
+build/test_app_v100.js	19s	 "app.html_ok": true } ALL PASS 
+build/test_attribution.js	13s	 "no_console_errors": true } ALL PASS 
+build/test_badges.js	6s	 "errs": [] } ALL PASS 
+build/test_beatgrid_v062.js	5s	 "no_console_errors_ok": true } ALL PASS 
+build/test_beds_v028.js	15s	 "no_console_errors": true } ALL PASS 
+build/test_billing_v057.js	34s	 "no_console_errors_ok": true } ALL PASS 
+build/test_cloud_v089.js	40s	 "no_errors_ok": true } ALL PASS 
+build/test_daw_v099.js	33s	 "errs_390_ok": true } ALL PASS 
+build/test_export_gate_v074.js	107s	 "no_page_errors": true } ALL PASS 
+build/test_export_sa_v067.js	12s	{"fixtures":true,"sa":"blackbird","by":"autumn-insects","mode_all_default":true,"startMsg":"WAV録音中。30秒で自動書き出しします。 商用モードが「すべての素材」のため、CC BY-SA の素材も録音に入ります。","start_note":true,"endMsg":"16-bit stereo WAVを書�
+build/test_first_guide_v078.js	11s	{"ja":{"inTile":true,"steps":3,"role":"note","label":"はじめての方へ","btnH":44,"sw":390},"shown_first":true,"in_tile_section":true,"btn44":true,"no_overflow_ja":true,"closed":true,"focus_play":true,"stored":true,"stays_closed":true,"en":"New here?\n\nTap a photo to hear that creature’s rea
+build/test_free_creatures_v063.js	20s	 "no_console_errors_ok": true } ALL PASS 
+build/test_fx.js	60s	 "no_console_errors_ok": true } ALL PASS 
+build/test_geo.js	28s	played autumn-insects-2,minminzemi,autumn-insects,cicada,tokyo-balcony-crickets,hototogisu,brown-eared-bulbul,niiniizemi,tsukutsukuboshi,japanese-bush-warbler,uguisu-yokohama outside filter: [] fields playing 実録音の環境層：虫の合唱（千葉・柏） ＋ 竹林の風と小川・鳥 ＋ 
+build/test_i18n.js	19s	 "no_console_errors": true } ALL PASS 
+build/test_instruments_v096.js	16s	 "no_console_errors_ok": true } ALL PASS 
+build/test_instruments_v097.js	16s	 "no_console_errors_ok": true } ALL PASS 
+build/test_integrate_v072.js	7s	 "no_errors": true } FAIL: i18n_parity 
+build/test_japan_beds.js	16s	 "no_console_errors": true } ALL PASS 
+build/test_legal_v059.js	12s	 "no_console_errors_ok": true } ALL PASS 
+build/test_library_v038.js	58s	 "no_console_errors_ok": true } ALL PASS 
+build/test_library_v079.js	13s	 "no_console_errors": true } ALL PASS 
+build/test_live_longrun_v076.js	45s	{"weights_from_json":true,"counts":{"calm":325,"contour":179,"creature":267,"flow":146,"geometry":83},"no_repeat":true,"zero_weight_absent":true,"heaviest_most":true,"lightest_least":true,"live_rights_nosa":true,"drift":{"maxMembers":4,"maxField":2,"seen":57,"changes":58,"bad":[],"lastSizes":[4,4,4,
+build/test_looper_v088.js	22s	 "no_errors_ok": true } ALL PASS 
+build/test_memory.js	118s	 "no_console_errors": true } ALL PASS 
+build/test_midi.js	18s	 "no_console_errors_ok": true } ALL PASS 
+build/test_midi_v050.js	9s	 "no_console_errors_ok": true } ALL PASS 
+build/test_midi_v060.js	10s	{"ver":"nature as an instrument. · v1.12","version_ok":true,"checkbox_default_off_ok":true,"offSends":0,"nothing_sent_when_off_ok":true,"initial":{"pad":[[144,36,0],[144,37,0],[144,38,0],[176,20,0]],"synth":[]},"initial_state_ok":true,"not_to_other_output_ok":true,"no_cont_sends_ok":true,"saved_out
+build/test_mixer.js	21s	 "no_console_errors_ok": true } ALL PASS 
+build/test_mixer_cfx.js	39s	 "no_console_errors_ok": true } ALL PASS 
+build/test_mobile_inputs_v068.js	8s	{"390ja":{"n":22,"sw":390,"minFs":16,"geoH":[44,44,44,44,44],"small":[]},"390ja_found":true,"390ja_no_overflow":true,"390ja_font16":true,"390ja_geo_found":true,"390ja_geo_tall":true,"390en":{"n":22,"sw":390,"minFs":16,"geoH":[44,44,44,44,44],"small":[]},"390en_found":true,"390en_no_overflow":true,"3
+build/test_names_b_v072.js	2s	{"withJa":["cicada","higurashi","niiniizemi","tsukutsukuboshi","minminzemi","japanese-bush-warbler","hototogisu","kajika-frog","brown-eared-bulbul","locust","sparrow","swallow","uguisu-yokohama"],"ja_only_with_source":true,"ja_set_exact":true,"ja_matches_jp":true,"source_latin":true,"latin_check_fie
+build/test_names_birds_v073.js	4s	{"rows_exist":true,"ja_only_with_source":true,"ja_values":true,"source_is_osj7":true,"osj8_unverified_noted":true,"source_latin":true,"uguisu_cettia":true,"gbif_accepted":true,"app":[{"id":"japanese-bush-warbler","jp":"ウグイス","latin":"Horornis diphone"},{"id":"uguisu-yokohama","jp":"ウグイ
+build/test_names_frog_v074.js	4s	{"rows_exist":true,"ja_only_with_source":true,"kajika_ja":true,"kajika_source":true,"hsj_unverified_noted":true,"range_not_location":true,"gbif_kajika":true,"gbif_locust":true,"locust_no_ja":true,"app":[{"id":"kajika-frog","jp":"カジカガエル","latin":"Buergeria buergeri"},{"id":"locust","jp":"
+build/test_names_locust_v077.js	3s	{"row_exists":true,"ja_only_with_source":true,"locust_ja":true,"source":true,"corroboration":true,"not_standard_list_noted":true,"region_not_location":true,"author_from_gbif":true,"gbif":true,"app":{"jp":"トノサマバッタ","latin":"Locusta migratoria"},"app_matches_ledger":true,"no_overflow_ja"
+build/test_net_v053.js	46s	 "no_console_errors_ok": true } ALL PASS 
+build/test_parity.js	0s	SKIP: v0.23 の旧版が無いため比較を飛ばした 
+build/test_pedal_loud_v094.js	15s	 "no_errors_ok": true } ALL PASS 
+build/test_pedals_v097.js	48s	 "no_errors_ok": true } ALL PASS 
+build/test_preset_layers_v052.js	6s	 "no_console_errors_ok": true } ALL PASS 
+build/test_preset_m5.js	15s	 "no_console_errors_ok": true } ALL PASS 
+build/test_preset_rights.js	9s	 "errs": [] } ALL PASS 
+build/test_preview_b5.js	14s	{"badgePlay":"● LIVE","autonomous_on":true,"label":"▶ クロウタドリ","preview_button_found":true,"s1":{"paused":false,"t":1.445095,"src":"http://localhost:8765/audio-ecosystem-sounds-1/audio/lite/blackbird.mp3","status":"クロウタドリ · 軽量 1.3 / 31秒"},"s2":{"paused":false,"t":4.
+build/test_proof_sheet_v102.js	5s	 "no_console_errors_ok": true } ALL PASS 
+build/test_provenance_v101.js	9s	 "no_console_errors_ok": true } ALL PASS 
+build/test_recbuy_v084.js	31s	 "no_page_errors": true } ALL PASS 
+build/test_recordist_v090.js	20s	 "no_errors_ok": true } ALL PASS 
+build/test_reel.js	23s	 "errs": [] } ALL PASS 
+build/test_reel_bg_v065.js	15s	{"tickKind":"worker","tick_worker":true,"visible":{"frames":98,"tickFrames":0,"hiddenSec":0},"visible_frames":true,"visible_no_tick_draw":true,"visible_no_hidden":true,"visible_no_msg":true,"hiddenDrawn":63,"hidden_keeps_drawing":true,"hidden_tick_frames":true,"status_updates":true,"restored_visible
+build/test_reel_endcredits_v066.js	22s	{"toggle_on":true,"not_early":true,"e1":{"endSec":2,"endFrames":50,"endLines":["秋の虫の合唱（スズムシ等） / Autumn insect chorus (bell cricket etc.)","\"Suzumushi 06z3286.ogg\" — Cory / ISAKA Yoji · CC BY 2.1 JP"],"endCut":0},"end_sec":true,"frames":true,"used":true,"by_line":true,"
+build/test_reel_motion.js	22s	 "no_console_errors_ok": true } ALL PASS 
+build/test_reel_nature_v048.js	19s	 "no_console_errors_ok": true } ALL PASS 
+build/test_reel_pop_v047.js	17s	 "no_console_errors_ok": true } ALL PASS 
+build/test_reel_time_v065b.js	12s	{"nature":{"nan":[],"recN":140,"first":"● 00:00","last":"● 00:02"},"nature_style":true,"nature_no_nan":true,"nature_rec_drawn":true,"nature_rec_range":true,"pop":{"nan":[],"recN":161,"first":"● 00:00","last":"● 00:02"},"pop_style":true,"pop_no_nan":true,"pop_rec_drawn":true,"pop_rec_range":t
+build/test_review_v082.js	9s	 "no_console_errors": true } ALL PASS 
+build/test_rights.js	43s	 "no_console_errors": true } ALL PASS 
+build/test_sampler.js	20s	 "no_console_errors_ok": true } ALL PASS 
+build/test_sampler_v054.js	12s	 "no_console_errors_ok": true } ALL PASS 
+build/test_sampler_v056.js	96s	 "no_console_errors_ok": true } ALL PASS 
+build/test_scenes_v059.js	4s	 "no_console_errors_ok": true } ALL PASS 
+build/test_semi_v069.js	20s	 "no_page_errors": true } ALL PASS 
+build/test_shapes_v105.js	38s	 "no_errors_ok": true } ALL PASS 
+build/test_share_v086.js	26s	 "no_page_errors": true } ALL PASS 
+build/test_studio_v043.js	48s	 "no_console_errors_ok": true } ALL PASS 
+build/test_synth_off_v051.js	15s	 "no_console_errors_ok": true } ALL PASS 
+build/test_terms_v106.js	9s	 "no_console_errors_ok": true } ALL PASS 
+build/test_tiers_v104.js	17s	 "errs": true } ALL PASS 
+build/test_touch_targets_v075.js	8s	{"390ja":{"summaries":35,"checkboxes":13,"labels":13,"sw":390,"small":[]},"390ja_found":true,"390ja_no_overflow":true,"390ja_summary44":true,"390ja_checkbox22":true,"390ja_label44":true,"390en":{"summaries":35,"checkboxes":13,"labels":13,"sw":390,"small":[]},"390en_found":true,"390en_no_overflow":tr
+build/test_tune_v099.js	82s	 "no_console_errors_ok": true } FAIL: rate 
+build/test_tuning_samples_v071.js	18s	{"default_off":true,"off_semitone":true,"harpOff":[100,-200,-100,0],"harp_off_semitone":true,"on_state":true,"on_a4":true,"harpOn":[56.5,-345.45,-29.81,-29.81],"harp_on_retuned":true,"legacyErr":2.220446049250313e-16,"legacy_same":true,"code_paths":true,"persist":true,"preset":true,"creditLine":"音
+build/test_tuning_v070.js	13s	{"def":{"ref":432,"system":"ji5","samples":false},"default_432_ji5":true,"ui_default":true,"calc":{"c3":128.43436842029388,"hz":[128.43436842029388,160.54296052536733,192.65155263044082,240.81444078805103,288.9773289456612],"ratios":[1,1.25,1.5,1.875,2.25],"a4":428.1145614009796},"tonic_c3":true,"cm
+build/test_ui_v045.js	23s	 "no_console_errors_ok": true } ALL PASS 
+build/test_ui_v067.js	13s	 "no_console_errors": true } ALL PASS 
+build/test_v024.js	28s	 },  "errs": [] } 
+build/test_v033.js	43s	 "no_console_errors": true } ALL PASS 
+build/test_v049.js	20s	 "no_console_errors_ok": true } ALL PASS 
+build/test_v055.js	13s	 "no_console_errors_ok": true } ALL PASS 
+build/test_v058.js	22s	 "no_console_errors_ok": true } ALL PASS 
+build/test_video_import_v083.js	16s	 "no_page_errors": true } ALL PASS 
+build/test_visual_v066.js	39s	 "out": "/tmp/ae_visual_test_26831" } ALL PASS 
+build/test_voices_v093.js	23s	 "no_errors_ok": true } ALL PASS 
+DONE

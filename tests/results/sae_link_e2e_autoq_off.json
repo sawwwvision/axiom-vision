@@ -1,0 +1,452 @@
+{
+ "btnVisible": true,
+ "connectToLiveMs": 4354,
+ "visionUrl": "http://127.0.0.1:8799/index.html",
+ "autoQuality": false,
+ "playing": {
+  "source": "SAE",
+  "live": true,
+  "synth": true,
+  "filled": 48,
+  "pcmFrames": 0,
+  "synthFrames": true,
+  "state": "CONNECTED",
+  "ui": "SAE · 接続中 · Master · SYNTH WAVE",
+  "help": "",
+  "credit": "♪ ウグイス（横浜・街なか） · warukunai · CC0 1.0 ／ ミソサザイ（さえずり） · Sacha.Julien · CC0 1.0 ／ ウタツグミ · Artemis_R_Swann · CC0 1.0 ／ ナイチンゲール（ロシア北西部・種名記載なし） · smand · CC0 1.0",
+  "features": {
+   "rms": 0.02521679364144802,
+   "centroidHz": 636.7243041992188,
+   "sampleRate": 44100
+  },
+  "engine": {
+   "lo": 0.672704493830682,
+   "mi": 0.4787321196712587,
+   "hi": 0.13120467971005983,
+   "energy": 0.020295110508099484,
+   "onset": 0.004198101610417782
+  },
+  "specMax": 204,
+  "frames": 54,
+  "fps": 3,
+  "gpuScale": 1,
+  "internal": [
+   720,
+   1280
+  ],
+  "gpu": true,
+  "latencyMs": {
+   "n": 870,
+   "p50": 287.7880859375,
+   "p95": 430.387939453125,
+   "p99": 472.85498046875,
+   "max": 484.465087890625
+  },
+  "jitterMs": 9.88729820994295,
+  "counters": {
+   "frames": 1694,
+   "bytes": 357536,
+   "invalid": 0,
+   "stale": 0,
+   "wrongSession": 0,
+   "events": 0,
+   "reconnects": 0,
+   "gaps": 0,
+   "creditsSent": 1694
+  },
+  "rejected": [
+   {
+    "stream": "pcm",
+    "reason": "pcm_not_permitted"
+   }
+  ],
+  "permissions": {
+   "feature": true,
+   "spectrum": true,
+   "pcm": false,
+   "pcmExp": 0,
+   "events": true,
+   "metadata": true,
+   "channels": [
+    65535,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxRateHz": 120,
+   "videoExport": true,
+   "audioExport": false
+  },
+  "app": "saww-audio-ecosystem",
+  "channels": [
+   {
+    "id": 65535,
+    "label": "master",
+    "includesReverb": true,
+    "position": "post-limiter, pre-volume"
+   },
+   {
+    "id": 1,
+    "label": "bio",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 2,
+    "label": "field",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 3,
+    "label": "music",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 4,
+    "label": "sampler",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   }
+  ],
+  "framesDuring8s": 26
+ },
+ "channelField": {
+  "ui": "SAE · 接続中 · 環境音 · SYNTH WAVE",
+  "energy": 0,
+  "f": 0
+ },
+ "stopped": {
+  "source": "SAE",
+  "live": false,
+  "synth": true,
+  "filled": 80,
+  "pcmFrames": 0,
+  "synthFrames": true,
+  "state": "DEGRADED",
+  "ui": "SAE · 音待ち（自律生成で描画中）",
+  "help": "SAE で ▶ を押すと音に反応します",
+  "credit": "saww-audio-ecosystem",
+  "features": {
+   "rms": 0.013908249326050282,
+   "centroidHz": 318.1257019042969,
+   "sampleRate": 44100
+  },
+  "engine": {
+   "lo": 0.33215259715555484,
+   "mi": 0.22114500808962345,
+   "hi": 0.044732752452477535,
+   "energy": 0.39920266926010783,
+   "onset": 0.00003687324916709583
+  },
+  "specMax": 92,
+  "frames": 102,
+  "fps": 3,
+  "gpuScale": 1,
+  "internal": [
+   720,
+   1280
+  ],
+  "gpu": true,
+  "latencyMs": {
+   "n": 1706,
+   "p50": 289.22900390625,
+   "p95": 467.382080078125,
+   "p99": 572.23583984375,
+   "max": 676.5263671875
+  },
+  "jitterMs": 17.86129438320866,
+  "counters": {
+   "frames": 2530,
+   "bytes": 530720,
+   "invalid": 0,
+   "stale": 0,
+   "wrongSession": 0,
+   "events": 7,
+   "reconnects": 0,
+   "gaps": 0,
+   "creditsSent": 2530
+  },
+  "rejected": [
+   {
+    "stream": "pcm",
+    "reason": "pcm_not_permitted"
+   }
+  ],
+  "permissions": {
+   "feature": true,
+   "spectrum": true,
+   "pcm": false,
+   "pcmExp": 0,
+   "events": true,
+   "metadata": true,
+   "channels": [
+    65535,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxRateHz": 120,
+   "videoExport": true,
+   "audioExport": false
+  },
+  "app": "saww-audio-ecosystem",
+  "channels": [
+   {
+    "id": 65535,
+    "label": "master",
+    "includesReverb": true,
+    "position": "post-limiter, pre-volume"
+   },
+   {
+    "id": 1,
+    "label": "bio",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 2,
+    "label": "field",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 3,
+    "label": "music",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 4,
+    "label": "sampler",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   }
+  ],
+  "framesDuring2s": 7
+ },
+ "resumed": {
+  "source": "SAE",
+  "live": true,
+  "synth": true,
+  "filled": 94,
+  "pcmFrames": 0,
+  "synthFrames": true,
+  "state": "CONNECTED",
+  "ui": "SAE · 接続中 · Master · SYNTH WAVE",
+  "help": "",
+  "credit": "saww-audio-ecosystem",
+  "features": {
+   "rms": 0.02397111803293228,
+   "centroidHz": 419.54986572265625,
+   "sampleRate": 44100
+  },
+  "engine": {
+   "lo": 0.6517212909133938,
+   "mi": 0.4990739516206706,
+   "hi": 0.09690902690078877,
+   "energy": 0.027209016357662045,
+   "onset": 0.001567389162169919
+  },
+  "specMax": 202,
+  "frames": 119,
+  "fps": 3,
+  "gpuScale": 1,
+  "internal": [
+   720,
+   1280
+  ],
+  "gpu": true,
+  "latencyMs": {
+   "n": 2159,
+   "p50": 337.876953125,
+   "p95": 7632.430908203125,
+   "p99": 7985.72900390625,
+   "max": 8113.916259765625
+  },
+  "jitterMs": 10.091346476159389,
+  "counters": {
+   "frames": 2983,
+   "bytes": 623312,
+   "invalid": 0,
+   "stale": 0,
+   "wrongSession": 0,
+   "events": 12,
+   "reconnects": 0,
+   "gaps": 0,
+   "creditsSent": 2983
+  },
+  "rejected": [
+   {
+    "stream": "pcm",
+    "reason": "pcm_not_permitted"
+   }
+  ],
+  "permissions": {
+   "feature": true,
+   "spectrum": true,
+   "pcm": false,
+   "pcmExp": 0,
+   "events": true,
+   "metadata": true,
+   "channels": [
+    65535,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxRateHz": 120,
+   "videoExport": true,
+   "audioExport": false
+  },
+  "app": "saww-audio-ecosystem",
+  "channels": [
+   {
+    "id": 65535,
+    "label": "master",
+    "includesReverb": true,
+    "position": "post-limiter, pre-volume"
+   },
+   {
+    "id": 1,
+    "label": "bio",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 2,
+    "label": "field",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 3,
+    "label": "music",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 4,
+    "label": "sampler",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   }
+  ]
+ },
+ "closed": {
+  "source": "SAE",
+  "live": false,
+  "synth": true,
+  "filled": 95,
+  "pcmFrames": 0,
+  "synthFrames": true,
+  "state": "DISCONNECTED",
+  "ui": "SAE · 未接続（自律生成で描画中）",
+  "help": "SAE の「◎ 映像」から開くと自動で接続します",
+  "credit": "saww-audio-ecosystem",
+  "features": {
+   "rms": 0.020680498331785202,
+   "centroidHz": 397.4045104980469,
+   "sampleRate": 44100
+  },
+  "engine": {
+   "lo": 0.3092126920859601,
+   "mi": 0.21979834730338743,
+   "hi": 0.04453054110688635,
+   "energy": 0.3995226197250508,
+   "onset": 7.115935787299435e-8
+  },
+  "specMax": 82,
+  "frames": 144,
+  "fps": 3,
+  "gpuScale": 1,
+  "internal": [
+   720,
+   1280
+  ],
+  "gpu": true,
+  "latencyMs": {
+   "n": 2194,
+   "p50": 339.64306640625,
+   "p95": 7611.6337890625,
+   "p99": 7985.72900390625,
+   "max": 8113.916259765625
+  },
+  "jitterMs": 10.185936335498317,
+  "counters": {
+   "frames": 3018,
+   "bytes": 630752,
+   "invalid": 0,
+   "stale": 0,
+   "wrongSession": 0,
+   "events": 12,
+   "reconnects": 1,
+   "gaps": 0,
+   "creditsSent": 3018
+  },
+  "rejected": [
+   {
+    "stream": "pcm",
+    "reason": "pcm_not_permitted"
+   }
+  ],
+  "permissions": {
+   "feature": true,
+   "spectrum": true,
+   "pcm": false,
+   "pcmExp": 0,
+   "events": true,
+   "metadata": true,
+   "channels": [
+    65535,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxRateHz": 120,
+   "videoExport": true,
+   "audioExport": false
+  },
+  "app": "saww-audio-ecosystem",
+  "channels": [
+   {
+    "id": 65535,
+    "label": "master",
+    "includesReverb": true,
+    "position": "post-limiter, pre-volume"
+   },
+   {
+    "id": 1,
+    "label": "bio",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 2,
+    "label": "field",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 3,
+    "label": "music",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   },
+   {
+    "id": 4,
+    "label": "sampler",
+    "includesReverb": false,
+    "position": "channel post-fader (dry lane)"
+   }
+  ],
+  "framesDuring2s": 6
+ },
+ "errors": [],
+ "pass": true
+}

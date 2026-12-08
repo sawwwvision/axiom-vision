@@ -1,0 +1,40 @@
+# 試験の記録（2026-12-08、2.2.0-dev）
+
+環境：Linux のクラウド環境、ヘッドレス Google Chrome＋Playwright 1.63。GPU＝SwiftShader（ソフトウェアの WebGL2、物理 GPU ではない）、CPU＝WebGL 無効。fps・遅延の絶対値は物理 GPU の Mac とは大きく違う。
+配信：AXIOM VISION `http://127.0.0.1:8799/`、SAE（作業ブランチ `axiom-link/v2-hook`）`http://localhost:8765/`、sound archeology（公開版のコピー）`http://localhost:8766/` ＝すべて別オリジン。
+
+凡例：✅ 実施・合格 ／ ⚠️ 実施・条件つき ／ ❌ 未実施
+
+## AXIOM VISION
+| 試験 | 結果 | 記録 |
+|---|---|---|
+| 原本 v2.1 の起動（GPU / CPU） | ✅ WebGL2・float フレームバッファ・シェーダーとも成功（ChatGPT 期は WebGL2 が使えず未確認だった） | `engines_*_v2.1_original.json` |
+| 23 エンジンの単独描画（v2.1 原本・2.1.1・2.2.0-dev、GPU / CPU） | ✅ すべて描画・JS エラー 0 | `tests/engines.cjs`、`engines_*.json`、`engines_gpu_v2.1_sheet.png` |
+| 正本の再現（原本＋m01〜m04 → index.html がバイト一致） | ✅ | `tools/migrate/build.sh` |
+| SAE → AXIOM VISION（別オリジン）：「◎ 映像」1 回で接続・描画 | ✅ 約 5 秒で音に反応開始（窓の読み込み・シェーダーの準備を含む） | `tests/sae_link_e2e.cjs`、`sae_link_e2e.json`、`vision_sae_playing.png` |
+| SAE 停止 → 自律生成で描画継続・案内表示 → 再生で復帰 | ✅ DEGRADED→CONNECTED、停止中も描画継続 | 同上 |
+| SAE を閉じる → 未接続の案内（「SAE が閉じられました」）・描画継続 | ✅ | 同上、`vision_sae_closed.png` |
+| 個別チャンネル（環境音）の選択 | ⚠️ 切り替えは動作。この環境では SAE の環境音チャンネルが無音（rms 0）で、値の確認は master のみ | 同上 |
+| PCM の権限：SAE で書き出し権限が無い時は拒否され、合成波形（SYNTH WAVE）で描く | ✅ `pcm_not_permitted` | 同上 |
+| SAE → 映像の遅延 | ⚠️ P50 192 ms・P95 324 ms（AUTO QUALITY オン）／P50 288 ms・P95 430 ms（オフ）。描画 3〜5 fps でメインスレッドが詰まるため。物理 GPU で要再測定 | `sae_link_e2e*.json` |
+| スペクトル換算の校正（同じ音を従来経路と AXIOM LINK 経路で） | ✅ lo/mi/hi/energy の平均の比 1.01 / 0.96 / 1.03 / 0.93 | `tests/link_calibration.cjs`、`link_calibration.json` |
+| sound archeology（公開版・未改変＋外から差し込んだ Source Adapter）→ AXIOM VISION | ✅ `saww-sound-archeology` として接続、楽譜の BPM（score）も届く | `tests/archeology_link_e2e.cjs`、`vision_archeology.png` |
+| FLASH GUARD：白黒の点滅を強制し、画面に出る点滅の回数を独立に数える | ✅ 4 Hz：ガードなし 4.5 回/秒 → あり 0.5 回/秒。10 Hz：明暗の振幅 0.101 → 0.035。3 Hz：0 回/秒 | `tests/flash_guard.cjs`、`flash_guard.json` |
+| FLASH GUARD の誤作動（通常の DEMO 映像 12 秒） | ✅ 作動 0 回（ただし CPU 描画・短時間） | 同上 |
+| GPU の AUTO QUALITY | ✅ 縮尺 0.35 まで自動で下がり 3.2→4.6 fps（SwiftShader）。録画中は出力解像度（720×1280）に戻る | `record_smoke.json`、プロファイル |
+| ライブ録画（MediaRecorder、AUDIO FILE、4.5 秒） | ✅ 720×1280 の WebM（VP9＋Opus）334 KB を生成、JS エラー 0 | `tests/record_smoke.cjs`、`record_smoke.json` |
+| オフライン書き出し（render_reels.py、2 秒・24 fps・360×640） | ✅ H.264＋AAC の MP4、48 フレーム（2.1 までは読み込み先の不具合で起動しなかった） | `render_reels_smoke.json` |
+
+## SAE（作業ブランチ `axiom-link/v2-hook`）
+| 試験 | 結果 |
+|---|---|
+| SAE の既存の試験 `build/test_*.js`（音源リポジトリをつないで実行） | ✅ 82 本中 81 本合格・1 本スキップ（test_parity：比較用の v0.23 が無い）。1 回目に test_integrate_v072（英語辞書の一致）が失敗 → フックが `build/src_i18n.js` を更新していなかったのを修正し合格。test_tune_v099 は 1 回目に `rate` で失敗、単独の再実行で合格（他の試験と並行した負荷による時間依存と推定）。記録 `tests/results/sae_suite_v2-hook.tsv` |
+| 出力の差分（タップあり／なしで再生音がビット一致） | 2026-12-06 の `axiom-link/v1-hook` で ✅（576,000 サンプル中 0）。今回のフックの置換は同一で、v2 では再実施していない |
+
+## 未実施（実機・長時間）
+- ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
+- ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器
+- ❌ 5 分・1 時間の実時間連続描画、8 時間の接続
+- ❌ バックグラウンドのタブ・スリープからの復帰
+- ❌ 美的評価（人による）。エンジンの平均輝度などは代理指標
+- ❌ 公開環境（GitHub Pages）での接続（公開先が未作成）
