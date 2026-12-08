@@ -19,11 +19,15 @@ const SAE = process.env.SAE_URL || 'http://localhost:8765/index.html';
   vis.on('pageerror', e => errs.push('VIS ' + e.message));
   await vis.waitForFunction(() => window.axiomLinkInput && window.axiomLinkInput.stats().live, null, { timeout: 20000 });
   R.connectToLiveMs = Date.now() - t0; R.visionUrl = vis.url();
+  // AV_AUTOQ=0 で AUTO QUALITY を切り、出力解像度のまま描く（比較用）
+  R.autoQuality = process.env.AV_AUTOQ !== '0';
+  if (!R.autoQuality) await vis.evaluate(() => { if (perf18.quality) q18.click(); if (typeof gpuScale === 'function') gpuScale(1); });
+  await vis.waitForTimeout(6000); await vis.evaluate(() => { const d = axiomLinkInput.input.r; d.latency.reset ? d.latency.reset() : null; });
   const frames0 = await vis.evaluate(() => matter18.stats().frames);
   await vis.waitForTimeout(8000);
   const snap = () => vis.evaluate(() => { const s = axiomLinkInput.stats(); const i = axiomLinkInput.input; const f = i.features(); const d = s.diagnostics;
     return { source, live: s.live, synth: s.synth, filled: s.filled, pcmFrames: s.pcm, synthFrames: s.synth, state: s.state, ui: document.getElementById('linkstate').textContent, help: document.getElementById('linkhelp').textContent, credit: document.getElementById('linkcredit').textContent,
-      features: { rms: f && f.rms, centroidHz: f && f.centroidHz, sampleRate: f && f.sampleRate }, engine: { lo, mi, hi, energy, onset }, specMax: Math.max(...spec), frames: matter18.stats().frames, fps, gpu: axiomVision.gpu().active,
+      features: { rms: f && f.rms, centroidHz: f && f.centroidHz, sampleRate: f && f.sampleRate }, engine: { lo, mi, hi, energy, onset }, specMax: Math.max(...spec), frames: matter18.stats().frames, fps, gpuScale: matter18.stats().gpuScale, internal: matter18.stats().internal, gpu: axiomVision.gpu().active,
       latencyMs: d && d.latencyMs, jitterMs: d && d.jitterMs, counters: d && d.counters, rejected: d && d.rejected, permissions: d && d.permissions, app: i.metadata && i.metadata.app, channels: i.metadata && i.metadata.channels }; });
   R.playing = await snap(); R.playing.framesDuring8s = R.playing.frames - frames0;
   await vis.screenshot({ path: OUT + '/vision_sae_playing.png' });
@@ -46,7 +50,7 @@ const SAE = process.env.SAE_URL || 'http://localhost:8765/index.html';
   const ok = R.btnVisible && R.playing.live && R.playing.features.rms > 0 && R.playing.energy !== 0 && R.playing.engine.energy > 0 && R.playing.specMax > 0
     && !R.stopped.live && R.stopped.framesDuring2s > 0 && R.resumed.live && !R.closed.live && R.closed.framesDuring2s > 0 && !errs.length;
   R.pass = ok;
-  fs.writeFileSync(OUT + '/sae_link_e2e.json', JSON.stringify(R, null, 1));
+  fs.writeFileSync(OUT + '/sae_link_e2e' + (R.autoQuality ? '' : '_autoq_off') + '.json', JSON.stringify(R, null, 1));
   console.log(JSON.stringify(R, null, 1)); console.log(ok ? 'E2E PASS' : 'E2E FAIL');
   await b.close(); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });

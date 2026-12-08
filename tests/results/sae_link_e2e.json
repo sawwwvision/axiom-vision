@@ -1,52 +1,58 @@
 {
  "btnVisible": true,
- "connectToLiveMs": 5402,
+ "connectToLiveMs": 4316,
  "visionUrl": "http://127.0.0.1:8799/index.html",
+ "autoQuality": true,
  "playing": {
   "source": "SAE",
   "live": true,
   "synth": true,
-  "filled": 27,
+  "filled": 57,
   "pcmFrames": 0,
   "synthFrames": true,
   "state": "CONNECTED",
   "ui": "SAE · 接続中 · Master · SYNTH WAVE",
   "help": "",
-  "credit": "saww-audio-ecosystem",
+  "credit": "♪ ウグイス（横浜・街なか） · warukunai · CC0 1.0 ／ ナイチンゲール（ロシア北西部・種名記載なし） · smand · CC0 1.0 ／ ウタツグミ · Artemis_R_Swann · CC0 1.0 ／ ミソサザイ（さえずり） · Sacha.Julien · CC0 1.0",
   "features": {
-   "rms": 0.016561955213546753,
-   "centroidHz": 483.6506652832031,
+   "rms": 0.019626224413514137,
+   "centroidHz": 331.8475341796875,
    "sampleRate": 44100
   },
   "engine": {
-   "lo": 0.5582858635652848,
-   "mi": 0.37513200180752115,
-   "hi": 0.029531015073607083,
-   "energy": 0.017909088909938118,
-   "onset": 0.0006626061082601372
+   "lo": 0.6795579764151578,
+   "mi": 0.4918824871259687,
+   "hi": 0.15011456078388197,
+   "energy": 0.01598384056218168,
+   "onset": 0.0007905150230160903
   },
-  "specMax": 183,
-  "frames": 33,
+  "specMax": 204,
+  "frames": 63,
   "fps": 3,
+  "gpuScale": 0.35,
+  "internal": [
+   252,
+   448
+  ],
   "gpu": true,
   "latencyMs": {
-   "n": 1055,
-   "p50": 265.26318359375,
-   "p95": 542.926025390625,
-   "p99": 635.207763671875,
-   "max": 658.228271484375
+   "n": 899,
+   "p50": 260.108642578125,
+   "p95": 426.001220703125,
+   "p99": 467.42236328125,
+   "max": 495.661376953125
   },
-  "jitterMs": 9.092356340548585,
+  "jitterMs": 11.29405482902362,
   "counters": {
-   "frames": 1055,
-   "bytes": 224720,
+   "frames": 1880,
+   "bytes": 391520,
    "invalid": 0,
    "stale": 0,
    "wrongSession": 0,
    "events": 0,
    "reconnects": 0,
    "gaps": 0,
-   "creditsSent": 1055
+   "creditsSent": 1880
   },
   "rejected": [
    {
@@ -105,7 +111,7 @@
     "position": "channel post-fader (dry lane)"
    }
   ],
-  "framesDuring8s": 26
+  "framesDuring8s": 27
  },
  "channelField": {
   "ui": "SAE · 接続中 · 環境音 · SYNTH WAVE",
@@ -116,7 +122,7 @@
   "source": "SAE",
   "live": false,
   "synth": true,
-  "filled": 58,
+  "filled": 89,
   "pcmFrames": 0,
   "synthFrames": true,
   "state": "DEGRADED",
@@ -124,39 +130,44 @@
   "help": "SAE で ▶ を押すと音に反応します",
   "credit": "saww-audio-ecosystem",
   "features": {
-   "rms": 0.009343388490378857,
-   "centroidHz": 307.0881042480469,
+   "rms": 0.0126643106341362,
+   "centroidHz": 340.47882080078125,
    "sampleRate": 44100
   },
   "engine": {
-   "lo": 0.3196696926216922,
-   "mi": 0.2194408323036133,
-   "hi": 0.044390561839140245,
-   "energy": 0.3991453989868672,
-   "onset": 0.00005372886612067461
+   "lo": 0.34233603609093843,
+   "mi": 0.21924294083630078,
+   "hi": 0.044294078167761194,
+   "energy": 0.3993154184985783,
+   "onset": 0.00003734924490305419
   },
-  "specMax": 97,
-  "frames": 79,
+  "specMax": 105,
+  "frames": 112,
   "fps": 3,
+  "gpuScale": 0.35,
+  "internal": [
+   252,
+   448
+  ],
   "gpu": true,
   "latencyMs": {
-   "n": 1896,
-   "p50": 298.190673828125,
-   "p95": 517.528076171875,
-   "p99": 621.988525390625,
-   "max": 658.228271484375
+   "n": 1780,
+   "p50": 267.363037109375,
+   "p95": 426.134033203125,
+   "p99": 459.78369140625,
+   "max": 495.661376953125
   },
-  "jitterMs": 17.748230675387127,
+  "jitterMs": 9.060944103154762,
   "counters": {
-   "frames": 1896,
-   "bytes": 399424,
+   "frames": 2761,
+   "bytes": 571984,
    "invalid": 0,
    "stale": 0,
    "wrongSession": 0,
-   "events": 4,
+   "events": 7,
    "reconnects": 0,
    "gaps": 0,
-   "creditsSent": 1896
+   "creditsSent": 2761
   },
   "rejected": [
    {
@@ -221,7 +232,7 @@
   "source": "SAE",
   "live": true,
   "synth": true,
-  "filled": 72,
+  "filled": 106,
   "pcmFrames": 0,
   "synthFrames": true,
   "state": "CONNECTED",
@@ -229,39 +240,44 @@
   "help": "",
   "credit": "saww-audio-ecosystem",
   "features": {
-   "rms": 0.02624744549393654,
-   "centroidHz": 250.5140380859375,
+   "rms": 0.02206609956920147,
+   "centroidHz": 247.4400177001953,
    "sampleRate": 44100
   },
   "engine": {
-   "lo": 0.5841888192330205,
-   "mi": 0.4129746760315551,
-   "hi": 0.05938310537589917,
-   "energy": 0.027233807209872108,
-   "onset": 0.0014696271300243084
+   "lo": 0.6597359909173672,
+   "mi": 0.47846825708912855,
+   "hi": 0.09659276843471953,
+   "energy": 0.027128448569749986,
+   "onset": 0.005708451579972888
   },
-  "specMax": 188,
-  "frames": 95,
+  "specMax": 205,
+  "frames": 133,
   "fps": 3,
+  "gpuScale": 0.35,
+  "internal": [
+   252,
+   448
+  ],
   "gpu": true,
   "latencyMs": {
-   "n": 2371,
-   "p50": 345.277099609375,
-   "p95": 7239.1328125,
-   "p99": 7620.92041015625,
-   "max": 7709.592529296875
+   "n": 2290,
+   "p50": 311.745361328125,
+   "p95": 7650.7041015625,
+   "p99": 7995.124267578125,
+   "max": 8195.7685546875
   },
-  "jitterMs": 11.111558209814493,
+  "jitterMs": 11.866354098810753,
   "counters": {
-   "frames": 2371,
-   "bytes": 499024,
+   "frames": 3271,
+   "bytes": 675824,
    "invalid": 0,
    "stale": 0,
    "wrongSession": 0,
-   "events": 9,
+   "events": 12,
    "reconnects": 0,
    "gaps": 0,
-   "creditsSent": 2371
+   "creditsSent": 3271
   },
   "rejected": [
    {
@@ -325,47 +341,52 @@
   "source": "SAE",
   "live": false,
   "synth": true,
-  "filled": 74,
+  "filled": 107,
   "pcmFrames": 0,
   "synthFrames": true,
   "state": "DISCONNECTED",
   "ui": "SAE · 未接続（自律生成で描画中）",
-  "help": "SAE の「◎ 映像」から開くと自動で接続します",
+  "help": "SAE が閉じられました。SAE を開き直してください",
   "credit": "saww-audio-ecosystem",
   "features": {
-   "rms": 0.018880125135183334,
-   "centroidHz": 293.0862121582031,
+   "rms": 0.02578781545162201,
+   "centroidHz": 282.6014099121094,
    "sampleRate": 44100
   },
   "engine": {
-   "lo": 0.3276279662843338,
-   "mi": 0.2214915859467099,
-   "hi": 0.04485249538791218,
-   "energy": 0.40012201276947484,
-   "onset": 0.0000024418696467456275
+   "lo": 0.3092470323981646,
+   "mi": 0.2193576021908687,
+   "hi": 0.044413531443540426,
+   "energy": 0.39931437277957904,
+   "onset": 9.583505666105738e-10
   },
-  "specMax": 96,
-  "frames": 111,
-  "fps": 1,
+  "specMax": 93,
+  "frames": 172,
+  "fps": 5,
+  "gpuScale": 0.35,
+  "internal": [
+   252,
+   448
+  ],
   "gpu": true,
   "latencyMs": {
-   "n": 2401,
-   "p50": 348.29443359375,
-   "p95": 7239.032958984375,
-   "p99": 7620.92041015625,
-   "max": 7709.592529296875
+   "n": 2315,
+   "p50": 313.535888671875,
+   "p95": 7630.229736328125,
+   "p99": 7995.124267578125,
+   "max": 8195.7685546875
   },
-  "jitterMs": 10.511104225145335,
+  "jitterMs": 9.338037815976968,
   "counters": {
-   "frames": 2401,
-   "bytes": 504944,
+   "frames": 3296,
+   "bytes": 681024,
    "invalid": 0,
    "stale": 0,
    "wrongSession": 0,
-   "events": 9,
+   "events": 12,
    "reconnects": 1,
    "gaps": 0,
-   "creditsSent": 2401
+   "creditsSent": 3296
   },
   "rejected": [
    {
@@ -424,7 +445,7 @@
     "position": "channel post-fader (dry lane)"
    }
   ],
-  "framesDuring2s": 3
+  "framesDuring2s": 9
  },
  "errors": [],
  "pass": true

@@ -1,0 +1,117 @@
+{
+ "errors": [],
+ "normalContent": {
+  "transitions": 0,
+  "engagedMs": 0,
+  "maxPerSec": 0,
+  "engages": 0,
+  "on": true,
+  "engaged": false,
+  "recentTransitions": 0
+ },
+ "strobe": [
+  {
+   "hz": 10,
+   "guard": false,
+   "soften": true,
+   "frames": 242,
+   "flashesPerSecMax": 1.5,
+   "swingAfter1_5s": 0.116,
+   "guardStats": {
+    "transitions": 80,
+    "engagedMs": 0,
+    "maxPerSec": 10.5,
+    "engages": 0,
+    "on": false,
+    "engaged": false,
+    "recentTransitions": 20
+   }
+  },
+  {
+   "hz": 10,
+   "guard": true,
+   "soften": true,
+   "frames": 241,
+   "flashesPerSecMax": 0,
+   "swingAfter1_5s": 0.039,
+   "guardStats": {
+    "transitions": 160,
+    "engagedMs": 0,
+    "maxPerSec": 10.5,
+    "engages": 1,
+    "on": true,
+    "engaged": true,
+    "recentTransitions": 20
+   }
+  },
+  {
+   "hz": 10,
+   "guard": true,
+   "soften": false,
+   "frames": 241,
+   "flashesPerSecMax": 0,
+   "swingAfter1_5s": 0.088,
+   "guardStats": {
+    "transitions": 240,
+    "engagedMs": 0,
+    "maxPerSec": 10.5,
+    "engages": 2,
+    "on": true,
+    "engaged": true,
+    "recentTransitions": 21
+   }
+  },
+  {
+   "hz": 4,
+   "guard": false,
+   "soften": true,
+   "frames": 241,
+   "flashesPerSecMax": 4.5,
+   "swingAfter1_5s": 0.249,
+   "guardStats": {
+    "transitions": 272,
+    "engagedMs": 0,
+    "maxPerSec": 10.5,
+    "engages": 2,
+    "on": false,
+    "engaged": false,
+    "recentTransitions": 9
+   }
+  },
+  {
+   "hz": 4,
+   "guard": true,
+   "soften": true,
+   "frames": 241,
+   "flashesPerSecMax": 0,
+   "swingAfter1_5s": 0.088,
+   "guardStats": {
+    "transitions": 304,
+    "engagedMs": 0,
+    "maxPerSec": 10.5,
+    "engages": 3,
+    "on": true,
+    "engaged": true,
+    "recentTransitions": 9
+   }
+  },
+  {
+   "hz": 3,
+   "guard": true,
+   "soften": true,
+   "frames": 241,
+   "flashesPerSecMax": 0.5,
+   "swingAfter1_5s": 0.097,
+   "guardStats": {
+    "transitions": 328,
+    "engagedMs": 0,
+    "maxPerSec": 10.5,
+    "engages": 4,
+    "on": true,
+    "engaged": true,
+    "recentTransitions": 6
+   }
+  }
+ ],
+ "pass": true
+}

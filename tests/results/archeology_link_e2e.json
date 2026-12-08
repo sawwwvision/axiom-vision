@@ -1,0 +1,30 @@
+{
+ "hookPresent": true,
+ "globals": {
+  "audio": "function",
+  "ctxAudio": "object",
+  "liveRack": "object",
+  "rebuildLiveRack": "function"
+ },
+ "vision": {
+  "state": "CONNECTED",
+  "live": true,
+  "ui": "sound archeology · 接続中 · Master · SYNTH WAVE",
+  "help": "",
+  "app": "saww-sound-archeology",
+  "rms": 0.017302343621850014,
+  "frames": 218,
+  "transport": {
+   "bpm": 60,
+   "bpmSource": "score"
+  },
+  "engine": {
+   "lo": 0.4289211522335407,
+   "mi": 0.5130577458051708,
+   "hi": 0.06883808976008235,
+   "energy": 0.018146451369097087
+  }
+ },
+ "errors": [],
+ "pass": true
+}

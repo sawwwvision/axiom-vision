@@ -1,0 +1,976 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://axiom-link/schema/1.0.json",
+ "title": "AXIOM LINK protocol 1.0",
+ "description": "制御経路の JSON メッセージ・能力（caps）・購読の定義と、データ経路のバイナリフレームの配置。未知のフィールドは許容する（additionalProperties: true）。",
+ "x-protocol": {
+  "name": "axiom-link",
+  "major": 1,
+  "minor": 0
+ },
+ "x-limits": {
+  "maxFrameBytes": 1048576,
+  "maxControlBytes": 65536,
+  "maxChannels": 64,
+  "maxSpectrumBins": 4096,
+  "maxPcmFrames": 8192,
+  "maxFeatureCount": 256,
+  "maxRateHz": 240
+ },
+ "x-binaryFrame": {
+  "endianness": "little",
+  "magic": "0x4B4C5841",
+  "headerBytes": 48,
+  "streams": {
+   "FEATURE": 1,
+   "SPECTRUM": 2,
+   "PCM": 3
+  },
+  "formats": {
+   "F32_FEATURES": 1,
+   "F32_SPECTRUM_DB": 2,
+   "F32_PCM_PLANAR": 3
+  },
+  "flags": {
+   "DISCONTINUITY": 1,
+   "SILENT": 2
+  },
+  "fields": [
+   {
+    "name": "magic",
+    "offset": 0,
+    "type": "u32"
+   },
+   {
+    "name": "major",
+    "offset": 4,
+    "type": "u8"
+   },
+   {
+    "name": "minor",
+    "offset": 5,
+    "type": "u8"
+   },
+   {
+    "name": "stream",
+    "offset": 6,
+    "type": "u8"
+   },
+   {
+    "name": "flags",
+    "offset": 7,
+    "type": "u8"
+   },
+   {
+    "name": "headerBytes",
+    "offset": 8,
+    "type": "u16"
+   },
+   {
+    "name": "channelId",
+    "offset": 10,
+    "type": "u16"
+   },
+   {
+    "name": "sessionId",
+    "offset": 12,
+    "type": "u32"
+   },
+   {
+    "name": "seq",
+    "offset": 16,
+    "type": "u32"
+   },
+   {
+    "name": "sampleRate",
+    "offset": 20,
+    "type": "u32"
+   },
+   {
+    "name": "frame",
+    "offset": 24,
+    "type": "f64"
+   },
+   {
+    "name": "senderMonoMs",
+    "offset": 32,
+    "type": "f64"
+   },
+   {
+    "name": "windowFrames",
+    "offset": 40,
+    "type": "u16"
+   },
+   {
+    "name": "format",
+    "offset": 42,
+    "type": "u8"
+   },
+   {
+    "name": "channels",
+    "offset": 43,
+    "type": "u8"
+   },
+   {
+    "name": "payloadBytes",
+    "offset": 44,
+    "type": "u32"
+   }
+  ],
+  "masterChannelId": 65535,
+  "featureOrder": [
+   "rms",
+   "peak",
+   "bandSub",
+   "bandLow",
+   "bandLowMid",
+   "bandMid",
+   "bandHighMid",
+   "bandPresence",
+   "bandBrilliance",
+   "centroidHz",
+   "flatness",
+   "rolloffHz",
+   "flux",
+   "onset",
+   "stereoCorrelation",
+   "stereoWidth",
+   "bpm",
+   "bpmConfidence",
+   "beatPhase",
+   "bpmWindowSec",
+   "pitchHz",
+   "pitchConfidence",
+   "harmonicity",
+   "analysisWindowSec"
+  ],
+  "featureBandEdgesHz": [
+   20,
+   60,
+   250,
+   500,
+   2000,
+   4000,
+   6000,
+   20000
+  ],
+  "featureUnits": {
+   "levels": "linear amplitude",
+   "centroidHz": "Hz",
+   "rolloffHz": "Hz",
+   "pitchHz": "Hz",
+   "bpm": "BPM",
+   "beatPhase": "0..1",
+   "bpmWindowSec": "s",
+   "analysisWindowSec": "s"
+  },
+  "experimental": [
+   "pitchHz",
+   "pitchConfidence",
+   "harmonicity"
+  ]
+ },
+ "$defs": {
+  "envelope": {
+   "type": "object",
+   "required": [
+    "axl",
+    "type"
+   ],
+   "properties": {
+    "axl": {
+     "const": 1
+    },
+    "v": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$"
+    },
+    "type": {
+     "enum": [
+      "DISCOVER",
+      "OFFER",
+      "HELLO",
+      "WELCOME",
+      "SUBSCRIBE",
+      "SUBSCRIBED",
+      "SNAPSHOT",
+      "EVENT",
+      "METADATA",
+      "CLOCK",
+      "PING",
+      "PONG",
+      "HEARTBEAT",
+      "PERMISSIONS",
+      "ERROR",
+      "BYE",
+      "CREDIT",
+      "RESYNC"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "caps": {
+   "type": "object",
+   "required": [
+    "protocol"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "protocol": {
+     "type": "object",
+     "required": [
+      "major",
+      "minor"
+     ],
+     "properties": {
+      "major": {
+       "type": "integer"
+      },
+      "minor": {
+       "type": "integer"
+      },
+      "minMinor": {
+       "type": "integer"
+      }
+     }
+    },
+    "transports": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "streams": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "feature",
+       "spectrum",
+       "pcm"
+      ]
+     }
+    },
+    "events": {
+     "type": "boolean"
+    },
+    "metadata": {
+     "type": "boolean"
+    },
+    "sampleFormats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "features": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "spectrumBands": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "maxChannels": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 64
+    },
+    "maxRateHz": {
+     "type": "number",
+     "maximum": 240
+    },
+    "device": {
+     "type": "object"
+    }
+   }
+  },
+  "subscription": {
+   "type": "object",
+   "required": [
+    "stream"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "stream": {
+     "enum": [
+      "feature",
+      "spectrum",
+      "pcm"
+     ]
+    },
+    "channels": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     }
+    },
+    "rate": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 240
+    },
+    "bands": {
+     "type": "integer"
+    },
+    "block": {
+     "enum": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    }
+   }
+  },
+  "permissions": {
+   "type": "object",
+   "additionalProperties": true,
+   "properties": {
+    "feature": {
+     "type": "boolean"
+    },
+    "spectrum": {
+     "type": "boolean"
+    },
+    "pcm": {
+     "type": "boolean"
+    },
+    "pcmExp": {
+     "type": "number"
+    },
+    "events": {
+     "type": "boolean"
+    },
+    "metadata": {
+     "type": "boolean"
+    },
+    "channels": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     }
+    },
+    "maxRateHz": {
+     "type": "number"
+    },
+    "videoExport": {
+     "type": "boolean"
+    },
+    "audioExport": {
+     "type": "boolean"
+    }
+   }
+  },
+  "rejection": {
+   "type": "object",
+   "required": [
+    "stream",
+    "reason"
+   ],
+   "properties": {
+    "stream": {
+     "type": "string"
+    },
+    "reason": {
+     "enum": [
+      "unknown_stream",
+      "not_negotiated",
+      "pcm_not_permitted",
+      "pcm_grant_expired",
+      "not_permitted",
+      "channel_not_permitted"
+     ]
+    },
+    "channels": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     }
+    }
+   }
+  },
+  "DISCOVER": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "DISCOVER"
+      },
+      "token": {
+       "type": "string"
+      },
+      "want": {
+       "type": "string"
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "OFFER": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "OFFER"
+      },
+      "role": {
+       "type": "string"
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "HELLO": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "HELLO"
+      },
+      "caps": {
+       "$ref": "#/$defs/caps"
+      },
+      "token": {
+       "type": "string"
+      },
+      "role": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "caps"
+     ]
+    }
+   ]
+  },
+  "WELCOME": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "WELCOME"
+      },
+      "sessionId": {
+       "type": "integer"
+      },
+      "token": {
+       "type": "string"
+      },
+      "tokenExp": {
+       "type": "number"
+      },
+      "agreed": {
+       "$ref": "#/$defs/caps"
+      },
+      "degraded": {
+       "type": "boolean"
+      },
+      "missing": {
+       "type": "array"
+      },
+      "permissions": {
+       "$ref": "#/$defs/permissions"
+      },
+      "caps": {
+       "$ref": "#/$defs/caps"
+      }
+     },
+     "required": [
+      "sessionId",
+      "token",
+      "agreed",
+      "permissions"
+     ]
+    }
+   ]
+  },
+  "SUBSCRIBE": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "SUBSCRIBE"
+      },
+      "streams": {
+       "type": "array",
+       "maxItems": 16,
+       "items": {
+        "$ref": "#/$defs/subscription"
+       }
+      },
+      "id": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "streams"
+     ]
+    }
+   ]
+  },
+  "SUBSCRIBED": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "SUBSCRIBED"
+      },
+      "accepted": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/subscription"
+       }
+      },
+      "rejected": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/rejection"
+       }
+      }
+     },
+     "required": [
+      "accepted"
+     ]
+    }
+   ]
+  },
+  "SNAPSHOT": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "SNAPSHOT"
+      },
+      "rev": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "state": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "rev",
+      "state"
+     ]
+    }
+   ]
+  },
+  "EVENT": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "EVENT"
+      },
+      "rev": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "kind": {
+       "type": "string",
+       "examples": [
+        "source.add",
+        "source.remove",
+        "source.update",
+        "transport.play",
+        "transport.stop",
+        "transport.set",
+        "master.set",
+        "audio.state",
+        "settings.set"
+       ]
+      },
+      "data": {}
+     },
+     "required": [
+      "rev",
+      "kind"
+     ]
+    }
+   ]
+  },
+  "METADATA": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "METADATA"
+      },
+      "rev": {
+       "type": "integer"
+      },
+      "data": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "data"
+     ]
+    }
+   ]
+  },
+  "CLOCK": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "CLOCK"
+      },
+      "frame": {
+       "type": "number"
+      },
+      "sampleRate": {
+       "type": "integer"
+      },
+      "mono": {
+       "type": "number"
+      },
+      "basis": {
+       "enum": [
+        "output",
+        "render"
+       ]
+      },
+      "outputLatency": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "baseLatency": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "frame",
+      "sampleRate",
+      "mono"
+     ]
+    }
+   ]
+  },
+  "PING": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "PING"
+      },
+      "t0": {
+       "type": "number"
+      },
+      "id": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "t0"
+     ]
+    }
+   ]
+  },
+  "PONG": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "PONG"
+      },
+      "t0": {
+       "type": "number"
+      },
+      "t1": {
+       "type": "number"
+      },
+      "t2": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "t0",
+      "t1",
+      "t2"
+     ]
+    }
+   ]
+  },
+  "HEARTBEAT": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "HEARTBEAT"
+      },
+      "t": {
+       "type": "number"
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "PERMISSIONS": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "PERMISSIONS"
+      },
+      "permissions": {
+       "$ref": "#/$defs/permissions"
+      },
+      "accepted": {
+       "type": "array"
+      },
+      "revoked": {
+       "type": "array"
+      }
+     },
+     "required": [
+      "permissions"
+     ]
+    }
+   ]
+  },
+  "RESYNC": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "RESYNC"
+      },
+      "rev": {
+       "type": "integer"
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "ERROR": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "ERROR"
+      },
+      "code": {
+       "type": "string"
+      },
+      "detail": {},
+      "supported": {}
+     },
+     "required": [
+      "code"
+     ]
+    }
+   ]
+  },
+  "BYE": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "BYE"
+      },
+      "reason": {
+       "type": "string",
+       "examples": [
+        "replaced",
+        "source_closed",
+        "sender_dispose",
+        "peer_bye",
+        "incompatible"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "CREDIT": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/envelope"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "const": "CREDIT"
+      },
+      "stream": {
+       "enum": [
+        1,
+        2,
+        3
+       ]
+      },
+      "ack": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "n": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "window": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 64
+      },
+      "buffers": {
+       "type": "array",
+       "description": "転送（transfer）で返す ArrayBuffer"
+      }
+     },
+     "required": [
+      "stream"
+     ]
+    }
+   ]
+  }
+ },
+ "oneOf": [
+  {
+   "$ref": "#/$defs/DISCOVER"
+  },
+  {
+   "$ref": "#/$defs/OFFER"
+  },
+  {
+   "$ref": "#/$defs/HELLO"
+  },
+  {
+   "$ref": "#/$defs/WELCOME"
+  },
+  {
+   "$ref": "#/$defs/SUBSCRIBE"
+  },
+  {
+   "$ref": "#/$defs/SUBSCRIBED"
+  },
+  {
+   "$ref": "#/$defs/SNAPSHOT"
+  },
+  {
+   "$ref": "#/$defs/EVENT"
+  },
+  {
+   "$ref": "#/$defs/METADATA"
+  },
+  {
+   "$ref": "#/$defs/CLOCK"
+  },
+  {
+   "$ref": "#/$defs/PING"
+  },
+  {
+   "$ref": "#/$defs/PONG"
+  },
+  {
+   "$ref": "#/$defs/HEARTBEAT"
+  },
+  {
+   "$ref": "#/$defs/PERMISSIONS"
+  },
+  {
+   "$ref": "#/$defs/ERROR"
+  },
+  {
+   "$ref": "#/$defs/BYE"
+  },
+  {
+   "$ref": "#/$defs/CREDIT"
+  },
+  {
+   "$ref": "#/$defs/RESYNC"
+  }
+ ]
+}

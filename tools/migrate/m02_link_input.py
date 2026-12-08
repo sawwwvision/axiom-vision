@@ -61,16 +61,16 @@ rep('let hz=an?ac.sampleRate/N:48000/N;', 'let hz=an?ac.sampleRate/N:(linkLive?l
 
 LINK = r'''
 /* ===== AXIOM LINK input (m02) ===== */
-const LINK_ORIGINS=['https://sawwaudio.github.io'].concat(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?['http://localhost:8765','http://127.0.0.1:8765']:[]);
+const LINK_ORIGINS=['https://sawwaudio.github.io'].concat(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?['http://localhost:8765','http://127.0.0.1:8765','http://localhost:8766','http://127.0.0.1:8766']:[]);
 const LINK_DB_OFFSET=-9,LINK_CH_NAMES={65535:'Master',1:'生き物',2:'環境音',3:'音楽',4:'サンプラー'};
 const LINK_HELP={no_peer_window:'SAE の「◎ 映像」から開くと自動で接続します',discover_timeout:'SAE が応答しません。SAE を開いたまま「接続」を押してください',peer_closed:'SAE が閉じられました。SAE を開き直してください',gave_up:'接続できませんでした。「接続」でもう一度試します',major_mismatch:'AXIOM LINK の版が合いません。両方のページを再読み込みしてください',replaced:'別の窓が SAE に接続しました。映像の窓を 1 つにしてください',load_failed:'接続用のファイルを読み込めませんでした'};
-let linkIn=null,linkLive=false,linkSR=48000,linkSynth=false,linkLoad=null,linkPh=new Float64Array(8),linkFps=0,linkFpsT=0,linkStats={filled:0,synth:0,pcm:0,autonomous:0};
+let linkIn=null,linkEver=false,linkLive=false,linkSR=48000,linkSynth=false,linkLoad=null,linkPh=new Float64Array(8),linkFps=0,linkFpsT=0,linkStats={filled:0,synth:0,pcm:0,autonomous:0};
 const linkQ=new Float32Array(N),LINK_BANDS=[[40,'bandSub'],[150,'bandLow'],[350,'bandLowMid'],[1000,'bandMid'],[2800,'bandHighMid'],[4900,'bandPresence'],[10000,'bandBrilliance']];
 function linkScript(){if(window.AxiomLinkReceiver)return Promise.resolve();return linkLoad=linkLoad||new Promise((ok,ng)=>{const e=document.createElement('script');e.src='vendor/axiom-link-receiver.js';e.onload=ok;e.onerror=()=>{linkLoad=null;ng(Error('load_failed'))};document.head.appendChild(e)});}
 function linkChannel(){return +$('linkch').value;}
 function linkSubscribe(){const ch=[65535,1,2,3,4];return [{stream:'feature',rate:60,channels:ch},{stream:'spectrum',rate:30,bands:64,channels:ch},{stream:'pcm',channels:[65535]}];}
 async function linkStart(){
- selectedClip=null;let request=++sourceVersion;detach();source='SAE';$('link').classList.add('on');$('linkbar').hidden=false;linkUi();
+ selectedClip=null;let request=++sourceVersion;detach();source='SAE';linkEver=false;$('link').classList.add('on');$('linkbar').hidden=false;linkUi();
  try{await linkScript();}catch(e){if(request===sourceVersion){source='SAE · '+e.message;linkUi(e.message)}return}
  if(request!==sourceVersion)return;
  linkIn=AxiomLinkReceiver.connectToSource({allowedOrigins:LINK_ORIGINS,subscribe:linkSubscribe()});
@@ -91,7 +91,7 @@ function linkFill(dt){
   for(let b=0;b<LINK_BANDS.length;b++){let fc=LINK_BANDS[b][0];if(b===3&&f.pitchConfidence>.5&&f.pitchHz>60)fc=f.pitchHz;const a=amps[b]*norm,om=2*PI*fc/linkSR;if(a<1e-9){linkPh[b]+=om*linkSR*dt;continue;}
    const p0=linkPh[b];for(let i=0;i<N;i++){const ph=p0+om*i;w[i]+=a*Math.sin(ph);linkQ[i]+=a*Math.cos(ph);}linkPh[b]=(p0+om*linkSR*dt)%(2*PI);}
   const c=Math.max(-1,Math.min(1,Number.isFinite(f.stereoCorrelation)?f.stereoCorrelation:1)),q=Math.sqrt(1-c*c);for(let i=0;i<N;i++)r[i]=c*w[i]+q*linkQ[i];stereo=true;}
- linkLive=true;linkStats.filled++;
+ linkLive=true;linkEver=true;linkStats.filled++;
  const now=performance.now();if(now-linkFpsT>1000){if(linkFpsT)try{linkIn.reportRenderFps(fps)}catch(e){}linkFpsT=now;}
  return true;
 }
@@ -100,7 +100,7 @@ function linkUi(err){
  const st=$('linkstate'),help=$('linkhelp'),retry=$('linkretry');if(!st)return;
  if(err){st.textContent='SAE · 未接続';help.textContent=LINK_HELP[err]||err;retry.hidden=false;return}
  if(!linkIn){st.textContent='SAE · 準備中';help.textContent='';retry.hidden=true;return}
- const s=linkIn.state,reason=(linkIn.r&&(linkIn.r.sm.reason||linkIn.r.lastError))||'';
+ const s=linkIn.state;let reason=(linkIn.r&&(linkIn.r.sm.reason||linkIn.r.lastError))||'';if(reason==='no_peer_window'&&linkEver)reason='peer_closed';
  const live=!linkIn.autonomous,app=linkIn.metadata&&linkIn.metadata.app==='saww-sound-archeology'?'sound archeology':'SAE';
  st.textContent=live?`${app} · 接続中 · ${LINK_CH_NAMES[linkChannel()]}${linkSynth?' · SYNTH WAVE':''}`:s==='CONNECTED'||s==='DEGRADED'?`${app} · 音待ち（自律生成で描画中）`:s==='DISCONNECTED'?`${app} · 未接続（自律生成で描画中）`:`${app} · 接続中…`;
  st.style.borderColor=live?'#b4d3ba':'#424c46';help.textContent=live?'':s==='DISCONNECTED'?(LINK_HELP[reason]||reason):s==='CONNECTED'||s==='DEGRADED'?'SAE で ▶ を押すと音に反応します':'';retry.hidden=s!=='DISCONNECTED';
@@ -110,6 +110,7 @@ $('link').onclick=()=>linkStart();$('linkretry').onclick=()=>linkStart();$('link
 if(window.opener||window.parent!==window||/[?&]source=sae\b/.test(location.search))linkStart();
 /* ===== /AXIOM LINK input ===== */
 '''
+rep("if(!src||!an){$('recstatus').textContent=", "if(!src||!an){$('recstatus').textContent=source.startsWith('SAE')?'SAE の音は AXIOM VISION の録画に入れません（音声の権利は SAE 側の書き出しで扱います）。映像だけの録画は次の版で対応予定です。':", 'record message')
 rep('window.axiomVision={version:', LINK + 'window.axiomVision={version:', 'link module')
 P.write_text(s, encoding='utf-8')
 print('m02 ok', VERSION)
