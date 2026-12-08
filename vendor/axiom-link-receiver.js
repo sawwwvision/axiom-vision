@@ -1,4 +1,4 @@
-/* AXIOM LINK 1.0.0-draft.1 — protocol 1.0 — built 2026-12-06 */
+/* AXIOM LINK 1.0.0-draft.2 — protocol 1.0 — built 2026-12-08 */
 var AxiomLinkReceiver = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -974,8 +974,8 @@ var AxiomLinkReceiver = (() => {
   };
 
   // src/permission.js
-  function makeGrant({ pcm = false, pcmTtlMs = 5 * 60 * 1e3, channels = [MASTER_CHANNEL], maxRateHz = 120, maxBands = 256, videoExport = true, now = Date.now() } = {}) {
-    return { feature: true, spectrum: true, events: true, metadata: true, pcm: !!pcm, pcmExp: pcm ? now + pcmTtlMs : 0, channels: [...channels], maxRateHz, maxBands, videoExport, audioExport: false };
+  function makeGrant({ pcm = false, pcmTtlMs = 5 * 60 * 1e3, channels = [MASTER_CHANNEL], maxRateHz = 120, maxBands = 256, videoExport = true, audioExport = false, now = Date.now() } = {}) {
+    return { feature: true, spectrum: true, events: true, metadata: true, pcm: !!pcm, pcmExp: pcm ? now + pcmTtlMs : 0, channels: [...channels], maxRateHz, maxBands, videoExport, audioExport: !!pcm && !!audioExport };
   }
   function filterSubscribe(req, grant, agreed, now = Date.now()) {
     const accepted = [], rejected = [];
