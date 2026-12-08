@@ -1,7 +1,8 @@
 import json, socketserver, struct, threading, collections, math
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[2]  # リポジトリの最上位（index.html のある場所）
+FILES={'/':'index.html','/index.html':'index.html','/vendor/axiom-link-receiver.js':'vendor/axiom-link-receiver.js'}
 ALLOWED={'mix','pace','detail','intensity','coupling','scopelevel','novel','inherit','next','hold','like','rejectscene'}
 queue=collections.deque(maxlen=512); lock=threading.Lock()
 def string(data,i):
@@ -24,8 +25,8 @@ class HTTP(BaseHTTPRequestHandler):
         if self.path=='/osc':
             with lock:data=json.dumps(list(queue)).encode();queue.clear()
             mime='application/json'
-        elif self.path in ('/','/AXIOM_VISION_v1.4.html'):
-            data=(ROOT/'AXIOM_VISION_v1.4.html').read_bytes();mime='text/html; charset=utf-8'
+        elif self.path in FILES:
+            f=FILES[self.path];data=(ROOT/f).read_bytes();mime='text/html; charset=utf-8' if f.endswith('.html') else 'text/javascript; charset=utf-8'
         else:self.send_error(404);return
         self.send_response(200);self.send_header('Content-Type',mime);self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
     def log_message(self,*args):pass

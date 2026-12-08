@@ -4,9 +4,9 @@ import argparse, base64, json, math, shutil, subprocess, sys, hashlib
 from pathlib import Path
 import numpy as np
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[2]  # リポジトリの最上位
 SR=48000; N=2048
-PRESETS=[('MATTER',[12,22,13,14,4,12],2),('GEOMETRY',[1,20,17,21,18,1],0),('LIFE',[3,22,19,16,4,3],4)]
+PRESETS=[('MATERIAL',[12,22,13,14,4,12],2),('GEOMETRY',[1,20,17,21,18,1],0),('LIFE',[3,22,19,16,4,3],4)]
 def run(*args):return subprocess.check_output(args)
 def decode(path,start=0,duration=None):
     cmd=['ffmpeg','-v','error','-ss',str(start),'-i',str(path)]
@@ -64,7 +64,7 @@ def main():
         flags=['--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']
         if args.cpu:flags+=['--disable-webgl']
         elif args.software_gpu:flags+=['--use-angle=swiftshader','--enable-unsafe-swiftshader']
-        browser=pw.chromium.launch(headless=True,executable_path=args.chromium,args=flags);page=browser.new_page();page.on('pageerror',lambda e:print('BROWSER ERROR',e,file=sys.stderr));page.set_content((ROOT/'AXIOM_VISION_v1.4.html').read_text());page.wait_for_function('window.axiomOffline !== undefined')
+        browser=pw.chromium.launch(headless=True,executable_path=args.chromium,args=flags);page=browser.new_page();page.on('pageerror',lambda e:print('BROWSER ERROR',e,file=sys.stderr));page.set_content((ROOT/'index.html').read_text());page.wait_for_function('window.axiomOffline !== undefined')
         if not args.cpu and not page.evaluate('axiom.getState().gpu'):print('WARNING: GPU unavailable, CPU approximation used.',file=sys.stderr)
         for i,clip in enumerate(plan['clips'],1):
             if args.clip and i!=args.clip:continue
