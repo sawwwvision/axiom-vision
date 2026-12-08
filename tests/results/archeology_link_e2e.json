@@ -9,21 +9,35 @@
  "vision": {
   "state": "CONNECTED",
   "live": true,
-  "ui": "sound archeology · 接続中 · Master · SYNTH WAVE",
+  "ui": "sound archeology · 接続中 · Master",
   "help": "",
   "app": "saww-sound-archeology",
-  "rms": 0.017302343621850014,
-  "frames": 218,
+  "rms": 0.019442014396190643,
+  "frames": 471,
   "transport": {
    "bpm": 60,
    "bpmSource": "score"
   },
   "engine": {
-   "lo": 0.4289211522335407,
-   "mi": 0.5130577458051708,
-   "hi": 0.06883808976008235,
-   "energy": 0.018146451369097087
+   "lo": 0.44042628784523175,
+   "mi": 0.5293228010066126,
+   "hi": 0.07352021032224726,
+   "energy": 0.02555872615963806
   }
+ },
+ "reel": {
+  "bytes": 941797,
+  "info": {
+   "mode": "audio",
+   "app": "sound archeology",
+   "underruns": 0,
+   "sent": 249856
+  },
+  "audio": {
+   "duration": 5.52,
+   "rms": 0.043621016698557995
+  },
+  "status": "録画完了 · video/webm;codecs=vp9,opus · 0.9 MB · sound archeology の音声つき"
  },
  "errors": [],
  "pass": true

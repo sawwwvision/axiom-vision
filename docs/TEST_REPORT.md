@@ -25,6 +25,16 @@
 | ライブ録画（MediaRecorder、AUDIO FILE、4.5 秒） | ✅ 720×1280 の WebM（VP9＋Opus）334 KB を生成、JS エラー 0 | `tests/record_smoke.cjs`、`record_smoke.json` |
 | オフライン書き出し（render_reels.py、2 秒・24 fps・360×640） | ✅ H.264＋AAC の MP4、48 フレーム（2.1 までは読み込み先の不具合で起動しなかった） | `render_reels_smoke.json` |
 
+## 2.3.0-dev で追加
+| 試験 | 結果 | 記録 |
+|---|---|---|
+| SAE（書き出し権限あり）→ リール録画 | ✅ WebM（VP9＋Opus）1280×720 に SAE の音声（RMS 0.020、受信した master の RMS とほぼ同じ）。帰属の焼き込みを目視で確認。ソフトウェア描画（4 fps）で音声の途切れ 3 回（メインスレッドの詰まり） | `tests/sae_reel_projector_e2e.cjs`、`sae_reel_projector_e2e.json`、`reel_sae_frame_with_credits.png` |
+| SAE（無料・権限なし）→ リール録画 | ✅ 映像のみ（音声トラックは無音）。最初の実装では 0 バイトの動画になる不具合を試験で発見し修正 | 同上 |
+| sound archeology → リール録画 | ✅ 音声つき（RMS 0.044）、途切れ 0（CPU 描画） | `tests/archeology_link_e2e.cjs` |
+| PROJECTOR（投影用の窓） | ✅ 1280×720 の映像が別の窓で再生、窓を閉じると停止 | `projector_window.png` |
+| 音と映像のずれ（リール） | ❌ 未計測（音声は先読み 0.3 秒ぶん映像より遅れる設計。実機で要計測・補正） | |
+| 23 エンジン・FLASH GUARD・SAE 接続・録画・校正の再試験 | ✅ | `engines_gpu_2.3.0-dev.json` ほか |
+
 ## SAE（作業ブランチ `axiom-link/v2-hook`）
 | 試験 | 結果 |
 |---|---|

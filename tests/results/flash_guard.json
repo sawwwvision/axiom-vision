@@ -15,8 +15,8 @@
    "guard": false,
    "soften": true,
    "frames": 242,
-   "flashesPerSecMax": 1.5,
-   "swingAfter1_5s": 0.116,
+   "flashesPerSecMax": 0,
+   "swingAfter1_5s": 0.09,
    "guardStats": {
     "transitions": 80,
     "engagedMs": 0,
@@ -24,7 +24,7 @@
     "engages": 0,
     "on": false,
     "engaged": false,
-    "recentTransitions": 20
+    "recentTransitions": 21
    }
   },
   {
@@ -33,7 +33,7 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.039,
+   "swingAfter1_5s": 0.028,
    "guardStats": {
     "transitions": 160,
     "engagedMs": 0,
@@ -50,7 +50,7 @@
    "soften": false,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.088,
+   "swingAfter1_5s": 0.046,
    "guardStats": {
     "transitions": 240,
     "engagedMs": 0,
@@ -67,7 +67,7 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 4.5,
-   "swingAfter1_5s": 0.249,
+   "swingAfter1_5s": 0.258,
    "guardStats": {
     "transitions": 272,
     "engagedMs": 0,
@@ -82,9 +82,9 @@
    "hz": 4,
    "guard": true,
    "soften": true,
-   "frames": 241,
+   "frames": 237,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.088,
+   "swingAfter1_5s": 0.061,
    "guardStats": {
     "transitions": 304,
     "engagedMs": 0,
@@ -100,8 +100,8 @@
    "guard": true,
    "soften": true,
    "frames": 241,
-   "flashesPerSecMax": 0.5,
-   "swingAfter1_5s": 0.097,
+   "flashesPerSecMax": 0,
+   "swingAfter1_5s": 0.086,
    "guardStats": {
     "transitions": 328,
     "engagedMs": 0,
@@ -109,7 +109,7 @@
     "engages": 4,
     "on": true,
     "engaged": true,
-    "recentTransitions": 6
+    "recentTransitions": 7
    }
   }
  ],
