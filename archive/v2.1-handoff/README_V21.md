@@ -1,0 +1,6 @@
+# MATTER v2.1 — 2026-12-05
+Base: actual v2.0 HTML. All 23 engine definitions retained.
+1. WebGL2 capability report, RGBA32F framebuffer probe, shader link failure CPU fallback; GPU REPORT exports JSON. Actual 256x256 allocation and context loss recovery not newly validated.
+2. ARTISTIC LANGUAGE opt-in: phrase-dependent camera zoom and rotation, 24-second cosine envelope. Disabled during take/replay/offline. Not saved in DNA. Phase boundaries may cause discontinuities; color/material mapping deferred.
+Tests: test_v21.py / test-v21.json; CPU and attempted SwiftShader both returned WebGL2 unavailable. Camera toggle restored original values; short rendering only, no JS errors. No physical GPU, audio sync, recording, 5s/30s/5min/1h benchmark or early v0.1–0.3 regression. No publication or commit.
+Sources checked 2026-12-05: Khronos EXT_color_buffer_float revision 8 (2017-04-19), https://registry.khronos.org/webgl/extensions/EXT_color_buffer_float/ — official specification, implemented framebuffer completeness probe. NIME 2026 June, Murzinograph https://nime.org/proc/nime2026_154/index.html — proceedings abstract, interpretability of audio visualization; no autoencoder reproduction. No new neuroscience or competitor review. Camera coefficients are design hypotheses, not validated aesthetic effects.

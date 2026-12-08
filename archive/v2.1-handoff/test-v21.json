@@ -1,0 +1,88 @@
+[
+  {
+    "mode": "CPU",
+    "engines": 23,
+    "diagnostics": {
+      "webgl2": false,
+      "floatColor": false,
+      "framebuffer": null,
+      "shader": null,
+      "reason": "WebGL2 unavailable",
+      "active": false
+    },
+    "before": {
+      "zoom": 0.8001660351827439,
+      "twist": 0.18650263098551628,
+      "x": 0.17208250856700935,
+      "y": 0.15836177852448227,
+      "orbit": 0.12639123404792943
+    },
+    "after": {
+      "zoom": 0.8668095179062124,
+      "twist": 0.18650263098551628,
+      "x": 0.17208250856700935,
+      "y": 0.15836177852448227,
+      "orbit": 0.12639123404792943
+    },
+    "restored": true,
+    "stats": {
+      "wall": 2.2818,
+      "frames": 23,
+      "dropped": 59.99400000000002,
+      "scale": 0.75,
+      "ema": 0.08188651578809757,
+      "window": 0.26660000000000034,
+      "quality": true,
+      "clock": 2.2818,
+      "internal": [
+        180,
+        101
+      ],
+      "gpu": false
+    },
+    "errors": []
+  },
+  {
+    "mode": "SwiftShader",
+    "engines": 23,
+    "diagnostics": {
+      "webgl2": false,
+      "floatColor": false,
+      "framebuffer": null,
+      "shader": null,
+      "reason": "WebGL2 unavailable",
+      "active": false
+    },
+    "before": {
+      "zoom": 0.7985208200536948,
+      "twist": 0.18650263098551628,
+      "x": 0.17208250856700935,
+      "y": 0.15836177852448227,
+      "orbit": 0.12639123404792943
+    },
+    "after": {
+      "zoom": 0.8650272776333705,
+      "twist": 0.18650263098551628,
+      "x": 0.17208250856700935,
+      "y": 0.15836177852448227,
+      "orbit": 0.12639123404792943
+    },
+    "restored": true,
+    "stats": {
+      "wall": 1.9818000000000002,
+      "frames": 20,
+      "dropped": 32.97599999999998,
+      "scale": 1,
+      "ema": 0.0902369647116654,
+      "window": 1.9818000000000002,
+      "quality": true,
+      "clock": 1.9818000000000002,
+      "internal": [
+        180,
+        320
+      ],
+      "gpu": false
+    },
+    "errors": []
+  }
+]
