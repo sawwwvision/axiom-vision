@@ -26,7 +26,7 @@ rep("no_peer_window:'SAE の「◎ 映像」から開くと自動で接続しま
 rep("peer_closed:'SAE が閉じられました。SAE を開き直してください'",
     "peer_closed:'SAE が閉じられました。SAE ボタンでもう一度開けます'", 'help closed')
 rep("s==='CONNECTED'||s==='DEGRADED'?'SAE で ▶ を押すと音に反応します':'';",
-    "s==='CONNECTED'||s==='DEGRADED'?'SAE で ▶ を押すと音に反応します':(linkPeer&&!linkPeer.closed?'SAE の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください':'');", 'help peer')
+    "s==='CONNECTED'||s==='DEGRADED'?'SAE で ▶ を押すと音に反応します':(linkPeer&&!linkPeer.closed?'SAE の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください（SAE v1.15 以降）':'');", 'help peer')
 rep("$('link').onclick=()=>linkStart();$('linkretry').onclick=()=>linkStart();",
     r"""const SAE_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8765/index.html':'https://sawwaudio.github.io/audio-ecosystem/';
 let linkPeer=null;

@@ -33,7 +33,7 @@ def rep(old, new, label):
 if 'id="link"' in s:
     raise SystemExit('m02: already applied')
 
-VERSION = '2.4.0-dev'
+VERSION = '2.4.0'
 rep('<span id="avVersion">2.1.1</span>', f'<span id="avVersion">{VERSION}</span>', 'version label')
 rep("window.axiomVision={version:'2.1.1'", f"window.axiomVision={{version:'{VERSION}'", 'version api')
 
