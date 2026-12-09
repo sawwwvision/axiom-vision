@@ -14,17 +14,17 @@
    "hz": 10,
    "guard": false,
    "soften": true,
-   "frames": 242,
+   "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.09,
+   "swingAfter1_5s": 0.082,
    "guardStats": {
-    "transitions": 80,
+    "transitions": 79,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 0,
     "on": false,
     "engaged": false,
-    "recentTransitions": 21
+    "recentTransitions": 20
    }
   },
   {
@@ -33,15 +33,15 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.028,
+   "swingAfter1_5s": 0.027,
    "guardStats": {
-    "transitions": 160,
+    "transitions": 159,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 1,
     "on": true,
     "engaged": true,
-    "recentTransitions": 20
+    "recentTransitions": 21
    }
   },
   {
@@ -50,9 +50,9 @@
    "soften": false,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.046,
+   "swingAfter1_5s": 0.049,
    "guardStats": {
-    "transitions": 240,
+    "transitions": 239,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 2,
@@ -67,9 +67,9 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 4.5,
-   "swingAfter1_5s": 0.258,
+   "swingAfter1_5s": 0.186,
    "guardStats": {
-    "transitions": 272,
+    "transitions": 271,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 2,
@@ -82,17 +82,17 @@
    "hz": 4,
    "guard": true,
    "soften": true,
-   "frames": 237,
+   "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.061,
+   "swingAfter1_5s": 0.055,
    "guardStats": {
-    "transitions": 304,
+    "transitions": 303,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 3,
     "on": true,
     "engaged": true,
-    "recentTransitions": 9
+    "recentTransitions": 8
    }
   },
   {
@@ -101,9 +101,9 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.086,
+   "swingAfter1_5s": 0.084,
    "guardStats": {
-    "transitions": 328,
+    "transitions": 327,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 4,

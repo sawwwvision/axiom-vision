@@ -6,7 +6,7 @@
    "feature": true,
    "spectrum": true,
    "pcm": true,
-   "pcmExp": 1796749593005,
+   "pcmExp": 1796792079952,
    "events": true,
    "metadata": true,
    "channels": [
@@ -21,24 +21,24 @@
    "audioExport": true
   },
   "reel": {
-   "name": "AXIOM-VISION-2026-12-08T17-01-51-173Z.webm",
-   "bytes": 472204,
+   "name": "AXIOM-VISION-2026-12-09T04-49-56-683Z.webm",
+   "bytes": 479097,
    "status": "録画完了 · video/webm;codecs=vp9,opus · 0.5 MB · SAE の音声つき",
    "info": {
     "mode": "audio",
     "app": "SAE",
-    "underruns": 2,
-    "sent": 347136
+    "underruns": 1,
+    "sent": 345088
    },
    "audio": {
-    "duration": 8.1,
-    "rms": 0.02327631438050275,
-    "nonzeroShare": 0.8521013374485596
+    "duration": 7.68,
+    "rms": 0.022565268018368518,
+    "nonzeroShare": 0.8703070746527778
    }
   },
   "projector": {
    "open": true,
-   "frames": 14,
+   "frames": 18,
    "size": [
     1280,
     720
@@ -47,7 +47,7 @@
     "w": 1280,
     "h": 720,
     "paused": false,
-    "t": 3.063328
+    "t": 3.425124
    }
   },
   "projectorAfterClose": false,
@@ -75,8 +75,8 @@
    "audioExport": false
   },
   "reel": {
-   "name": "AXIOM-VISION-2026-12-08T17-02-30-860Z.webm",
-   "bytes": 150979,
+   "name": "AXIOM-VISION-2026-12-09T04-50-34-789Z.webm",
+   "bytes": 122442,
    "status": "録画完了 · video/webm;codecs=vp9,opus · 0.1 MB · 映像のみ（送信元の書き出し権限が無いため音声なし）",
    "info": {
     "mode": "video-only",
@@ -85,14 +85,14 @@
     "sent": 0
    },
    "audio": {
-    "duration": 9.36,
-    "rms": 2.0345671810517985e-34,
+    "duration": 10.2,
+    "rms": 2.034568808956775e-34,
     "nonzeroShare": 0
    }
   },
   "projector": {
    "open": true,
-   "frames": 16,
+   "frames": 19,
    "size": [
     1280,
     720
@@ -101,7 +101,7 @@
     "w": 1280,
     "h": 720,
     "paused": false,
-    "t": 3.491092
+    "t": 3.404371
    }
   },
   "projectorAfterClose": false,
