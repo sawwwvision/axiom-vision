@@ -51,6 +51,9 @@
 | `sae_link_e2e.cjs`・`sae_reel_projector_e2e.cjs`（新しいレイアウトでそのまま）・`flash_guard.cjs` | 合格 |
 | `record_smoke.cjs` | 1 回目は他の試験の直後で STOP が押せる前に時間切れ、2 回目合格（時間に依存する不安定さ） |
 | AXIOM LINK `npm test`（draft.3） | 37/37 |
+| SAE 作業ブランチ `axiom-link/v4-reel` の `node build/test_*.js` 82 本 | 81 合格。`test_first_guide_v078` は外部取得がプロキシで止まるため main でも同じく失敗 |
+
+公開版（Pages）での表示は、この回は端末のブラウザーにつながらず未確認。
 
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
