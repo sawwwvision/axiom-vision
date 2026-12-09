@@ -11,15 +11,22 @@
 python3 -m http.server 8799 --bind 127.0.0.1
 # Chrome で http://127.0.0.1:8799/
 ```
-音源は上の列のボタン：**SAE**（AXIOM LINK）／MIC／AUDIO FILE／DEMO。
+音源は左上の切り替え：**SAE**（AXIOM LINK）／MIC／AUDIO FILE／DEMO。右上は出力（16:9・9:16、● REC、PROJECTOR、FULLSCREEN）。
+
+- ステージをドラッグ：横＝形の細かさ、縦＝動き。ホイール＝次の形へ変形。ダブルクリック＝次の形。
+- 右のパネル：DIRECTOR、FORMS（形のサムネイル。押すと変形して移る）、SHAPE（音の形のつまみ）、COLOR & STYLE。
+- 下のタブ：REEL（リールの録画）、STUDIO（CINEMATIC など）、VIEW（細かい設定）。
+- キー：Space 次の形／←→ 前後の形／H HOLD／R 録画／P 投影／F 全画面。
 
 ### SAE とつないで動かす（開発）
 ```
-git clone https://github.com/sawwaudio/audio-ecosystem && cd audio-ecosystem && git checkout axiom-link/v2-hook
+git clone https://github.com/sawwaudio/audio-ecosystem && cd audio-ecosystem && git checkout axiom-link/v4-reel
 python3 -m http.server 8765        # SAE
 # このリポジトリを 127.0.0.1:8799 で配信したまま、http://localhost:8765/ で ▶ → 「◎ 映像」
 ```
 SAE の「◎ 映像」を押すと AXIOM VISION が別の窓で開き、自動で SAE の音を描き始める。
+逆に、AXIOM VISION の「SAE」ボタンで SAE を開き、SAE で「▶ 音を流して AXIOM VISION とつなぐ」を押してもつながる。
+SAE のリール欄「◎ AXIOM VISION で映像を作る」は、9:16・REEL タブ（`?mode=reel`）で開く。
 
 ## 構成
 | 場所 | 内容 |

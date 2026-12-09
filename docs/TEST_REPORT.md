@@ -41,6 +41,17 @@
 | SAE の既存の試験 `build/test_*.js`（音源リポジトリをつないで実行） | ✅ 82 本中 81 本合格・1 本スキップ（test_parity：比較用の v0.23 が無い）。1 回目に test_integrate_v072（英語辞書の一致）が失敗 → フックが `build/src_i18n.js` を更新していなかったのを修正し合格。test_tune_v099 は 1 回目に `rate` で失敗、単独の再実行で合格（他の試験と並行した負荷による時間依存と推定）。記録 `tests/results/sae_suite_v2-hook.tsv` |
 | 出力の差分（タップあり／なしで再生音がビット一致） | 2026-12-06 の `axiom-link/v1-hook` で ✅（576,000 サンプル中 0）。今回のフックの置換は同一で、v2 では再実施していない |
 
+## 2.4.0-dev で追加（2026-12-09、headless Chrome＋SwiftShader）
+| 試験 | 結果 |
+|---|---|
+| `tests/reverse_link_e2e.cjs`（AXIOM VISION →「SAE」で SAE を開く → 押すまで未接続 → 押すと演奏開始・接続 → ステージのドラッグと形の変形の後も接続） | 合格 |
+| 同（SAE のリール欄「◎ AXIOM VISION で映像を作る」→ `?mode=reel`、9:16・REEL タブ、演奏開始・接続） | 合格 |
+| 同（許可していないオリジン http://localhost:8799 から開いた SAE は、押しても応答しない） | 合格 |
+| `tests/engines.cjs` GPU / CPU（23 エンジン、JS エラー 0、真っ黒 0） | 合格 |
+| `sae_link_e2e.cjs`・`sae_reel_projector_e2e.cjs`（新しいレイアウトでそのまま）・`flash_guard.cjs` | 合格 |
+| `record_smoke.cjs` | 1 回目は他の試験の直後で STOP が押せる前に時間切れ、2 回目合格（時間に依存する不安定さ） |
+| AXIOM LINK `npm test`（draft.3） | 37/37 |
+
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
 - ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器

@@ -1,4 +1,4 @@
-/* AXIOM LINK 1.0.0-draft.2 — protocol 1.0 — built 2026-12-08 */
+/* AXIOM LINK 1.0.0-draft.3 — protocol 1.0 — built 2026-12-09 */
 var AxiomLinkReceiver = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1185,9 +1185,13 @@ var AxiomLinkReceiver = (() => {
   }
 
   // src/transports/window-port.js
-  function discover({ allowedOrigins, token = null, timeoutMs = 3e3, win = window } = {}) {
+  function discover({ allowedOrigins, token = null, timeoutMs = 3e3, win = window, peer = null } = {}) {
     return new Promise((resolve, reject) => {
-      const peers = [win.opener, win.parent !== win ? win.parent : null].filter(Boolean);
+      const peers = peer ? peer.closed ? [] : [peer] : [win.opener, win.parent !== win ? win.parent : null].filter(Boolean);
+      if (peer && peer.closed) {
+        reject(Object.assign(new Error("peer_closed"), { code: "peer_closed" }));
+        return;
+      }
       if (!peers.length) {
         reject(Object.assign(new Error("no_peer_window"), { code: "no_peer_window" }));
         return;
@@ -1204,7 +1208,7 @@ var AxiomLinkReceiver = (() => {
         done(resolve, { control: e.ports[0], data: e.ports[1], origin: e.origin, transport: "window-port" });
       };
       win.addEventListener("message", h);
-      const t = setTimeout(() => done(reject, Object.assign(new Error("discover_timeout"), { code: win.opener && win.opener.closed ? "peer_closed" : "discover_timeout" })), timeoutMs);
+      const t = setTimeout(() => done(reject, Object.assign(new Error("discover_timeout"), { code: (peer || win.opener) && (peer || win.opener).closed ? "peer_closed" : "discover_timeout" })), timeoutMs);
       for (const p of peers) for (const o of allow) {
         try {
           p.postMessage(makeMsg("DISCOVER", { token: token || void 0, want: "audio" }), o);
@@ -1223,8 +1227,8 @@ var AxiomLinkReceiver = (() => {
 
   // src/receiver-browser.js
   var DEFAULT_SUB = [{ stream: "feature", rate: 60 }, { stream: "spectrum", rate: 30, bands: 64 }];
-  function connectToSource({ allowedOrigins, subscribe = DEFAULT_SUB, caps = {}, timeoutMs = 3e3 } = {}) {
-    const r = new Receiver({ caps: defaultCaps({ transports: ["window-port"], device: { ua: navigator.userAgent }, ...caps }), subscribe, backoff: new Backoff({ maxAttempts: 8 }) });
+  function connectToSource({ allowedOrigins, subscribe = DEFAULT_SUB, caps = {}, timeoutMs = 3e3, peer = null, maxAttempts = 8 } = {}) {
+    const r = new Receiver({ caps: defaultCaps({ transports: ["window-port"], device: { ua: navigator.userAgent }, ...caps }), subscribe, backoff: new Backoff({ maxAttempts, max: peer ? 4e3 : 15e3 }) });
     const KEY = "axl.resume";
     try {
       r.token = sessionStorage.getItem(KEY) || null;
@@ -1236,9 +1240,9 @@ var AxiomLinkReceiver = (() => {
       } catch (e) {
       }
     });
-    r.reconnect = () => discover({ allowedOrigins, token: r.token, timeoutMs });
+    r.reconnect = () => discover({ allowedOrigins, token: r.token, timeoutMs, peer });
     r.sm.to(STATE.DISCOVERING);
-    discover({ allowedOrigins, token: r.token, timeoutMs }).then((link) => r.connect(link)).catch((e) => {
+    discover({ allowedOrigins, token: r.token, timeoutMs, peer }).then((link) => r.connect(link)).catch((e) => {
       const code = e.code || e.message;
       r.lastError = code;
       if (code === "no_peer_window" || code === "peer_closed") {
