@@ -1,0 +1,39 @@
+{
+ "before": {
+  "frames": 44,
+  "rec": true
+ },
+ "hidden": {
+  "rec": true,
+  "bg": {
+   "running": true,
+   "ticks": 9
+  },
+  "frames": 54
+ },
+ "back": {
+  "rec": true,
+  "bg": {
+   "running": false,
+   "ticks": 9
+  },
+  "frames": 61
+ },
+ "clip": {
+  "bytes": 906026,
+  "info": {
+   "mode": "audio",
+   "app": "SAE",
+   "underruns": 2,
+   "sent": 552960,
+   "bysa": false
+  },
+  "audio": {
+   "duration": 13.14,
+   "rms": 0.021252368061895576
+  }
+ },
+ "errors": [],
+ "hiddenFrames": 10,
+ "pass": true
+}

@@ -3,14 +3,14 @@
   "url": "http://localhost:8765/index.html#axl=vision",
   "overlay": true,
   "liveBeforeConsent": false,
-  "helpBefore": "SAE の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください",
+  "helpBefore": "",
   "liveAfterConsent": true,
   "saePlaying": true,
   "afterControls": {
    "live": true,
    "a": "9",
    "detail": "24",
-   "state": "SAE · 接続中 · Master · SYNTH WAVE"
+   "state": "SAE · 接続中 · Master"
   },
   "errors": []
  },
@@ -27,7 +27,7 @@
   "url": "http://localhost:8765/index.html#axl=vision",
   "overlay": true,
   "liveBeforeConsent": false,
-  "helpBefore": "SAE の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください",
+  "helpBefore": "",
   "liveAfterConsent": false,
   "saePlaying": true,
   "afterControls": {
