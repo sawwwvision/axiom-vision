@@ -1,16 +1,16 @@
 {
- "name": "AXIOM-VISION-2026-12-11T01-28-41-152Z.webm",
- "bytes": 401254,
+ "name": "AXIOM-VISION-2026-12-11T11-14-24-532Z.webm",
+ "bytes": 429931,
  "type": "video/webm;codecs=vp9,opus",
  "w": 1280,
  "h": 720,
- "duration": null,
+ "duration": 7.775,
  "during": {
   "internal": [
    1280,
    720
   ],
-  "status": "● REC 4.7 / 8.0 秒 · 4 fps実測"
+  "status": "● REC 4.7 / 8.0 秒 · 2 fps実測"
  },
  "errors": [],
  "pass": true

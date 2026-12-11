@@ -73,6 +73,18 @@
 実時間の画面の反応（`av_sync` の visual）は SwiftShader の 6 fps では差が小さく出る（キック直後の変化 0.71→1.09〜1.45 倍）。物理 GPU（60 fps）での確認は未実施。
 回帰：engines（GPU / CPU 23 エンジン、エラー 0、後処理 linked）、flash_guard PASS、record_smoke PASS、link_calibration。SAE を使う E2E（sae_link_e2e など）は SAE の配信が要るので今回は未実施。
 
+### LUMEN（m13、光と色・全体の反応）
+オフライン描画（30 fps、エンジン 1・2・6・11・13・15）で PULSE オフ／PULSE／PULSE＋LUMEN を比較（`tests/pulse_offline.cjs`）。
+
+| 指標 | オフ | PULSE | PULSE＋LUMEN |
+|---|---|---|---|
+| 画面の動き | 0.0009〜0.0037 | 3〜7 倍 | **0.0068〜0.042** |
+| キックのフレームの明るさ ÷ 離れたフレーム | 0.97〜1.14 | 1.24〜1.56 | **1.6〜1.89** |
+| キックで変わる画面の割合（カバー率） | 2〜21% | 14〜67% | **25〜81%** |
+
+engines（GPU、23 エンジン）：平均輝度 約 0.05 → **0.136**、標準偏差 0.13、0.1 未満は 23 中 10、エラー 0、後処理 `hdr`。CPU 23 エンジン エラー 0。
+回帰：flash_guard PASS、record_smoke PASS（エラー 0）、link_calibration（ローカル 2.2 回/秒 BPM 121、LINK 1.8 回/秒 BPM 120）。デスクトップとスマホ幅のスクリーンショットでページエラー 0。
+
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
 - ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器

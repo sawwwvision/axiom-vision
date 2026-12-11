@@ -1,0 +1,5 @@
+/* m13: LOOK カード */
+#avLook.off .avMacro,#avLook.off .avLooks{opacity:.4}
+.avLooks{margin-bottom:10px}.avLooks button i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-2px}
+#avLook .avMacro label{grid-template-columns:76px 1fr 64px}#avLook .avMacro .avVal{white-space:nowrap}
+.avDir button.on{background:#b4d3ba;color:#101212;border-color:#b4d3ba}

@@ -16,7 +16,7 @@ body.pulseOff #avPulseBar{opacity:.4}
 body.av2 button{font-family:system-ui,sans-serif}
 #reel button,#reel select,#reel input{font:12px system-ui,sans-serif;letter-spacing:.06em}
 @media(max-width:700px){body.av2 header{flex-wrap:wrap;gap:4px}body.av2 header small#status{width:100%;text-align:left}body.av2 h1{font-size:15px;letter-spacing:.24em}
- #avTop{gap:8px}#avTop>.seg{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}#avTop>.seg button{padding-left:4px;padding-right:4px}
+ #avTop{gap:8px}#avTop>.seg{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}#avTop>.seg button{padding-left:4px;padding-right:4px}
  #avTop .tools{width:100%;flex-wrap:wrap}#avTop .tools .seg{width:auto;display:inline-flex}#avTop .tools button{font-size:11px;padding:7px 11px}
  #avHint{display:none}main{padding:12px}}
 #avPulseBar{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:10px 0 0;padding:10px 12px;background:#121614;border:1px solid #26302b;border-radius:10px}

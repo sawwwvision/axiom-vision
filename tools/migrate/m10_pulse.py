@@ -44,8 +44,8 @@ rep('if(src)try{src.disconnect()}catch(e){}src=null;an=anR=null;', 'if(src)try{s
 rep('let k=1-Math.exp(-dt*5);lo=lerp(lo,clamp(band(25,160)*gain),k);mi=lerp(mi,clamp(band(160,2000)*gain),k);hi=lerp(hi,clamp(band(2000,9000)*gain),k);',
     'const ar=(o,v)=>lerp(o,v,1-Math.exp(-dt*(v>o?30:6)));lo=ar(lo,clamp(band(25,160)*gain));mi=ar(mi,clamp(band(160,2000)*gain));hi=ar(hi,clamp(band(2000,9000)*gain));', 'envelope')
 rep('function renderScene(m,arc,steps){sonicField=', 'function renderScene(m,arc,steps){if(window.pulseTick)pulseTick();sonicField=', 'tick')
-rep('g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);use(P);', 'if(window.pulsePost)pulsePost.begin();else g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);use(P);', 'post begin')
-rep("u(P,k,v);g.drawArrays(g.TRIANGLES,0,3);}else{cpuSim", "u(P,k,v);g.drawArrays(g.TRIANGLES,0,3);if(window.pulsePost)pulsePost.end();}else{cpuSim", 'post end')
+rep('g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);use(P);', 'if(window.pulsePost)window.pulsePost.begin();else g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);use(P);', 'post begin')
+rep("u(P,k,v);g.drawArrays(g.TRIANGLES,0,3);}else{cpuSim", "u(P,k,v);g.drawArrays(g.TRIANGLES,0,3);if(window.pulsePost)window.pulsePost.end();}else{cpuSim", 'post end')
 # MOTION SOFTEN（出力全体を τ=0.28 秒で平滑）は既定でオフに。オンのままだと打撃の動きが 280 ms で均されて見えない。
 # 光の点滅の安全は FLASH GUARD（m03、既定オン、1 秒 3 回を超えると自動で平滑）が受け持つ。MOTION SOFTEN は VIEW タブから戻せる。
 rep("comfortButton17.textContent='MOTION SOFTEN ON';", "comfortButton17.textContent='MOTION SOFTEN OFF';", 'soften label')
