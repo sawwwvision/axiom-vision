@@ -1,0 +1,65 @@
+{
+ "exportAllowedNow": false,
+ "message": "Harp recording: Loaded (Light)",
+ "vision": {
+  "app": "saww-audio-ecosystem",
+  "rightsMode": "nosa",
+  "rms": 0.02434956282377243,
+  "format": "portrait",
+  "permissions": {
+   "feature": true,
+   "spectrum": true,
+   "pcm": true,
+   "pcmExp": 1796988313777,
+   "events": true,
+   "metadata": true,
+   "channels": [
+    65535,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxRateHz": 120,
+   "videoExport": true,
+   "audioExport": true
+  }
+ },
+ "a": {
+  "bytes": 585950,
+  "info": {
+   "mode": "audio",
+   "app": "SAE",
+   "underruns": 8,
+   "sent": 493568,
+   "bysa": false
+  },
+  "audio": {
+   "duration": 14.04,
+   "rms": 0.02048284606426147
+  },
+  "status": "録画完了 · video/webm;codecs=vp9,opus · 0.6 MB · SAE の音声つき",
+  "caption": "自然の音から生まれた映像。\n\n♪ ナイチンゲール（ロシア北西部・種名記載なし） · smand · CC0 1.0\n♪ ミソサザイ（さえずり） · Sacha.Julien · CC0 1.0\n♪ ウグイス（横浜・街なか） · warukunai · CC0 1.0\n♪ ウタツグミ · Artemis_R_Swann · CC0 1.0\n\nSound: saww audio ecosystem https://sawwaudio.github.io/audio-ecosystem/\nVisual: AXIOM VISION https://sawwwvision.github.io/axiom-vision/\n\n#saww #sawwaudioecosystem #AXIOMVISION #fieldrecording #naturesounds #soundvisualization #ambient",
+  "endcard": true
+ },
+ "rightsAfter": "all",
+ "b": {
+  "bytes": 191631,
+  "info": {
+   "mode": "video-only",
+   "app": "SAE",
+   "underruns": 0,
+   "sent": 0,
+   "bysa": true
+  },
+  "audio": {
+   "duration": 15.96,
+   "rms": 2.0345753555346364e-34
+  },
+  "status": "録画完了 · video/webm;codecs=vp9,opus · 0.2 MB · 映像のみ（SAE の商用モードが「BY-SA を含む」のため音声なし。「BY-SAを除く」にすると音つきで録れます）",
+  "caption": "自然の音から生まれた映像。\n\n♪ ナイチンゲール（ロシア北西部・種名記載なし） · smand · CC0 1.0\n\nSound: saww audio ecosystem https://sawwaudio.github.io/audio-ecosystem/\nVisual: AXIOM VISION https://sawwwvision.github.io/axiom-vision/\n\n#saww #sawwaudioecosystem #AXIOMVISION #fieldrecording #naturesounds #soundvisualization #ambient",
+  "endcard": true
+ },
+ "errors": [],
+ "pass": true
+}

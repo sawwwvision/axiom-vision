@@ -1,0 +1,121 @@
+{
+ "SAE": {
+  "waiting": {
+   "hidden": false,
+   "h": "SAE とつなぐ",
+   "now": "2SAE の窓で 「▶ 音を流して AXIOM VISION とつなぐ」を押す英語の画面では “Play and connect to AXIOM VISION”",
+   "buttons": [
+    "SAE の窓を表示",
+    "開き直す",
+    "やめる"
+   ],
+   "state": "SAE · 接続中…"
+  },
+  "clickToLiveMs": 5890,
+  "done": {
+   "hidden": false,
+   "h": "✓ SAE とつながりました",
+   "buttons": [],
+   "state": "SAE · 接続中 · Master"
+  },
+  "after": {
+   "hidden": true,
+   "h": "✓ SAE とつながりました",
+   "buttons": [],
+   "state": "SAE · 接続中 · Master"
+  },
+  "closed": {
+   "hidden": false,
+   "h": "SAE の窓が閉じられました",
+   "buttons": [
+    "SAE をもう一度開く",
+    "やめる"
+   ],
+   "state": "SAE · 未接続（自律生成で描画中）"
+  },
+  "reopened": {
+   "hidden": false,
+   "h": "SAE とつなぐ",
+   "now": "2SAE の窓で 「▶ 音を流して AXIOM VISION とつなぐ」を押す英語の画面では “Play and connect to AXIOM VISION”",
+   "buttons": [
+    "SAE の窓を表示",
+    "開き直す",
+    "やめる"
+   ],
+   "state": "SAE · 接続中…"
+  },
+  "cancelled": {
+   "hidden": true,
+   "h": "SAE とつなぐ",
+   "now": "2SAE の窓で 「▶ 音を流して AXIOM VISION とつなぐ」を押す英語の画面では “Play and connect to AXIOM VISION”",
+   "buttons": [
+    "SAE の窓を表示",
+    "開き直す",
+    "やめる"
+   ],
+   "state": "SAE · 接続中…",
+   "source": "DEMO"
+  },
+  "errors": []
+ },
+ "SSA": {
+  "waiting": {
+   "hidden": false,
+   "h": "sound archeology とつなぐ",
+   "now": "2sound archeology の窓で 「▶ 音を流して AXIOM VISION とつなぐ」を押す英語の画面では “Play and connect to AXIOM VISION”",
+   "buttons": [
+    "sound archeology の窓を表示",
+    "開き直す",
+    "やめる"
+   ],
+   "state": "sound archeology · 接続中…"
+  },
+  "clickToLiveMs": 7181,
+  "done": {
+   "hidden": false,
+   "h": "✓ sound archeology とつながりました",
+   "buttons": [],
+   "state": "sound archeology · 接続中 · Master"
+  },
+  "after": {
+   "hidden": true,
+   "h": "✓ sound archeology とつながりました",
+   "buttons": [],
+   "state": "sound archeology · 接続中 · Master"
+  },
+  "closed": {
+   "hidden": false,
+   "h": "sound archeology の窓が閉じられました",
+   "buttons": [
+    "sound archeology をもう一度開く",
+    "やめる"
+   ],
+   "state": "sound archeology · 未接続（自律生成で描画中）"
+  },
+  "reopened": {
+   "hidden": false,
+   "h": "sound archeology とつなぐ",
+   "now": "2sound archeology の窓で 「▶ 音を流して AXIOM VISION とつなぐ」を押す英語の画面では “Play and connect to AXIOM VISION”",
+   "buttons": [
+    "sound archeology の窓を表示",
+    "開き直す",
+    "やめる"
+   ],
+   "state": "sound archeology · 接続中…"
+  },
+  "cancelled": {
+   "hidden": true,
+   "h": "sound archeology とつなぐ",
+   "now": "2sound archeology の窓で 「▶ 音を流して AXIOM VISION とつなぐ」を押す英語の画面では “Play and connect to AXIOM VISION”",
+   "buttons": [
+    "sound archeology の窓を表示",
+    "開き直す",
+    "やめる"
+   ],
+   "state": "sound archeology · 接続中…",
+   "source": "DEMO"
+  },
+  "errors": []
+ },
+ "pass": true
+}
