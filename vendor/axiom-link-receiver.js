@@ -1,9 +1,10 @@
-/* AXIOM LINK 1.0.0-draft.3 — protocol 1.0 — built 2026-12-09 */
+/* AXIOM LINK 1.0.0-draft.4 — protocol 1.0 — built 2026-12-11 */
 var AxiomLinkReceiver = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __export = (target, all) => {
     for (var name in all)
       __defProp(target, name, { get: all[name], enumerable: true });
@@ -17,6 +18,7 @@ var AxiomLinkReceiver = (() => {
     return to;
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
   // src/receiver-browser.js
   var receiver_browser_exports = {};
@@ -417,24 +419,32 @@ var AxiomLinkReceiver = (() => {
     const b = n > 1 && Math.abs(d) > 1e-9 ? (n * sxy - sx * sy) / d : 0;
     return { x0, a: (sy - b * sx) / n, b };
   }
-  var ContextClockMap = class {
+  var _ContextClockMap = class _ContextClockMap {
     constructor(max = 64) {
       this.max = max;
       this.fr = [];
       this.mo = [];
       this.sr = 0;
       this.model = null;
+      this.steps = 0;
     }
     add({ frame, sampleRate, mono }) {
       if (!Number.isFinite(frame) || !Number.isFinite(mono) || !sampleRate) return;
       if (this.sr && sampleRate !== this.sr) {
         this.fr.length = 0;
         this.mo.length = 0;
+        this.model = null;
       }
       this.sr = sampleRate;
       if (this.fr.length && frame < this.fr[this.fr.length - 1]) {
         this.fr.length = 0;
         this.mo.length = 0;
+      }
+      if (this.fr.length && frame === this.fr[this.fr.length - 1]) return;
+      if (this.fr.length && this.model && Math.abs(mono - this.toMono(frame)) > _ContextClockMap.STEP_MS) {
+        this.fr.length = 0;
+        this.mo.length = 0;
+        this.steps++;
       }
       this.fr.push(frame);
       this.mo.push(mono - frame / sampleRate * 1e3);
@@ -453,6 +463,8 @@ var AxiomLinkReceiver = (() => {
       return this.fr.length > 0;
     }
   };
+  __publicField(_ContextClockMap, "STEP_MS", 50);
+  var ContextClockMap = _ContextClockMap;
   var ClockSync = class {
     constructor({ window: window2 = 32, keepBest = 0.5 } = {}) {
       this.window = window2;
@@ -601,7 +613,7 @@ var AxiomLinkReceiver = (() => {
       this.maxSeq = [0, -1, -1, -1];
       this.window = 8;
       this.rings = /* @__PURE__ */ new Map();
-      this.counters = { frames: 0, bytes: 0, invalid: 0, stale: 0, wrongSession: 0, events: 0, reconnects: 0, gaps: 0, creditsSent: 0 };
+      this.counters = { frames: 0, bytes: 0, invalid: 0, stale: 0, wrongSession: 0, events: 0, reconnects: 0, gaps: 0, creditsSent: 0, latencySkipped: 0 };
       this.eventListeners = /* @__PURE__ */ new Set();
       this.errors = [];
       this.adapt = { factor: 1, lastChange: 0 };
@@ -700,6 +712,7 @@ var AxiomLinkReceiver = (() => {
           break;
         case "CLOCK":
           this.ctxMap.add(m);
+          this.clockStale = false;
           break;
         case "PONG":
           if (Number.isFinite(m.t0)) this.clockSync.addExchange(m.t0, m.t1, m.t2, this.now());
@@ -707,8 +720,8 @@ var AxiomLinkReceiver = (() => {
         case "PERMISSIONS":
           this.permissions = m.permissions;
           this.subscribed = m.accepted;
-          this.emitEvent({ kind: "permissions", data: m });
-          break;
+          if (!(m.permissions && m.permissions.pcm)) this.rings.clear();
+        // 取り消し：受け取り済みの PCM も捨てる this.emitEvent({ kind: 'permissions', data: m }); break;
         case "ERROR":
           this.errors.push({ at: this.now(), code: m.code, detail: m.detail, supported: m.supported });
           if (this.errors.length > 50) this.errors.shift();
@@ -793,11 +806,15 @@ var AxiomLinkReceiver = (() => {
         }
         r.write(f.payload, f.channels, f.windowFrames, f.frame);
       }
+      if (this.lastDataAt != null && now - this.lastDataAt > 1e3) this.clockStale = true;
       this.counters.frames++;
       this.counters.bytes += buf.byteLength;
       this.lastDataAt = now;
       const sMono = Number.isFinite(f.senderMonoMs) ? f.senderMonoMs : this.ctxMap.toMono(f.frame);
-      if (Number.isFinite(sMono)) {
+      if (this.clockStale && !Number.isFinite(f.senderMonoMs)) {
+        L.latencyMs = NaN;
+        this.counters.latencySkipped++;
+      } else if (Number.isFinite(sMono)) {
         const local = this.clockSync.ready ? this.clockSync.remoteToLocal(sMono, now) : sMono;
         const lat = now - local;
         L.latencyMs = lat;

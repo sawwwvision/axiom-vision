@@ -5,14 +5,21 @@
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'results');
+async function grabEnd(vis, tag) {
+  await vis.waitForTimeout(1600);
+  const url = await vis.evaluate(() => { try { return recCtx && recCtx.canvas.toDataURL('image/jpeg', .85); } catch (e) { return null; } });
+  if (!url) return false; fs.writeFileSync(path.join(OUT, 'endcard_' + tag + '.jpg'), Buffer.from(url.split(',')[1], 'base64')); return true;
+}
 async function record(vis) {
   await vis.selectOption('#length', '15'); await vis.click('#rec'); await vis.waitForTimeout(6000); await vis.click('#stoprec');
+  const endcard = await grabEnd(vis, 'sae');
   await vis.waitForFunction(() => !document.getElementById('clipout').hidden, null, { timeout: 30000 });
   const r = await vis.evaluate(async () => {
     const buf = await (await fetch(document.getElementById('cliplink').href)).arrayBuffer();
     let audio; try { const ab = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(buf.slice(0)); const d = ab.getChannelData(0); let s = 0; for (const x of d) s += x * x; audio = { duration: ab.duration, rms: Math.sqrt(s / d.length) }; } catch (e) { audio = { error: String(e) }; }
-    return { bytes: buf.byteLength, info: axiomLinkReel.info(), audio, status: document.getElementById('recstatus').textContent };
+    return { bytes: buf.byteLength, info: axiomLinkReel.info(), audio, status: document.getElementById('recstatus').textContent, caption: axiomLinkReel.caption() };
   });
+  r.endcard = endcard;
   await vis.evaluate(() => { document.getElementById('clipout').hidden = true; });
   return r;
 }
@@ -40,7 +47,7 @@ async function record(vis) {
     await vis.screenshot({ path: path.join(OUT, 'sae_free_reel_vision.png') });
   } catch (e) { R.failure = String(e); }
   R.errors = errs;
-  R.pass = !!(!R.exportAllowedNow && R.vision && R.vision.rightsMode === 'nosa' && R.a && R.a.info.mode === 'audio' && R.a.audio.rms > 1e-4 && R.b && R.b.info.mode === 'video-only' && R.b.info.bysa && !errs.length);
+  R.pass = !!(!R.exportAllowedNow && R.vision && R.vision.rightsMode === 'nosa' && R.a && R.a.info.mode === 'audio' && R.a.audio.rms > 1e-4 && R.a.endcard && /#sawwaudioecosystem/.test(R.a.caption) && R.b && R.b.info.mode === 'video-only' && R.b.info.bysa && !errs.length);
   fs.writeFileSync(path.join(OUT, 'sae_free_reel_e2e.json'), JSON.stringify(R, null, 1)); console.log(JSON.stringify(R, null, 1)); console.log(R.pass ? 'SAE FREE REEL PASS' : 'SAE FREE REEL FAIL');
   await b.close(); process.exit(R.pass ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });
