@@ -1,0 +1,62 @@
+{
+ "label": "before",
+ "gain": 1,
+ "url": "http://127.0.0.1:8798/index.html",
+ "bpm": 120,
+ "audio": {
+  "sr": 44100,
+  "outputLatency": 0.032,
+  "baseLatency": 0.01
+ },
+ "analysis": {
+  "onset": {
+   "threshold": 0.3,
+   "hits": 32,
+   "detected": 0,
+   "latencyMs": {
+    "n": 0
+   },
+   "falseTriggers": 16
+  },
+  "lo_rise": {
+   "to50Ms": {
+    "n": 32,
+    "p50": 89.1,
+    "p95": 90.5,
+    "max": 90.5
+   },
+   "to90Ms": {
+    "n": 32,
+    "p50": 148.5,
+    "p95": 150.5,
+    "max": 180.7
+   },
+   "modulationDepth": 0.185
+  },
+  "energy_rise": {
+   "to50Ms": {
+    "n": 32,
+    "p50": 10,
+    "p95": 20.5,
+    "max": 20.7
+   },
+   "to90Ms": {
+    "n": 32,
+    "p50": 39.3,
+    "p95": 40.6,
+    "max": 40.7
+   },
+   "modulationDepth": 0.913
+  }
+ },
+ "visual": {
+  "fps": 6.6,
+  "frames": 115,
+  "changeOnKick": 0.0009,
+  "changeElsewhere": 0.0013,
+  "kickContrast": 0.71,
+  "kickLumaLift": 0.98,
+  "meanLuma": 0.026
+ },
+ "errors": []
+}

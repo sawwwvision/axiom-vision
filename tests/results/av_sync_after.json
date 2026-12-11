@@ -1,0 +1,143 @@
+{
+ "label": "after",
+ "gain": 1,
+ "url": "http://127.0.0.1:8799/index.html",
+ "bpm": 120,
+ "audio": {
+  "sr": 44100,
+  "outputLatency": 0.032,
+  "baseLatency": 0.01
+ },
+ "analysis": {
+  "onset": {
+   "threshold": 0.3,
+   "hits": 32,
+   "detected": 1,
+   "latencyMs": {
+    "n": 1,
+    "p50": 9.4,
+    "p95": 9.4,
+    "max": 9.4
+   },
+   "falseTriggers": 0
+  },
+  "kick": {
+   "threshold": 0.5,
+   "hits": 32,
+   "detected": 32,
+   "latencyMs": {
+    "n": 32,
+    "p50": 10.6,
+    "p95": 11.8,
+    "max": 12
+   },
+   "falseTriggers": 0
+  },
+  "snare": {
+   "threshold": 0.5,
+   "hits": 16,
+   "detected": 16,
+   "latencyMs": {
+    "n": 16,
+    "p50": 10.3,
+    "p95": 11.8,
+    "max": 11.8
+   },
+   "falseTriggers": 1
+  },
+  "hat": {
+   "threshold": 0.5,
+   "hits": 32,
+   "detected": 31,
+   "latencyMs": {
+    "n": 31,
+    "p50": 9.4,
+    "p95": 11.7,
+    "max": 11.8
+   },
+   "falseTriggers": 6
+  },
+  "beatPulse": {
+   "threshold": 0.5,
+   "hits": 32,
+   "detected": 29,
+   "latencyMs": {
+    "n": 29,
+    "p50": -28.3,
+    "p95": -18.6,
+    "max": -18.2
+   },
+   "falseTriggers": 1
+  },
+  "lo_rise": {
+   "to50Ms": {
+    "n": 32,
+    "p50": 40.2,
+    "p95": 41.6,
+    "max": 41.8
+   },
+   "to90Ms": {
+    "n": 32,
+    "p50": 71,
+    "p95": 81.7,
+    "max": 81.8
+   },
+   "modulationDepth": 0.337
+  },
+  "kickEnv_rise": {
+   "to50Ms": {
+    "n": 32,
+    "p50": 10.6,
+    "p95": 11.8,
+    "max": 12
+   },
+   "to90Ms": {
+    "n": 32,
+    "p50": 20.5,
+    "p95": 21.8,
+    "max": 21.9
+   },
+   "modulationDepth": 0.887
+  },
+  "energy_rise": {
+   "to50Ms": {
+    "n": 32,
+    "p50": 10.6,
+    "p95": 11.8,
+    "max": 12
+   },
+   "to90Ms": {
+    "n": 32,
+    "p50": 39.3,
+    "p95": 41.8,
+    "max": 41.9
+   },
+   "modulationDepth": 0.913
+  },
+  "energyEnv_rise": {
+   "to50Ms": {
+    "n": 32,
+    "p50": 10.4,
+    "p95": 11.8,
+    "max": 12
+   },
+   "to90Ms": {
+    "n": 32,
+    "p50": 10.6,
+    "p95": 11.8,
+    "max": 12
+   },
+   "modulationDepth": 0.875
+  }
+ },
+ "visual": {
+  "fps": 6.2,
+  "frames": 108,
+  "changeOnKick": 0.0013,
+  "changeElsewhere": 0.0012,
+  "kickContrast": 1.09,
+  "kickLumaLift": 1,
+  "meanLuma": 0.017
+ },
+ "errors": []
+}
