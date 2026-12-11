@@ -4,6 +4,7 @@
 - **SSA ボタン**：音源の切り替えの SAE の隣に「SSA」。sound archeology を新しい窓で開き、SSA で「▶ 音を流して AXIOM VISION とつなぐ」を押すと接続（m09）。
 - **sound archeology から音つきリール**：SSA の「書き出す」→「◎ AXIOM VISION で映像を作る」で 9:16・REEL タブで開き、曲名・版・ピアノ音源のクレジットを焼き込んだ音つき動画を録れる（SSA 側 `_build/wire_axiom_link.py`）。
 - **SAE の無料プランでも音つきリール**（オーナー確認 2026-12-11、SAE v1.16 `build/wire_axiom_link_v3.py`）。SAE の商用モードが「すべての素材（BY-SA を含む）」の間は映像のみで録り、理由と直し方を表示。
+- **アカウント向けの仕上げ**（m12）：SAE / sound archeology の音で録ったリールの最後に 2.6 秒の終わり画面（アプリ名・Instagram / YouTube の @ハンドル・曲名・Visual · AXIOM VISION）。録画後に送り元アカウント向けの投稿文（クレジット・リンク・ハッシュタグ）を作り「投稿文をコピー」で写せる。
 - 試験：tests/ssa_reel_e2e.cjs（SSA → リール音つき、AXIOM VISION → SSA の逆向き接続）、tests/sae_free_reel_e2e.cjs（無料のまま音つき、BY-SA で映像のみ）。
 
 ## 2.4.0（2026-12-09）

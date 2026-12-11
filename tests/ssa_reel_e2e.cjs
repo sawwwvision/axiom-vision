@@ -6,6 +6,11 @@
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'results');
+async function grabEnd(vis, tag) {
+  await vis.waitForTimeout(1600);
+  const url = await vis.evaluate(() => { try { return recCtx && recCtx.canvas.toDataURL('image/jpeg', .85); } catch (e) { return null; } });
+  if (!url) return false; fs.writeFileSync(path.join(OUT, 'endcard_' + tag + '.jpg'), Buffer.from(url.split(',')[1], 'base64')); return true;
+}
 const SSA = process.env.SSA_URL || 'http://localhost:8766/index.html', VIS = process.env.VIS_URL || 'http://127.0.0.1:8799/index.html';
 const ARGS = ['--autoplay-policy=no-user-gesture-required', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 async function forward(b) {
@@ -24,7 +29,9 @@ async function forward(b) {
     R.ssaStatus = await p.evaluate(() => document.getElementById('axiomVisionStatus').textContent);
     await vis.selectOption('#length', '15');
     await vis.click('#rec'); await vis.waitForTimeout(6000); await vis.click('#stoprec');
+    R.endcard = await grabEnd(vis, 'ssa');
     await vis.waitForFunction(() => !document.getElementById('clipout').hidden, null, { timeout: 30000 });
+    R.caption = await vis.evaluate(() => axiomLinkReel.caption());
     R.reel = await vis.evaluate(async () => {
       const a = document.getElementById('cliplink'), buf = await (await fetch(a.href)).arrayBuffer();
       let audio; try { const ab = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(buf.slice(0)); const d = ab.getChannelData(0); let s = 0; for (const x of d) s += x * x; audio = { duration: ab.duration, rms: Math.sqrt(s / d.length) }; } catch (e) { audio = { error: String(e) }; }
@@ -34,7 +41,7 @@ async function forward(b) {
     await vis.screenshot({ path: path.join(OUT, 'ssa_reel_vision.png') });
   } catch (e) { R.failure = String(e); }
   R.errors = errs;
-  R.pass = !!(R.button && R.vision && R.vision.app === 'saww-sound-archeology' && R.vision.format === 'portrait' && R.vision.sources.length >= 2 && R.reel && R.reel.info.mode === 'audio' && R.reel.audio.rms > 1e-4 && !errs.length);
+  R.pass = !!(R.button && R.vision && R.vision.app === 'saww-sound-archeology' && R.vision.format === 'portrait' && R.vision.sources.length >= 2 && R.reel && R.reel.info.mode === 'audio' && R.reel.audio.rms > 1e-4 && R.reel.audio.duration > 8 && R.endcard && /#soundarcheology/.test(R.caption || '') && /Salamander/.test(R.caption || '') && !errs.length);
   await c.close(); return R;
 }
 async function reverse(b) {
