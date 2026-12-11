@@ -1,4 +1,4 @@
-/* AXIOM LINK 1.0.0-draft.4 — protocol 1.0 — built 2026-12-11 */
+/* AXIOM LINK 1.0.0-draft.5 — protocol 1.0 — built 2026-12-11 */
 var AxiomLinkReceiver = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1244,8 +1244,9 @@ var AxiomLinkReceiver = (() => {
 
   // src/receiver-browser.js
   var DEFAULT_SUB = [{ stream: "feature", rate: 60 }, { stream: "spectrum", rate: 30, bands: 64 }];
-  function connectToSource({ allowedOrigins, subscribe = DEFAULT_SUB, caps = {}, timeoutMs = 3e3, peer = null, maxAttempts = 8 } = {}) {
-    const r = new Receiver({ caps: defaultCaps({ transports: ["window-port"], device: { ua: navigator.userAgent }, ...caps }), subscribe, backoff: new Backoff({ maxAttempts, max: peer ? 4e3 : 15e3 }) });
+  function connectToSource({ allowedOrigins, subscribe = DEFAULT_SUB, caps = {}, timeoutMs = null, peer = null, maxAttempts = 8 } = {}) {
+    if (timeoutMs == null) timeoutMs = peer ? 1e3 : 3e3;
+    const r = new Receiver({ caps: defaultCaps({ transports: ["window-port"], device: { ua: navigator.userAgent }, ...caps }), subscribe, backoff: new Backoff({ maxAttempts, max: peer ? 1e3 : 15e3 }) });
     const KEY = "axl.resume";
     try {
       r.token = sessionStorage.getItem(KEY) || null;

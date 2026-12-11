@@ -1,0 +1,45 @@
+{
+ "reverse": {
+  "url": "http://localhost:8765/index.html#axl=vision",
+  "overlay": true,
+  "liveBeforeConsent": false,
+  "helpBefore": "",
+  "liveAfterConsent": true,
+  "saePlaying": true,
+  "afterControls": {
+   "live": true,
+   "a": "9",
+   "detail": "24",
+   "state": "SAE · 接続中 · Master"
+  },
+  "errors": []
+ },
+ "reelButton": {
+  "url": "http://127.0.0.1:8799/index.html?mode=reel",
+  "live": true,
+  "saePlaying": true,
+  "format": "portrait",
+  "tab": "reel",
+  "portrait": true,
+  "errors": []
+ },
+ "disallowedOrigin": {
+  "url": "http://localhost:8765/index.html#axl=vision",
+  "overlay": true,
+  "liveBeforeConsent": false,
+  "helpBefore": "",
+  "liveAfterConsent": false,
+  "saePlaying": true,
+  "afterControls": {
+   "live": false,
+   "a": "9",
+   "detail": "24",
+   "state": "SAE · 接続中…"
+  },
+  "errors": []
+ },
+ "pass": true,
+ "okRev": true,
+ "okReel": true,
+ "okBad": true
+}
