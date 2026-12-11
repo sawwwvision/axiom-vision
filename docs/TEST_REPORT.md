@@ -85,6 +85,12 @@
 engines（GPU、23 エンジン）：平均輝度 約 0.05 → **0.136**、標準偏差 0.13、0.1 未満は 23 中 10、エラー 0、後処理 `hdr`。CPU 23 エンジン エラー 0。
 回帰：flash_guard PASS、record_smoke PASS（エラー 0）、link_calibration（ローカル 2.2 回/秒 BPM 121、LINK 1.8 回/秒 BPM 120）。デスクトップとスマホ幅のスクリーンショットでページエラー 0。
 
+### LINES（m14、オシロスコープ・リサージュ図形）
+`tests/lines.cjs`：左 220 Hz・右 330 Hz の和音を解析器に流して 5 形式を描く。GPU（HDR 合成）と CPU（2D）の両方。
+- 音の周期：期待 400.9 サンプル（110 Hz、44.1 kHz）に対し 399〜402。デモ音（682 サンプル）、オフライン（600 サンプル）も正しい。
+- 5 形式とも線が描かれ（GPU は HDR 合成）、ページエラー 0。リールのオフライン書き出しは同じ入力で同じ画（決定的）。
+- 回帰：engines GPU（エラー 0）、flash_guard PASS、record_smoke PASS。スマホ幅でページエラー 0。
+
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
 - ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器
