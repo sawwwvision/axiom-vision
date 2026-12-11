@@ -9,6 +9,12 @@
 - **UI**（m11）：ステージの下に KICK / SNARE / HAT のランプ・4 拍・BPM・低中高のメーター。PULSE カード（衝撃・残像・追従・同期、ON/OFF、◎ HIT＝キー B）。横長の画面では 16:9 を既定（?mode=reel と保存した選択が優先）。スマホ幅のヘッダーとボタンの折り返しを修正。
 - 試験：`tests/av_sync.cjs`（打撃の検出と遅延、画面の反応）、`tests/pulse_offline.cjs`（オフライン描画で PULSE オフ／オンを比較）、`tests/link_calibration.cjs` に PULSE の記録を追加。`build.sh` が m10 以降も読むように。
 
+## 未公開（リール連携、2026-12-11）
+- **SSA ボタン**：音源の切り替えの SAE の隣に「SSA」。sound archeology を新しい窓で開き、SSA で「▶ 音を流して AXIOM VISION とつなぐ」を押すと接続（m09）。
+- **sound archeology から音つきリール**：SSA の「書き出す」→「◎ AXIOM VISION で映像を作る」で 9:16・REEL タブで開き、曲名・版・ピアノ音源のクレジットを焼き込んだ音つき動画を録れる（SSA 側 `_build/wire_axiom_link.py`）。
+- **SAE の無料プランでも音つきリール**（オーナー確認 2026-12-11、SAE v1.16 `build/wire_axiom_link_v3.py`）。SAE の商用モードが「すべての素材（BY-SA を含む）」の間は映像のみで録り、理由と直し方を表示。
+- 試験：tests/ssa_reel_e2e.cjs（SSA → リール音つき、AXIOM VISION → SSA の逆向き接続）、tests/sae_free_reel_e2e.cjs（無料のまま音つき、BY-SA で映像のみ）。
+
 ## 2.4.0（2026-12-09）
 - **演奏画面を作り直し**：上に音源（SAE / MIC / AUDIO FILE / DEMO）と出力（16:9・9:16、● REC、PROJECTOR、FULLSCREEN）、中央に大きなステージ、右に演奏パネル。
 - **ステージを直接触る**：ドラッグ横＝形の細かさ（DETAIL）、縦＝動き（PACE）、ホイール＝次の形への変形（MORPH）、ダブルクリック＝次の形。触っている値をステージに表示。
