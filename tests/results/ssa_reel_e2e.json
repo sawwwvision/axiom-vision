@@ -1,0 +1,61 @@
+{
+ "forward": {
+  "button": "◎ AXIOM VISION で映像を作る",
+  "url": "http://127.0.0.1:8799/index.html?mode=reel",
+  "vision": {
+   "app": "saww-sound-archeology",
+   "state": "CONNECTED",
+   "rms": 0.046365730464458466,
+   "format": "portrait",
+   "sources": [
+    "サティ「ジムノペディ 第1番」 · Mutopia · Dover Edition · Evin Robertson · Public Domain",
+    "Piano: Salamander Grand Piano · Alexander Holm · CC BY 3.0"
+   ],
+   "permissions": {
+    "feature": true,
+    "spectrum": true,
+    "pcm": true,
+    "pcmExp": 1796951518181,
+    "events": true,
+    "metadata": true,
+    "channels": [
+     65535
+    ],
+    "maxRateHz": 120,
+    "videoExport": true,
+    "audioExport": true
+   }
+  },
+  "ssaStatus": "AXIOM VISION の窓で、形を選んで「録画」を押すと音つきの動画になります。",
+  "reel": {
+   "bytes": 451974,
+   "info": {
+    "mode": "audio",
+    "app": "sound archeology",
+    "underruns": 3,
+    "sent": 348160,
+    "bysa": false
+   },
+   "audio": {
+    "duration": 8.22,
+    "rms": 0.03068845220307678
+   },
+   "status": "録画完了 · video/webm;codecs=vp9,opus · 0.4 MB · sound archeology の音声つき"
+  },
+  "errors": [],
+  "pass": true
+ },
+ "reverse": {
+  "button": "SSA",
+  "ssaUrl": "http://localhost:8766/index.html#axl=vision",
+  "vision": {
+   "app": "saww-sound-archeology",
+   "state": "CONNECTED",
+   "rms": 0.013424406759440899,
+   "ui": "sound archeology · 接続中 · Master"
+  },
+  "errors": [],
+  "pass": true
+ },
+ "pass": true
+}

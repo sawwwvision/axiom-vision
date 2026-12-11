@@ -1,0 +1,61 @@
+{
+ "exportAllowedNow": false,
+ "message": "Harp recording: Loaded (Light)",
+ "vision": {
+  "app": "saww-audio-ecosystem",
+  "rightsMode": "nosa",
+  "rms": 0.022827718406915665,
+  "format": "portrait",
+  "permissions": {
+   "feature": true,
+   "spectrum": true,
+   "pcm": true,
+   "pcmExp": 1796951606444,
+   "events": true,
+   "metadata": true,
+   "channels": [
+    65535,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxRateHz": 120,
+   "videoExport": true,
+   "audioExport": true
+  }
+ },
+ "a": {
+  "bytes": 427301,
+  "info": {
+   "mode": "audio",
+   "app": "SAE",
+   "underruns": 2,
+   "sent": 338944,
+   "bysa": false
+  },
+  "audio": {
+   "duration": 7.62,
+   "rms": 0.021848577126422616
+  },
+  "status": "録画完了 · video/webm;codecs=vp9,opus · 0.4 MB · SAE の音声つき"
+ },
+ "rightsAfter": "all",
+ "b": {
+  "bytes": 196324,
+  "info": {
+   "mode": "video-only",
+   "app": "SAE",
+   "underruns": 0,
+   "sent": 0,
+   "bysa": true
+  },
+  "audio": {
+   "duration": 8.1,
+   "rms": 2.034564106116622e-34
+  },
+  "status": "録画完了 · video/webm;codecs=vp9,opus · 0.2 MB · 映像のみ（SAE の商用モードが「BY-SA を含む」のため音声なし。「BY-SAを除く」にすると音つきで録れます）"
+ },
+ "errors": [],
+ "pass": true
+}
