@@ -1,0 +1,127 @@
+{
+ "url": "http://127.0.0.1:8799/index.html",
+ "fs_native": {
+  "before": "wide",
+  "on": {
+   "state": {
+    "native": true,
+    "pseudo": false,
+    "count": 1,
+    "format": "wide"
+   },
+   "stage": [
+    1280,
+    800
+   ],
+   "canvas": [
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ],
+   "exitShown": true,
+   "hudHidden": true
+  },
+  "off": {
+   "state": {
+    "native": false,
+    "pseudo": false,
+    "count": 1,
+    "format": "wide"
+   }
+  },
+  "errs": []
+ },
+ "fs_noapi": {
+  "before": "portrait",
+  "on": {
+   "state": {
+    "native": false,
+    "pseudo": true,
+    "count": 1,
+    "format": "portrait"
+   },
+   "stage": [
+    390,
+    844
+   ],
+   "canvas": [
+    390,
+    844
+   ],
+   "view": [
+    390,
+    844
+   ],
+   "exitShown": true,
+   "hudHidden": true
+  },
+  "off": {
+   "state": {
+    "native": false,
+    "pseudo": false,
+    "count": 1,
+    "format": "portrait"
+   }
+  },
+  "errs": []
+ },
+ "dream": {
+  "poolX": [
+   -0.436,
+   0.434
+  ],
+  "focus": [
+   0.043,
+   0.162
+  ],
+  "emerge": [
+   0.15,
+   1
+  ],
+  "emergeLowShare": 0.3
+ },
+ "morph": {
+  "maxStep": 0.06,
+  "samples": 160,
+  "cutCode": false
+ },
+ "engines": {
+  "14": {
+   "name": "PHYLLOTAXIS / 葉序",
+   "mean": 0.549,
+   "sd": 0.164
+  },
+  "23": {
+   "name": "FIELD LINES / 磁力線",
+   "mean": 0.194,
+   "sd": 0.115
+  },
+  "24": {
+   "name": "CAUSTICS / 水底の光",
+   "mean": 0.374,
+   "sd": 0.235
+  },
+  "25": {
+   "name": "AURORA / オーロラ",
+   "mean": 0.505,
+   "sd": 0.14
+  },
+  "26": {
+   "name": "DIATOM / 珪藻",
+   "mean": 0.226,
+   "sd": 0.166
+  }
+ },
+ "names": {
+  "count": 27,
+  "has14": "PHYLLOTAXIS / 葉序",
+  "structural": false,
+  "fam": 27,
+  "density": 27
+ },
+ "errs": [],
+ "pass": true
+}

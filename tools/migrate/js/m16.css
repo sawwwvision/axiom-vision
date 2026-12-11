@@ -1,0 +1,10 @@
+/* m16：全画面・疑似全画面 */
+body.avPseudoFS{overflow:hidden}
+body.avPseudoFS #stage{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;border:0!important;z-index:9999;background:#000}
+body.avPseudoFS #stage canvas,#stage:fullscreen canvas{width:100%!important;height:100%!important;object-fit:cover}
+#stage:fullscreen{background:#000;border:0;border-radius:0}
+#avFSExit{display:none;position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:40;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:16px;line-height:1;opacity:.55;transition:opacity .3s}
+#avFSExit:hover,#avFSExit:focus{opacity:1}
+#stage:fullscreen #avFSExit,body.avPseudoFS #avFSExit{display:block}
+#stage:fullscreen #hud,#stage:fullscreen #safezone,#stage:fullscreen #avHint,#stage:fullscreen #avFormName,#stage:fullscreen #avReadout,#stage:fullscreen #avStageBeat,
+body.avPseudoFS #hud,body.avPseudoFS #safezone,body.avPseudoFS #avHint,body.avPseudoFS #avFormName,body.avPseudoFS #avReadout,body.avPseudoFS #avStageBeat{display:none!important}

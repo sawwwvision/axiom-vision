@@ -3,119 +3,123 @@
  "seconds": 14,
  "errs": [],
  "nature": {
-  "softEnd": 0.975,
-  "softMeanLastHalf": 0.991,
+  "softEnd": 0.937,
+  "softMeanLastHalf": 0.982,
   "isSoft": true,
-  "onsetRate": 0.87,
-  "jag": 6.88,
-  "punchScale": 0.171,
+  "onsetRate": 0.75,
+  "jag": 6.83,
+  "punchScale": 0.203,
   "fxMax": {
-   "shake": 0.0012,
+   "shake": 0.0014,
    "flash": 0,
    "glitch": 0,
-   "rgb": 0.0021,
-   "shockA": 0.3307
+   "rgb": 0.002,
+   "shockA": 0.3193
   },
   "moved": [
    [
-    "coupling",
-    0.142
-   ],
-   [
     "sonicForce",
-    0.271
+    0.24
    ],
    [
-    "intensity",
-    0.143
+    "materialDepth",
+    0.275
    ],
    [
-    "twist",
-    0.098
+    "bloom",
+    0.72
    ],
    [
     "sat",
-    0.266
+    0.233
    ],
    [
-    "hue",
-    0.17
+    "ev",
+    0.238
    ],
    [
     "warp",
-    0.031
+    0.096
    ],
    [
     "trails",
-    0.273
+    0.172
+   ],
+   [
+    "intensity",
+    0.06
+   ],
+   [
+    "coupling",
+    0.078
    ]
   ],
   "routeChanges": 3,
   "routes": [
-   "bright>sat",
    "bright>detail",
-   "mid>coupling",
-   "energy>warp",
-   "low>twist"
+   "mid>trails",
+   "low>sat",
+   "swell>intensity",
+   "mid>coupling"
   ],
   "look": "MOSS",
   "lookSoft": true
  },
  "beat": {
   "softEnd": 0.006,
-  "softMeanLastHalf": 0.031,
+  "softMeanLastHalf": 0.032,
   "isSoft": false,
   "onsetRate": 2.79,
-  "jag": 5.06,
+  "jag": 5.09,
   "punchScale": 0.995,
   "fxMax": {
-   "shake": 0.0427,
+   "shake": 0.0426,
    "flash": 0.2785,
-   "glitch": 0.9948,
-   "rgb": 0.0082,
-   "shockA": 0.9948
+   "glitch": 0.9946,
+   "rgb": 0.0094,
+   "shockA": 0.9946
   },
   "moved": [
    [
-    "coupling",
-    0.176
-   ],
-   [
-    "sonicForce",
-    0.347
-   ],
-   [
     "detail",
-    0.049
+    0.221
    ],
    [
-    "zoom",
-    0.111
+    "intensity",
+    0.296
+   ],
+   [
+    "coupling",
+    0.212
    ],
    [
     "twist",
-    0.421
+    0.252
+   ],
+   [
+    "bloom",
+    0.649
    ],
    [
     "sat",
-    0.299
+    0.228
    ],
    [
     "hue",
-    0.14
+    0.152
    ],
    [
-    "warp",
-    0.059
+    "trails",
+    0.199
    ]
   ],
   "routeChanges": 4,
   "routes": [
-   "high>twist",
-   "mid>hue",
-   "bright>sonicForce",
-   "low>zoom",
-   "bar>sat"
+   "kick>coupling",
+   "snare>intensity",
+   "low>hue",
+   "high>bloom",
+   "high>twist"
   ],
   "look": "AURORA",
   "lookSoft": false

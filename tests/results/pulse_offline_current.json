@@ -2,140 +2,140 @@
  "engines": {
   "1": {
    "off": {
-    "motion": 0.0056,
-    "kickDiff": 2.78,
-    "lumaLift": 1.08,
-    "luma": 0.032,
-    "kickCoverage": 0.19
+    "motion": 0.0053,
+    "kickDiff": 2.44,
+    "lumaLift": 1.07,
+    "luma": 0.028,
+    "kickCoverage": 0.18
    },
    "pulse": {
-    "motion": 0.0072,
-    "kickDiff": 2.81,
-    "lumaLift": 1.14,
-    "luma": 0.034,
-    "kickCoverage": 0.23
+    "motion": 0.0078,
+    "kickDiff": 2.54,
+    "lumaLift": 1.18,
+    "luma": 0.03,
+    "kickCoverage": 0.26
    },
    "pulse+lumen": {
-    "motion": 0.0113,
-    "kickDiff": 3.19,
+    "motion": 0.013,
+    "kickDiff": 2.99,
     "lumaLift": 1.04,
-    "luma": 0.147,
-    "kickCoverage": 0.31
+    "luma": 0.107,
+    "kickCoverage": 0.35
    }
   },
   "2": {
    "off": {
-    "motion": 0.0099,
-    "kickDiff": 3.07,
-    "lumaLift": 1.04,
-    "luma": 0.065,
-    "kickCoverage": 0.41
+    "motion": 0.0067,
+    "kickDiff": 2.79,
+    "lumaLift": 1.06,
+    "luma": 0.06,
+    "kickCoverage": 0.29
    },
    "pulse": {
-    "motion": 0.0099,
-    "kickDiff": 2.57,
-    "lumaLift": 1.06,
-    "luma": 0.066,
-    "kickCoverage": 0.3
+    "motion": 0.0118,
+    "kickDiff": 3.71,
+    "lumaLift": 1.13,
+    "luma": 0.062,
+    "kickCoverage": 0.5
    },
    "pulse+lumen": {
-    "motion": 0.0203,
-    "kickDiff": 3.7,
-    "lumaLift": 1.09,
-    "luma": 0.208,
-    "kickCoverage": 0.54
+    "motion": 0.0259,
+    "kickDiff": 4.77,
+    "lumaLift": 1.16,
+    "luma": 0.167,
+    "kickCoverage": 0.67
    }
   },
   "6": {
    "off": {
-    "motion": 0.0043,
-    "kickDiff": 2.73,
-    "lumaLift": 1.06,
-    "luma": 0.043,
+    "motion": 0.0037,
+    "kickDiff": 2.68,
+    "lumaLift": 1.07,
+    "luma": 0.039,
     "kickCoverage": 0.06
    },
    "pulse": {
-    "motion": 0.0053,
-    "kickDiff": 2.67,
-    "lumaLift": 1.09,
-    "luma": 0.044,
-    "kickCoverage": 0.08
+    "motion": 0.0056,
+    "kickDiff": 3.22,
+    "lumaLift": 1.12,
+    "luma": 0.04,
+    "kickCoverage": 0.2
    },
    "pulse+lumen": {
-    "motion": 0.0071,
-    "kickDiff": 3.9,
-    "lumaLift": 1.05,
-    "luma": 0.155,
-    "kickCoverage": 0.23
+    "motion": 0.0081,
+    "kickDiff": 4.63,
+    "lumaLift": 1.06,
+    "luma": 0.112,
+    "kickCoverage": 0.35
    }
   },
   "11": {
    "off": {
-    "motion": 0.0056,
-    "kickDiff": 2.95,
-    "lumaLift": 1.04,
-    "luma": 0.052,
+    "motion": 0.0055,
+    "kickDiff": 2.56,
+    "lumaLift": 1.06,
+    "luma": 0.048,
     "kickCoverage": 0.2
    },
    "pulse": {
-    "motion": 0.0072,
-    "kickDiff": 2.98,
-    "lumaLift": 1.07,
-    "luma": 0.053,
-    "kickCoverage": 0.27
+    "motion": 0.0084,
+    "kickDiff": 3.23,
+    "lumaLift": 1.11,
+    "luma": 0.049,
+    "kickCoverage": 0.44
    },
    "pulse+lumen": {
-    "motion": 0.0107,
-    "kickDiff": 3.94,
-    "lumaLift": 1.07,
-    "luma": 0.177,
-    "kickCoverage": 0.44
+    "motion": 0.0137,
+    "kickDiff": 4.06,
+    "lumaLift": 1.1,
+    "luma": 0.134,
+    "kickCoverage": 0.58
    }
   },
   "13": {
    "off": {
-    "motion": 0.0038,
-    "kickDiff": 2.78,
-    "lumaLift": 1.07,
-    "luma": 0.038,
+    "motion": 0.0034,
+    "kickDiff": 2.55,
+    "lumaLift": 1.13,
+    "luma": 0.032,
     "kickCoverage": 0.06
    },
    "pulse": {
-    "motion": 0.0049,
-    "kickDiff": 2.58,
-    "lumaLift": 1.11,
-    "luma": 0.039,
-    "kickCoverage": 0.08
+    "motion": 0.0048,
+    "kickDiff": 2.86,
+    "lumaLift": 1.2,
+    "luma": 0.033,
+    "kickCoverage": 0.09
    },
    "pulse+lumen": {
-    "motion": 0.006,
-    "kickDiff": 4.2,
-    "lumaLift": 1.06,
-    "luma": 0.154,
-    "kickCoverage": 0.15
+    "motion": 0.0071,
+    "kickDiff": 4.55,
+    "lumaLift": 1.1,
+    "luma": 0.113,
+    "kickCoverage": 0.2
    }
   },
   "15": {
    "off": {
-    "motion": 0.0068,
-    "kickDiff": 2.18,
-    "lumaLift": 0.98,
-    "luma": 0.078,
-    "kickCoverage": 0.23
+    "motion": 0.0061,
+    "kickDiff": 2.19,
+    "lumaLift": 1,
+    "luma": 0.071,
+    "kickCoverage": 0.22
    },
    "pulse": {
-    "motion": 0.0079,
-    "kickDiff": 2.51,
-    "lumaLift": 1.01,
-    "luma": 0.079,
-    "kickCoverage": 0.29
+    "motion": 0.0089,
+    "kickDiff": 3.38,
+    "lumaLift": 1.04,
+    "luma": 0.072,
+    "kickCoverage": 0.38
    },
    "pulse+lumen": {
-    "motion": 0.0155,
-    "kickDiff": 3.3,
-    "lumaLift": 1.04,
-    "luma": 0.229,
-    "kickCoverage": 0.5
+    "motion": 0.0198,
+    "kickDiff": 4.48,
+    "lumaLift": 1.09,
+    "luma": 0.183,
+    "kickCoverage": 0.56
    }
   }
  },
