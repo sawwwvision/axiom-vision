@@ -1,0 +1,25 @@
+/* m11: PULSE カードと全体の仕上げ */
+body.pulseOff #avPulseBar{opacity:.4}
+.avCard h3 .avMini{font:500 10px system-ui;letter-spacing:.14em;padding:3px 10px;border-radius:999px;min-height:0}
+.avCard h3 .avMini.on{background:#b4d3ba;color:#101212;border-color:#b4d3ba}
+.avLamps{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:500 10px system-ui;letter-spacing:.14em;color:#9fb0a5}
+.avLamp{--v:0;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #26302b;border-radius:999px;background:rgba(180,211,186,calc(var(--v)*.28))}
+.avLamp i{width:8px;height:8px;border-radius:50%;background:#3a463f;box-shadow:0 0 calc(var(--v)*14px) rgba(200,240,210,var(--v));background:color-mix(in srgb,#e8fff0 calc(var(--v)*100%),#3a463f)}
+.avBeats{display:inline-flex;gap:4px;margin-left:auto}.avBeats i,#avStageBeat i{width:7px;height:7px;border-radius:50%;background:#2d3732;transition:background .06s}.avBeats i.on,#avStageBeat i.on{background:#e6f5ea}
+.avBpm{min-width:62px;text-align:right;font:11px ui-monospace,monospace;color:#c9d6cd}
+.avEnv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.avEnv span{display:block;font:500 9px system-ui;letter-spacing:.16em;color:#7f8e85}
+.avEnv b{display:block;height:3px;margin-top:4px;background:#b4d3ba;border-radius:2px;width:0;transition:width .03s linear}
+.avMacro label .avVal{order:3}
+.avNote{margin:8px 0 0;font-size:11px;color:#7f8e85;letter-spacing:.04em}
+#avStageBeat{position:absolute;right:14px;bottom:12px;z-index:4;display:flex;gap:5px;align-items:center;font:10px ui-monospace,monospace;color:#cfdcd2aa;pointer-events:none;text-shadow:0 1px 4px #000}
+#avStageBeat span{margin-left:4px;min-width:20px}
+body.av2 button{font-family:system-ui,sans-serif}
+#reel button,#reel select,#reel input{font:12px system-ui,sans-serif;letter-spacing:.06em}
+@media(max-width:700px){body.av2 header{flex-wrap:wrap;gap:4px}body.av2 header small#status{width:100%;text-align:left}body.av2 h1{font-size:15px;letter-spacing:.24em}
+ #avTop{gap:8px}#avTop>.seg{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}#avTop>.seg button{padding-left:4px;padding-right:4px}
+ #avTop .tools{width:100%;flex-wrap:wrap}#avTop .tools .seg{width:auto;display:inline-flex}#avTop .tools button{font-size:11px;padding:7px 11px}
+ #avHint{display:none}main{padding:12px}}
+#avPulseBar{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:10px 0 0;padding:10px 12px;background:#121614;border:1px solid #26302b;border-radius:10px}
+#avPulseBar .avLamps,#avPulseBar .avEnv{margin:0}
+@media(max-width:700px){#avPulseBar{grid-template-columns:1fr}}
+#avPulse .avMacro label{grid-template-columns:76px 1fr 56px}#avPulse .avMacro .avVal{white-space:nowrap}

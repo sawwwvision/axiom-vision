@@ -55,6 +55,24 @@
 
 公開版（Pages）での表示は、この回は端末のブラウザーにつながらず未確認。
 
+## 2.5.0-dev（2026-12-11、headless Chrome＋SwiftShader）
+音と映像の同期。素材：120 BPM のキック（毎拍）・スネア（2・4 拍）・ハット（裏拍）＋和音のパッド、16 秒。
+
+| 指標 | 2.4.0 | 2.5.0-dev |
+|---|---|---|
+| キックの検出（32 回） | 0 回（onset ≥ 0.3）、誤検出 16 | **32 回、遅延 中央値 10.6 ms**、誤検出 0 |
+| スネア（16 回）／ハット（32 回） | 区別なし | **16 回 10.3 ms ／ 31 回 9.4 ms**（誤検出 1 ／ 6） |
+| 拍のパルス（予測） | — | 29/32、音より 20〜28 ms 先（表示の遅れを先回り） |
+| 低音がキックのピークの 90% まで | lo 148 ms | lo 71 ms、kickEnv 20.5 ms |
+| 小さい音（×0.15）でのキック検出 | 0 回 | 32 回（自動ゲイン） |
+| オフライン描画（30 fps、6 エンジン）画面の動き | 1 倍 | **3〜7 倍** |
+| 同上 キックのフレームの明るさ ÷ 離れたフレーム | 0.97〜1.14 | **1.23〜1.54** |
+| AXIOM LINK 経由のキック検出（0.5 秒ごとの素材） | — | 2.0 回/秒（ローカル解析 2.2）、BPM 120 |
+
+結果：`tests/results/av_sync_{before,after}{,_quiet}.json`、`pulse_offline_after.json`、`link_calibration.json`。
+実時間の画面の反応（`av_sync` の visual）は SwiftShader の 6 fps では差が小さく出る（キック直後の変化 0.71→1.09〜1.45 倍）。物理 GPU（60 fps）での確認は未実施。
+回帰：engines（GPU / CPU 23 エンジン、エラー 0、後処理 linked）、flash_guard PASS、record_smoke PASS、link_calibration。SAE を使う E2E（sae_link_e2e など）は SAE の配信が要るので今回は未実施。
+
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
 - ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器
