@@ -12,14 +12,23 @@ const axiomLumen=(()=>{
   {id:'ice',name:'ICE',sh:[.26,.46,1],hi:[.86,.96,1],amt:.65,sat:.95},
   {id:'blood',name:'BLOOD MOON',sh:[.42,.05,.16],hi:[1,.45,.3],amt:.75,sat:1.2},
   {id:'acid',name:'ACID',sh:[.42,.1,.62],hi:[.82,1,.2],amt:.75,sat:1.3},
-  {id:'mono',name:'MONO',sh:[.9,.92,1],hi:[1,.97,.9],amt:.3,sat:0}];
+  {id:'mono',name:'MONO',sh:[.9,.92,1],hi:[1,.97,.9],amt:.3,sat:0},
+  // 柔らかい音・自然音用（m15 が音の性格で選ぶ）：淡い色、彩度を抑える
+  {id:'mist',name:'MIST',sh:[.62,.7,.82],hi:[1,.96,.9],amt:.55,sat:.72,soft:true},
+  {id:'moss',name:'MOSS',sh:[.4,.56,.46],hi:[.98,.95,.82],amt:.6,sat:.78,soft:true},
+  {id:'dawn',name:'DAWN',sh:[.6,.52,.74],hi:[1,.86,.74],amt:.6,sat:.8,soft:true},
+  {id:'sea',name:'SEA GLASS',sh:[.4,.62,.7],hi:[.9,1,.94],amt:.55,sat:.76,soft:true}];
+ const HARD=LOOKS.filter(L=>!L.soft&&L.id!=='natural'&&L.id!=='mono'),SOFT=LOOKS.filter(L=>L.soft);
  const P={on:true,ev:0,bloom:1,react:1,sat:1,look:'auto',cut:true};
  try{Object.assign(P,JSON.parse(localStorage.getItem('av.lumen')||'{}'))}catch(e){}
  const save=()=>{try{localStorage.setItem('av.lumen',JSON.stringify(P))}catch(e){}};
- let autoLook=1,lookFrom=LOOKS[1],lookTo=LOOKS[1],lookT=1;
+ let autoLook=0,autoSoft=false,lookFrom=LOOKS[1],lookTo=LOOKS[1],lookT=1;
  const lookNow=()=>{const k=lookT<1?lookT*lookT*(3-2*lookT):1,mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*k);return {sh:mix(lookFrom.sh,lookTo.sh),hi:mix(lookFrom.hi,lookTo.hi),amt:lookFrom.amt+(lookTo.amt-lookFrom.amt)*k,sat:lookFrom.sat+(lookTo.sat-lookFrom.sat)*k}};
- function setLook(id){const L=id==='auto'?LOOKS[autoLook]:LOOKS.find(x=>x.id===id)||LOOKS[0];if(L===lookTo)return;lookFrom=lookNow();lookFrom.name='';lookTo=L;lookT=0}
- function nextAutoLook(){autoLook=1+(autoLook%(LOOKS.length-2));if(P.look==='auto')setLook('auto')}
+ const autoPick=()=>{const pool=autoSoft?SOFT:HARD;return pool[autoLook%pool.length]};
+ function setLook(id){const L=id==='auto'?autoPick():LOOKS.find(x=>x.id===id)||LOOKS[0];if(L===lookTo)return;lookFrom=lookNow();lookFrom.name='';lookTo=L;lookT=0}
+ function nextAutoLook(){autoLook++;if(P.look==='auto')setLook('auto')}
+ // 音の性格（m15）が柔らかい⇔はっきりで切り替わった時、AUTO の配色をその系統へ
+ function setSoft(v){if(v===autoSoft)return;autoSoft=v;autoLook++;if(P.look==='auto')setLook('auto')}
  setLook(P.look);
  // 編集：小節（4 拍）でカメラのショット、フレーズ（8 小節）で形をカット、配色を替える
  const SHOTS=[[1,0,0,0],[.58,0,0,0],[1.65,0,0,0],[.8,.32,.16,-.1],[1.25,-.28,-.2,.12],[.7,-.12,-.22,-.16]];
@@ -30,7 +39,7 @@ const axiomLumen=(()=>{
    if(E.bars%4===0&&auto&&!hold&&!selectedClip){let n;do n=Math.floor(rng()*SHOTS.length);while(n===shot.i);shot.i=n}
    if(E.bars%8===0){nextAutoLook();if(auto&&!hold&&!selectedClip&&!rec&&age>duration*.3){advance();age=0;E.cuts++;axiomPulse.hit(.7)}}}
   E.lastPhase=s.barPhase}
- return {LOOKS,params:P,save,set(k,v){P[k]=v;if(k==='look')setLook(v);save()},look:lookNow,lookName:()=>lookTo.name,step:editStep,shot,edit:E,nextLook:nextAutoLook};
+ return {LOOKS,params:P,save,set(k,v){P[k]=v;if(k==='look')setLook(v);save()},look:lookNow,lookName:()=>lookTo.name,step:editStep,shot,edit:E,nextLook:nextAutoLook,setSoft,soft:()=>autoSoft,resetAuto(){autoSoft=false;autoLook=0;if(P.look==='auto')setLook('auto');lookFrom=lookTo;lookT=1}};
 })();
 window.axiomLumen=axiomLumen;
 cameraAt=(base=>T=>{const c=base(T),s=axiomLumen.shot;return {...c,zoom:c.zoom*s.z,twist:c.twist+s.r,x:c.x+s.x,y:c.y+s.y}})(cameraAt);
@@ -49,7 +58,7 @@ float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+react*(.45*
  up:H+`uniform sampler2D src;uniform vec2 texel;void main(){vec2 uv=gl_FragCoord.xy/res;vec3 c=vec3(0);
 c+=texture(src,uv+texel*vec2(-2,0)).rgb+texture(src,uv+texel*vec2(2,0)).rgb+texture(src,uv+texel*vec2(0,-2)).rgb+texture(src,uv+texel*vec2(0,2)).rgb;
 c+=2.*(texture(src,uv+texel*vec2(-1,-1)).rgb+texture(src,uv+texel*vec2(1,-1)).rgb+texture(src,uv+texel*vec2(-1,1)).rgb+texture(src,uv+texel*vec2(1,1)).rgb);frag=vec4(c/12.,1);}`,
- comp:H+`uniform sampler2D scene,fb,bloom,lum;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain,ev,react,kick,energy,bloomAmt,hdr,gradeAmt,sat,hueKick;uniform vec3 shTint,hiTint;
+ comp:H+`uniform sampler2D scene,fb,bloom,lum;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain,ev,react,kick,energy,bloomAmt,hdr,gradeAmt,sat,hueKick,milk;uniform vec3 shTint,hiTint;
 float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(1.87));}
@@ -59,7 +68,7 @@ vec2 off=c*rgb/vec2(asp,1.);vec3 s=vec3(texture(scene,q+off).r,texture(scene,q).
 if(hdr>.5){float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+react*(.45*kick+.3*energy));vec3 x=lin(s)*exv;x+=texture(bloom,uv).rgb*bloomAmt*(1.+react*.8*kick);x*=1.+ring*.6;
  col=aces(x*1.1);col=pow(col,vec3(1./2.2));col=mix(col,col*col*(3.-2.*col),.4);}else{col=s*(1.+ring*.5);}
 float l=dot(col,vec3(.2126,.7152,.0722));vec3 tint=mix(shTint,hiTint,smoothstep(.04,.75,l));col=mix(col,col*tint/max(dot(tint,vec3(.2126,.7152,.0722)),.05),gradeAmt);
-l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);col=mix(col,col.gbr,hueKick);
+l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);col=mix(col,col.gbr,hueKick);col=mix(col,col*.72+.2*hiTint/max(max(hiTint.r,hiTint.g),hiTint.b),milk);
 vec2 fc=(uv-.5)*vec2(asp,1.);float cs=cos(fbRot),sn=sin(fbRot);fc=mat2(cs,-sn,sn,cs)*fc/fbZoom/vec2(asp,1.);vec3 pv=texture(fb,fc+.5).rgb;
 col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,r);col+=(h1(dot(gl_FragCoord.xy,vec2(.1031,.3713))+fract(t*7.))-.5)*grain;frag=vec4(clamp(col,0.,1.),1.);}`};
  const PR={};try{for(const k in SRC)PR[k]=prog(SRC[k]);gpuReport21.lumen=half?'hdr':'ldr'}catch(e){gpuReport21.lumen=String(e);return off}
@@ -74,7 +83,7 @@ col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,r);col+=(h1
  function begin(){const p=axiomPulse.params,L=axiomLumen.params;active=(L.on||p.on)&&(p.impact>0||p.trails>0||L.on);if(!active){g.bindFramebuffer(g.FRAMEBUFFER,null);wasActive=false;return}size();
   if(!wasActive){for(const o of outs){g.bindFramebuffer(g.FRAMEBUFFER,o.fb);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT)}firstLum=true}g.bindFramebuffer(g.FRAMEBUFFER,scene.fb)}
  function end(){if(!active)return;wasActive=true;frames++;const f=axiomPulse.fx,s=axiomPulse.stats(),L=axiomLumen.params,look=axiomLumen.look(),hdr=L.on&&half;hdrNow=hdr;
-  const dt=Math.max(0,Math.min(.2,clock-lastClock));lastClock=clock;const ev=Math.pow(2,L.ev),react=L.react,kick=Math.min(1,s.kick),en=Math.min(1.2,s.env.all);
+  const dt=Math.max(0,Math.min(.2,clock-lastClock));lastClock=clock;const MS=window.axiomMod?axiomMod.lumen():{ev:0,react:1,bloom:1,sat:1,hue:0},ev=Math.pow(2,L.ev+MS.ev),react=L.react*MS.react,kick=Math.min(1,s.kick),en=Math.min(1.2,s.env.all);
   if(hdr){// 自動露出
    draw(PR.lum,lums[1-li],1,1);bindT(0,scene.t);bindT(1,lums[li].t);ii(PR.lum,'scene',0);ii(PR.lum,'prev',1);u(PR.lum,'dt',dt||1/60);u(PR.lum,'first',firstLum?1:0);g.drawArrays(g.TRIANGLES,0,3);li=1-li;firstLum=false;
    // 発光：明るい所を抜き出し、縮めて広げる
@@ -83,7 +92,7 @@ col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,r);col+=(h1
    g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);for(let i=bl.length-1;i>0;i--){draw(PR.up,bl[i-1],bl[i-1].w,bl[i-1].h);bindT(0,bl[i].t);ii(PR.up,'src',0);uv(PR.up,'texel',.5/bl[i].w,.5/bl[i].h);g.drawArrays(g.TRIANGLES,0,3)}g.disable(g.BLEND);}
   const dst=outs[oi],prev=outs[1-oi],P2=PR.comp;draw(P2,dst,W,H2);bindT(0,scene.t);bindT(1,prev.t);bindT(2,(bl[0]||scene).t);bindT(3,lums[li].t);ii(P2,'scene',0);ii(P2,'fb',1);ii(P2,'bloom',2);ii(P2,'lum',3);
   for(const k of ['rgb','flash','shockR','shockA','glitch','trails','fbZoom','fbRot','grain'])u(P2,k,f[k]);
-  const on=L.on;u(P2,'t',clock);u(P2,'ev',ev);u(P2,'react',on?react:0);u(P2,'kick',kick);u(P2,'energy',en);u(P2,'bloomAmt',on?.32*L.bloom:0);u(P2,'hdr',hdr?1:0);u(P2,'gradeAmt',on?look.amt:0);u(P2,'sat',on?look.sat*L.sat:1);u(P2,'hueKick',on?Math.min(.35,.25*react*s.snare):0);
+  const on=L.on;u(P2,'t',clock);u(P2,'ev',ev);u(P2,'react',on?react:0);u(P2,'kick',kick);u(P2,'energy',en);u(P2,'bloomAmt',on?.32*L.bloom*MS.bloom:0);u(P2,'hdr',hdr?1:0);u(P2,'gradeAmt',on?look.amt:0);u(P2,'sat',on?look.sat*L.sat*MS.sat:1);u(P2,'hueKick',on?Math.min(.35,.25*react*s.snare+MS.hue):0);u(P2,'milk',on?MS.milk||0:0);
   g.uniform3f(loc(P2,'shTint'),...look.sh);g.uniform3f(loc(P2,'hiTint'),...look.hi);g.drawArrays(g.TRIANGLES,0,3);
   g.bindFramebuffer(g.READ_FRAMEBUFFER,dst.fb);g.bindFramebuffer(g.DRAW_FRAMEBUFFER,null);g.blitFramebuffer(0,0,W,H2,0,0,W,H2,g.COLOR_BUFFER_BIT,g.NEAREST);g.bindFramebuffer(g.FRAMEBUFFER,null);
   for(let i=3;i>=1;i--){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,null)}g.activeTexture(g.TEXTURE0);oi=1-oi}

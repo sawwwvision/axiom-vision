@@ -1,0 +1,124 @@
+{
+ "url": "http://127.0.0.1:8799/index.html",
+ "seconds": 14,
+ "errs": [],
+ "nature": {
+  "softEnd": 0.975,
+  "softMeanLastHalf": 0.991,
+  "isSoft": true,
+  "onsetRate": 0.87,
+  "jag": 6.88,
+  "punchScale": 0.171,
+  "fxMax": {
+   "shake": 0.0012,
+   "flash": 0,
+   "glitch": 0,
+   "rgb": 0.0021,
+   "shockA": 0.3307
+  },
+  "moved": [
+   [
+    "coupling",
+    0.142
+   ],
+   [
+    "sonicForce",
+    0.271
+   ],
+   [
+    "intensity",
+    0.143
+   ],
+   [
+    "twist",
+    0.098
+   ],
+   [
+    "sat",
+    0.266
+   ],
+   [
+    "hue",
+    0.17
+   ],
+   [
+    "warp",
+    0.031
+   ],
+   [
+    "trails",
+    0.273
+   ]
+  ],
+  "routeChanges": 3,
+  "routes": [
+   "bright>sat",
+   "bright>detail",
+   "mid>coupling",
+   "energy>warp",
+   "low>twist"
+  ],
+  "look": "MOSS",
+  "lookSoft": true
+ },
+ "beat": {
+  "softEnd": 0.006,
+  "softMeanLastHalf": 0.031,
+  "isSoft": false,
+  "onsetRate": 2.79,
+  "jag": 5.06,
+  "punchScale": 0.995,
+  "fxMax": {
+   "shake": 0.0427,
+   "flash": 0.2785,
+   "glitch": 0.9948,
+   "rgb": 0.0082,
+   "shockA": 0.9948
+  },
+  "moved": [
+   [
+    "coupling",
+    0.176
+   ],
+   [
+    "sonicForce",
+    0.347
+   ],
+   [
+    "detail",
+    0.049
+   ],
+   [
+    "zoom",
+    0.111
+   ],
+   [
+    "twist",
+    0.421
+   ],
+   [
+    "sat",
+    0.299
+   ],
+   [
+    "hue",
+    0.14
+   ],
+   [
+    "warp",
+    0.059
+   ]
+  ],
+  "routeChanges": 4,
+  "routes": [
+   "high>twist",
+   "mid>hue",
+   "bright>sonicForce",
+   "low>zoom",
+   "bar>sat"
+  ],
+  "look": "AURORA",
+  "lookSoft": false
+ },
+ "pass": true
+}

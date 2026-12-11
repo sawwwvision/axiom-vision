@@ -91,6 +91,20 @@ engines（GPU、23 エンジン）：平均輝度 約 0.05 → **0.136**、標�
 - 5 形式とも線が描かれ（GPU は HDR 合成）、ページエラー 0。リールのオフライン書き出しは同じ入力で同じ画（決定的）。
 - 回帰：engines GPU（エラー 0）、flash_guard PASS、record_smoke PASS。スマホ幅でページエラー 0。
 
+### AUTO MOD（m15、音で動かす・自然音は柔らかく）
+`tests/automod.cjs`：実時間で 14 秒ずつ。自然音（帯域ノイズの風・水のうねり＋鳥のさえずり）と 120 BPM の打撃。
+
+| | 自然音 | 打撃 |
+|---|---|---|
+| やわらかさ（後半の平均） | 0.99 | 0.03 |
+| 点滅（露光）の最大 | 0 | 0.28 |
+| グリッチの最大 | 0 | 0.99 |
+| 揺れの最大 | 0.0012 | 0.043 |
+| AUTO の配色 | MOSS（やわらか系） | AURORA |
+| 動いたパラメーター（幅 0.03 以上） | 8 | 8 |
+
+回帰：lines PASS（オフラインの決定性を含む）、flash_guard PASS、record_smoke PASS、engines GPU エラー 0、pulse_offline エラー 0。
+
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
 - ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器

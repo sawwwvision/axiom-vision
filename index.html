@@ -93,6 +93,17 @@ body.av2 button{font-family:system-ui,sans-serif}
 #avLines.off .avMacro{opacity:.45}
 #avLines .avMacro label{grid-template-columns:76px 1fr 64px}#avLines .avMacro .avVal{white-space:nowrap}
 @media(max-width:520px){.avLineModes{grid-template-columns:repeat(3,1fr)}}
+/* m15: AUTO MOD カード */
+.avModSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.avModSeg button{padding:7px 4px;font-size:11px;min-height:0}
+.avModSeg button.on,#avMod .avDir button.on{background:#b4d3ba;color:#101212;border-color:#b4d3ba}
+.avModChar{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:10px;letter-spacing:.06em;color:#8d9a95;margin-bottom:10px}
+.avModTrack{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#9fb8c9,#c9b8a4 50%,#e0785a)}.avModTrack i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#eef3ef;box-shadow:0 0 0 2px #101212;transition:left .25s}
+.avModRoutes{display:grid;gap:5px;margin-top:8px}
+.avModRow{display:grid;grid-template-columns:5.5em 1.6em 5em 1fr;gap:6px;align-items:center;font-size:11px;color:#c7d6cb}.avModRow b{font-weight:400;color:#8d9a95;text-align:center}
+.avModBar{position:relative;height:6px;border-radius:3px;background:#222a26}.avModBar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#4b564f}.avModBar i{position:absolute;top:0;bottom:0;border-radius:3px;background:#b4d3ba}
+#avMod.off .avModRoutes,#avMod.off .avMacro{opacity:.45}
+#avMod .avMacro label{grid-template-columns:76px 1fr 64px}
+#avMod .avDir{display:grid;grid-template-columns:1fr 1fr;gap:6px}#avMod .avDir button{white-space:nowrap}
 </style><main><header><div><h1>AXIOM VISION</h1><small>FROM AXIOMS TO AESTHETICS · 公理から美へ · <span id="avVersion">2.4.0</span></small></div><small id="status">INITIALIZING</small></header><div id="stage"><canvas id="gl" width="960" height="540"></canvas><canvas id="scope" width="960" height="540"></canvas><div id="hud"></div><div id="safezone"></div><div id="linkcard" hidden role="dialog" aria-live="polite" aria-label="接続"></div></div><div id="meter"><div id="progress"></div></div><div class="bar"><button id="mic">MIC</button><button id="file">AUDIO FILE</button><input id="upload" type="file" accept="audio/*" hidden><button id="link" title="saww audio ecosystem / sound archeology の音で描く">SAE</button><button id="demo" class="on">DEMO</button><button id="auto" class="on">DIRECTOR ON</button><button id="next">NEXT</button><button id="hold">HOLD</button><button id="full">FULLSCREEN</button><button id="projector" title="操作画面と別の窓に映像だけを出す（プロジェクター・2 枚目の画面）">PROJECTOR / 投影</button><button id="hudbtn">HUD</button><button id="dimPreview" aria-pressed="true">DIM PREVIEW ON</button><button id="reset">RESET</button><button id="like">＋ FAVORITE</button></div><div id="linkbar" hidden role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 10px;font-size:11px;letter-spacing:.08em;color:#a9b6ad"><span id="linkstate" style="padding:4px 8px;border:1px solid #424c46;border-radius:4px">SAE</span><label style="display:flex;gap:6px;align-items:center">CHANNEL<select id="linkch" style="width:auto;margin:0;padding:4px 8px"><option value="65535">Master</option><option value="1">生き物 / Bio</option><option value="2">環境音 / Field</option><option value="3">音楽 / Music</option><option value="4">サンプラー / Sampler</option></select></label><span id="linkhelp"></span><button id="linkretry" hidden style="padding:4px 10px">接続 / RETRY</button><span id="linkcredit" style="flex-basis:100%;color:#8d9a95"></span></div><audio id="player" controls></audio><section id="reel"><h2>REEL STUDIO / 音響同期動画</h2><div class="controls"><label>画面 / FORMAT<select id="format"><option value="wide">16:9 / VJ</option><option value="portrait" selected>9:16 / REELS</option></select></label><label>出力解像度<select id="quality"><option value="1080">1080 / Full HD</option><option value="720" selected>720 / HD</option></select></label><label>FPS<select id="recfps"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label><label>尺<select id="length"><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">60秒</option><option value="90">90秒</option></select></label><label>音源の開始位置 (秒)<input id="startat" type="number" min="0" step="0.1" value="0"></label><label>演出<select id="reelstyle"><option value="1">短尺向け / Director</option><option value="0">通常 / VJ</option></select></label></div><div class="bar"><button id="guide">SAFE AREA</button><button id="rec">● RECORD CLIP</button><button id="stoprec" disabled>■ STOP</button></div><div class="bar"><button id="analyzeclips">ANALYZE / 3 CLIPS</button><button id="saveplan" disabled>EXPORT RENDER PLAN</button></div><div id="offlineinfo">音源から異なる3つの候補区間・演出を抽出。正確なフレーム書き出しは同梱のオフラインレンダラーでMP4に変換できます。</div><div id="candidates"></div><div id="recprogress"><div></div></div><div id="recstatus">音源ファイルまたはマイクを選択してください。画面内のHUD・ガイドは録画されません。</div><div id="clipout" hidden><video id="clipvideo" controls playsinline></video><a id="cliplink" download>動画を保存</a> <button id="shareclip">共有</button> <button id="copycaption" hidden>投稿文をコピー</button><textarea id="captiontext" hidden readonly rows="7" style="display:block;width:100%;margin-top:8px;background:#141917;color:#dfe7e1;border:1px solid #39443d;border-radius:6px;padding:8px;font:12px/1.6 system-ui"></textarea></div></section><div class="controls"><label>ENGINE A<select id="a"></select></label><label>ENGINE B<select id="b"></select></label><label>MORPH <output></output><input id="mix" type="range" min="0" max="100" value="0"></label><label>STYLE<select id="style"><option value="0">Ambient</option><option value="1" selected>Evolution</option><option value="2">Psychedelic</option><option value="3">Experimental</option></select></label><label>PACE <output></output><input id="pace" type="range" min="0" max="100" value="60"></label><label>NOVELTY <output></output><input id="novel" type="range" min="0" max="100" value="70"></label><label>DETAIL <output></output><input id="detail" type="range" min="0" max="100" value="60"></label><label>AUDIO GAIN <output></output><input id="gain" type="range" min="0" max="200" value="100"></label><label>INTENSITY <output></output><input id="intensity" type="range" min="10" max="100" value="75"></label><label>SCOPE <output></output><input id="scopelevel" type="range" min="0" max="100" value="0"></label><label>SCOPE MODE<select id="scopemode"><option value="0">リサージュ</option><option value="1">ステレオ XY</option><option value="2">オシロ</option><option value="3">円形</option><option value="4">オシロ＋リサージュ</option></select></label><label>PALETTE<select id="palette"><option value="-1">Director</option><option value="0">Mineral / cyan</option><option value="1">Ember / amber</option><option value="2">Iridescent</option><option value="3">Ink / ivory</option><option value="4">Marine / violet</option></select></label></div><section id="cinema" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">CINEMATIC DIRECTOR / 空間・物質・時間</h2><div class="controls"><label>視点 / CAMERA<select id="camera"><option value="0">Original / 固定</option><option value="1" selected>Journey / 視点移動</option><option value="2">Macro / 微細構造</option><option value="3">Orbit / 周回</option></select></label><label>物質感 / MATERIAL <output></output><input id="materialDepth" type="range" min="0" max="100" value="78"></label><label>構成の時間軸<select id="longArc"><option value="0">Original</option><option value="1" selected>Live / 5分</option><option value="2">Deep / 60分</option></select></label></div><div class="controls"><label>音響物質力 / SONIC FORCE <output></output><input id="sonicForce" type="range" min="0" max="100" value="75"></label><label>多層光学 / OPTICAL DEPTH <output></output><input id="optics" type="range" min="0" max="100" value="80"></label><label>長期構成 / DIRECTOR MEMORY <output></output><input id="directorMemory" type="range" min="0" max="100" value="85"></label></div><div id="sonicstatus" style="font:12px monospace;color:#b4d3ba">SONIC MATTER</div><div id="cinemastatus" style="font:12px monospace;margin:8px 0;color:#c7d6cb">CINEMATIC WORLD</div><div class="bar"><button id="audition">AUDITION / 3 WORLDS</button><button id="applyBest" disabled>APPLY SELECTED</button><button id="exportAudition" disabled>EXPORT REPORT</button></div><div id="auditionResults" class="controls" style="background:none;padding:0;border:0"></div><small>評価値は構図・色彩・変化の代理指標。人間の美的評価とは異なる。候補生成中はライブを一時停止。</small></section><section id="grammar" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL GRAMMAR / 映像文法</h2><div class="controls"><label>構成方式<select id="grammarMode"><option value="0">Original / 従来</option><option value="1" selected>Motif / 変奏と回帰</option><option value="2">Contrast / 対比と解放</option></select></label><label>モチーフ<select id="motif"></select></label><label>回帰の強さ <output></output><input id="recall" type="range" min="0" max="100" value="70"></label></div><div id="grammarStatus" role="status" style="font:12px monospace;color:#b4d3ba">MOTIF · VARIATION · CONTRAST · RETURN</div><small>音響の緩急・経過時間・過去の場面から次の生成系を選択。学習済み美的評価ではありません。</small></section><section id="evolution" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">EVOLUTION ATLAS / 生成規則の進化</h2><div class="controls"><label>生態相互作用 <output></output><input id="ecology" type="range" min="0" max="100" value="0"></label><label>変異幅 <output></output><input id="mutation" type="range" min="0" max="100" value="45"></label></div><div class="bar"><button id="evolve">EVOLVE / 2 GENERATIONS</button><button id="adopt" disabled>ADOPT SELECTED</button><button id="exportGenome" disabled>EXPORT GENOME</button><button id="importGenome">IMPORT GENOME</button><input id="genomefile" type="file" accept=".json,application/json" hidden></div><div id="evolutionStatus" role="status">3系統 × 2世代。音源を停止して実行。</div><div class="bar"><button id="atlasSave">EXPORT ATLAS</button><button id="atlasLoad">IMPORT ATLAS</button><input id="atlasFile" type="file" accept=".json" hidden><button id="atlasClear">CLEAR ATLAS</button></div><label for="adaptive16">Adaptive director</label><select id="adaptive16"><option value="1">ON</option><option value="0">OFF</option></select><div id="timbre16" role="status"></div><div id="temporalStatus" role="status"></div><button id="temporalExport">EXPORT TEMPORAL METRICS</button><div id="atlasStatus" role="status"></div><div id="atlasGrid" class="controls"></div><div id="evolutionResults" class="controls" style="background:none;padding:0;border:0;margin-top:10px"></div><small>評価は画像統計・変化・選好の代理指標。</small></section><section id="intel" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><small>VISUAL / AUDIO INTELLIGENCE</small><div class="controls"><label>自己評価<select id="assess"><option value="1">ON / 構成補助</option><option value="0">OFF</option></select></label><label>物理相互作用 <output></output><input id="coupling" type="range" min="0" max="100" value="65"></label><label>拍による場面遷移<select id="beatlock"><option value="1">ON / 推定拍</option><option value="0">OFF</option></select></label></div><div id="intelmeter" style="font:12px monospace;line-height:1.8;color:#c7d6cb">分析中</div><small>数値は映像の構成指標であり、脳活動や美的価値の測定ではありません。</small></section><section id="dna" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL DNA / PERSONAL INSTRUMENT</h2><div class="controls"><label>WORLD SEED<input id="worldseed" type="number" min="1" max="4294967295" value="773" style="width:100%;padding:8px;background:#202722;color:#eee;border:1px solid #424c46"></label><label>作家性 / SIGNATURE <output></output><input id="signature" type="range" min="0" max="100" value="65"></label></div><div class="bar"><button id="applyseed">REBUILD WORLD</button><button id="rejectscene">− PASS</button><button id="savedna">EXPORT DNA</button><button id="loaddna">IMPORT DNA</button><input id="dnafile" type="file" accept="application/json,.json" hidden><button id="cleardna">CLEAR TASTE</button></div><p id="dnainfo" aria-live="polite">初期世界を指定し、FAVORITE / PASSで作家の選好を蓄積。DNAはローカル保存・JSON移行可能。</p><small>DNAは生成条件と選好。ライブ演奏や物理状態の完全なスナップショットではありません。</small></section><section id="worldlab" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">WORLD INSTRUMENT / 世界の継承と再演</h2><div class="controls"><label>世界間継承 <output></output><input id="inherit" type="range" min="0" max="100" value="50"></label><label>再演収録上限<select id="takeLimit"><option value="10">10秒</option><option value="30" selected>30秒</option><option value="60">60秒</option></select></label></div><div class="bar"><button id="worldsave">SAVE WORLD</button><button id="worldload">LOAD WORLD</button><input id="worldfile" type="file" accept=".json" hidden><button id="worldfreeze">FREEZE WORLD</button><button id="transplant">TRANSFER NOW</button></div><div class="bar"><button id="takeRecord">CAPTURE TAKE</button><button id="takeStop" disabled>STOP TAKE</button><button id="takePlay" disabled>REPLAY TAKE</button><button id="takeSave" disabled>EXPORT TAKE</button><button id="takeLoad">IMPORT TAKE</button><input id="takefile" type="file" accept=".json" hidden></div><p id="worldstatus" aria-live="polite">世界状態を保存・復元。TAKEは描画時刻と音響特徴、操作結果を収録（音声本体は含まない）。</p><h2 style="font:500 13px system-ui;letter-spacing:.18em">PERFORMANCE I/O</h2><div class="bar"><button id="midiConnect">MIDI CONNECT</button><button id="oscConnect">OSC BRIDGE</button><button id="ioOff">DISCONNECT</button></div><p id="iostatus">MIDI CC 1–8: morph / pace / detail / intensity / coupling / scope / novelty / inheritance。OSCは同梱ローカルブリッジから接続。</p></section><p id="history"></p><details><summary>仕様 / 操作</summary>DEMOは無音の疑似入力。MICはマイク権限を許可。AUDIO FILEはローカル音源を再生・解析。DIRECTOR OFFでA/B/MORPH手動操作、HOLDは場面進行のみ停止。FAVORITEは現在のエンジンへのセッション内選択重みを増加。GPUはWebGL2と浮動小数点描画に対応する環境が必要。非対応の場合はCPU近似プレビュー（低解像度の反応拡散・顔料輸送を実行。3D質感は近似）に切り替わる。点滅を意図的に生成しないが光刺激に敏感な方は強度を下げて使用。</details></main><script>
 'use strict';const PI=Math.PI;const $=id=>document.getElementById(id),c=$('gl'),s=$('scope'),ctx=s.getContext('2d');const g=c.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});const names=['VOID / 星間','CYMATICS / 音響節線','QUASICRYSTAL / 準周期','MORPHOGENESIS / 反応拡散','PIGMENT / 顔料輸送','HYPERBOLIC / 双曲','OCEAN / 波動','JULIA / 複素写像','MANDALA / 対称性','DUNES / 砂紋','CELLULAR / 細胞','INTERFERENCE / 干渉','LIQUID METAL / 液体金属','OPTICAL GLASS / 透明体','STRUCTURAL COLOR / 構造色','EMERGENCE / 相互作用','WAVE ECOLOGY / 波動生態','HOPF MAP / 四次元投影','PHASE VORTEX / 位相特異点','ECOLOGY / 競合と再生','TESSERACT / 四次元超立方体','TORUS KNOT / 結び目','LIVING MEMBRANE / 生体膜'];for(const id of ['a','b','motif'])names.forEach((x,i)=>$(id).add(new Option(x,i)));$('b').value=2;$('motif').value=1;
 const gpuReport21={webgl2:!!g,floatColor:false,framebuffer:null,shader:null,reason:null};
@@ -158,7 +169,7 @@ const targets=[];let idx=0;const CS=96,CL=CS*CS;let caa=new Float32Array(CL),cbb
 let chosenFile=null;let ac,src,stream,an,anR,fileNode,source='DEMO',url,sourceVersion=0;const N=2048,w=new Float32Array(N),r=new Float32Array(N),spec=new Uint8Array(N/2),prev=new Float32Array(N/2);let lo=0,mi=0,hi=0,onset=0,avgFlux=.005,energy=0,avgEnergy=.1,stereo=false;function audioCtx(){ac=ac||new AudioContext();return ac}function detach(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(src)try{src.disconnect()}catch(e){}if(window.axiomPulse)axiomPulse.detach();src=null;an=anR=null;stereo=false;$('player').pause();$('player').style.display='none';if(url){$('player').removeAttribute('src');URL.revokeObjectURL(url);url=null}prev.fill(0);for(let x of ['mic','file','demo','link'])$(x).classList.remove('on');if(window.axiomLinkInput)window.axiomLinkInput.stop()}
 function attach(node,isStereo,monitor){src=node;stereo=isStereo;an=ac.createAnalyser();an.fftSize=N;an.smoothingTimeConstant=.65;if(isStereo){let split=ac.createChannelSplitter(2);src.connect(split);split.connect(an,0);anR=ac.createAnalyser();anR.fftSize=N;split.connect(anR,1)}else src.connect(an);if(monitor)src.connect(ac.destination);if(window.axiomPulse)axiomPulse.attach(src,monitor);}
 $('demo').onclick=()=>{selectedClip=null;sourceVersion++;detach();source='DEMO';$('demo').classList.add('on')};$('mic').onclick=async()=>{selectedClip=null;let request=++sourceVersion;detach();source='DEMO';$('demo').classList.add('on');try{audioCtx();await ac.resume();const incoming=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:2},echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(request!==sourceVersion){incoming.getTracks().forEach(t=>t.stop());return}stream=incoming;attach(ac.createMediaStreamSource(stream),(stream.getAudioTracks()[0].getSettings().channelCount||1)>1,false);source=stereo?'MIC STEREO':'MIC MONO';$('demo').classList.remove('on');$('mic').classList.add('on')}catch(e){if(request===sourceVersion){detach();source='DEMO · MIC unavailable';$('demo').classList.add('on')}}};$('file').onclick=()=>$('upload').click();$('upload').onchange=async()=>{let f=$('upload').files[0];if(!f)return;chosenFile=f;selectedClip=null;clipPlans=[];$('candidates').replaceChildren();$('saveplan').disabled=true;let request=++sourceVersion;detach();try{audioCtx();await ac.resume();if(request!==sourceVersion)return;url=URL.createObjectURL(f);$('player').src=url;fileNode=fileNode||ac.createMediaElementSource($('player'));attach(fileNode,true,true);source='FILE';$('player').style.display='block';$('file').classList.add('on');await $('player').play()}catch(e){if(request===sourceVersion){detach();source='DEMO · FILE unavailable';$('demo').classList.add('on')}}};
-let a=1,b=2,pa=0,pb=2,age=0,duration=13,clock=0,auto=true,hold=false,seed=1,history=[a],likes=Array(names.length).fill(0),visits=Array(names.length).fill(0),last=0,frames=0,fps=0,fsTime=0,force=false;const fam=[0,1,1,2,2,3,0,3,1,0,2,1,4,4,4,2,0,3,1,2,3,3,2],density=[.15,.55,.8,.7,.5,.9,.25,.9,.75,.35,.65,.55,.56,.35,.75,.78,.42,.68,.52,.7,.52,.48,.65];const val=id=>+$(id).value/100,lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x);
+let a=1,b=2,pa=0,pb=2,age=0,duration=13,clock=0,auto=true,hold=false,seed=1,history=[a],likes=Array(names.length).fill(0),visits=Array(names.length).fill(0),last=0,frames=0,fps=0,fsTime=0,force=false;const fam=[0,1,1,2,2,3,0,3,1,0,2,1,4,4,4,2,0,3,1,2,3,3,2],density=[.15,.55,.8,.7,.5,.9,.25,.9,.75,.35,.65,.55,.56,.35,.75,.78,.42,.68,.52,.7,.52,.48,.65];const val=id=>{const e=$(id),v=+e.value/100,m=window.axiomMod&&axiomMod.off[id];return m?Math.max(+e.min/100,Math.min(+e.max/100,v+m)):v},lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x);
 let offline=false,randomState=1;function rng(){if(!offline)return Math.random();randomState=(Math.imul(randomState,1664525)+1013904223)>>>0;return randomState/4294967296;}
 let intel={bpm:0,confidence:0,beat:false,chroma:Array(12).fill(0),note:'—',section:'静寂',brightness:0,contrast:0,detail:0,change:0,quality:.5,similarity:0},beatEnv=[],beatTimes=[],beatSample=0,lastOnset=-100,lastEval=-100,thumbLast=null,thumbMem=[],engineQuality=Array(names.length).fill(.5),slowE=0,slowFlux=0;const thumb=document.createElement('canvas');thumb.width=32;thumb.height=32;const tc=thumb.getContext('2d',{willReadFrequently:true});
 function resetIntel(){beatEnv=[];beatTimes=[];beatSample=0;lastOnset=-100;lastEval=-100;thumbLast=null;thumbMem=[];engineQuality.fill(.5);slowE=slowFlux=0;intel.bpm=intel.confidence=0;intel.chroma.fill(0);intel.note='—';intel.beat=false;intel.section='静寂';}
@@ -536,17 +547,17 @@ const axiomPulse=(()=>{
   const idx=Math.floor(phase+lead);B.fired=false;if(idx>lastIdx){lastIdx=idx;beatN++;B.beatPulse=conf>.3?Math.min(1,.4+conf):0;B.fired=B.beatPulse>0}if(idx<lastIdx-1)lastIdx=idx;
   if(trig.kick)downAcc[((beatN%4)+4)%4]+=trig.kick;for(let i=0;i<4;i++)downAcc[i]*=Math.exp(-dt/16);let dn=0;for(let i=1;i<4;i++)if(downAcc[i]>downAcc[dn])dn=i;
   B.beatPhase=((phase+lead)%1+1)%1;B.barPhase=((((beatN-dn)%4)+4)%4+B.beatPhase)/4;B.bpm=conf>.2?60/period:0;B.conf=conf;B.beatPulse*=Math.exp(-dt*7)}
- function effects(d,dt){const I=P.on?P.impact:0,K=987,C=22;
+ function effects(d,dt){const I=P.on?P.impact*(window.axiomMod?axiomMod.punchScale():1):0,K=987,C=22;
   // 減衰を先に、打撃を後に（低いフレームレートでも打撃のフレームに必ず出る）
   for(let s=0,n=Math.ceil(dt/.008);s<n;s++){const h=dt/n;spv+=(-K*spx-C*spv)*h;spx+=spv*h}
   punch*=Math.exp(-dt*9);trauma*=Math.exp(-dt*1.9);flashEnv*=Math.exp(-dt*11);glitchEnv*=Math.exp(-dt*18);shockAge+=dt;
   const kh=d.kickHit,bh=kh?0:d.beatHit;if(kh||bh){punch=Math.max(punch,(kh||bh*.35));spv+=(kh*3+bh)*I}
   trauma=Math.min(1,trauma+(d.snareHit*.45+(kh>.75?.15:0))*I);const sh=trauma*trauma;
-  if(kh>.6&&T-lastFlash>.34){lastFlash=T;flashEnv=.28*kh*Math.min(1.4,I)}
-  if(kh){shockAge=0;shockAmp=kh*Math.min(1.5,I)}if(d.snareHit>.75&&I>.5)glitchEnv=Math.max(glitchEnv,d.snareHit*Math.min(1.2,I));
+  const fg=window.axiomMod?axiomMod.flashGate():1;if(kh>.6&&T-lastFlash>.34&&fg>0){lastFlash=T;flashEnv=.28*kh*Math.min(1.4,I)*fg}
+  if(kh){shockAge=0;shockAmp=kh*Math.min(1.5,I)}if(d.snareHit>.75&&I>.5&&fg>.5)glitchEnv=Math.max(glitchEnv,d.snareHit*Math.min(1.2,I)*fg);
   const guard=typeof flashGuard!=='undefined'&&flashGuard.engaged;
   Object.assign(F,{zoomMul:Math.exp(-(.13*punch+.3*spx)*I),shakeX:sh*.07*noise(T*22,1),shakeY:sh*.07*noise(T*22,2),roll:sh*.06*noise(T*17,3),flash:guard?0:flashEnv,rgb:Math.min(.02,.0045*I*(d.snare+.6*d.kick+.35*d.hat)+.0015*I*d.highEnv),
-   shockR:.1+shockAge*2.2,shockA:shockAmp*Math.exp(-shockAge*5),glitch:guard?0:glitchEnv,trails:P.on?Math.min(.95,P.trails*(.85+.2*d.energyEnv)):0,fbZoom:1.003+.022*d.kickEnv*I,fbRot:.0035*I*(d.midEnv-.35),grain:.005});}
+   shockR:.1+shockAge*2.2,shockA:shockAmp*Math.exp(-shockAge*5),glitch:guard?0:glitchEnv,trails:P.on?Math.max(0,Math.min(.95,P.trails*(.85+.2*d.energyEnv)+(window.axiomMod?axiomMod.out.trails+.2*axiomMod.soft():0))):0,fbZoom:1.003+.022*d.kickEnv*I,fbRot:.0035*I*(d.midEnv-.35),grain:.005});}
  function step(dt){dt=Math.max(0,Math.min(.1,dt||0));if(!dt)return F;T+=dt;trig.kick=trig.snare=trig.hat=0;const src=mode();
   let m=src==='live'?measureLive(dt):src==='link'?measureLink():measureFallback();if(!m)m=measureFallback();analyse(m,dt,src);tempo(dt,m);
   for(const d of Object.values(D))d.v*=Math.exp(-dt*d.decay);
@@ -611,14 +622,23 @@ const axiomLumen=(()=>{
   {id:'ice',name:'ICE',sh:[.26,.46,1],hi:[.86,.96,1],amt:.65,sat:.95},
   {id:'blood',name:'BLOOD MOON',sh:[.42,.05,.16],hi:[1,.45,.3],amt:.75,sat:1.2},
   {id:'acid',name:'ACID',sh:[.42,.1,.62],hi:[.82,1,.2],amt:.75,sat:1.3},
-  {id:'mono',name:'MONO',sh:[.9,.92,1],hi:[1,.97,.9],amt:.3,sat:0}];
+  {id:'mono',name:'MONO',sh:[.9,.92,1],hi:[1,.97,.9],amt:.3,sat:0},
+  // 柔らかい音・自然音用（m15 が音の性格で選ぶ）：淡い色、彩度を抑える
+  {id:'mist',name:'MIST',sh:[.62,.7,.82],hi:[1,.96,.9],amt:.55,sat:.72,soft:true},
+  {id:'moss',name:'MOSS',sh:[.4,.56,.46],hi:[.98,.95,.82],amt:.6,sat:.78,soft:true},
+  {id:'dawn',name:'DAWN',sh:[.6,.52,.74],hi:[1,.86,.74],amt:.6,sat:.8,soft:true},
+  {id:'sea',name:'SEA GLASS',sh:[.4,.62,.7],hi:[.9,1,.94],amt:.55,sat:.76,soft:true}];
+ const HARD=LOOKS.filter(L=>!L.soft&&L.id!=='natural'&&L.id!=='mono'),SOFT=LOOKS.filter(L=>L.soft);
  const P={on:true,ev:0,bloom:1,react:1,sat:1,look:'auto',cut:true};
  try{Object.assign(P,JSON.parse(localStorage.getItem('av.lumen')||'{}'))}catch(e){}
  const save=()=>{try{localStorage.setItem('av.lumen',JSON.stringify(P))}catch(e){}};
- let autoLook=1,lookFrom=LOOKS[1],lookTo=LOOKS[1],lookT=1;
+ let autoLook=0,autoSoft=false,lookFrom=LOOKS[1],lookTo=LOOKS[1],lookT=1;
  const lookNow=()=>{const k=lookT<1?lookT*lookT*(3-2*lookT):1,mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*k);return {sh:mix(lookFrom.sh,lookTo.sh),hi:mix(lookFrom.hi,lookTo.hi),amt:lookFrom.amt+(lookTo.amt-lookFrom.amt)*k,sat:lookFrom.sat+(lookTo.sat-lookFrom.sat)*k}};
- function setLook(id){const L=id==='auto'?LOOKS[autoLook]:LOOKS.find(x=>x.id===id)||LOOKS[0];if(L===lookTo)return;lookFrom=lookNow();lookFrom.name='';lookTo=L;lookT=0}
- function nextAutoLook(){autoLook=1+(autoLook%(LOOKS.length-2));if(P.look==='auto')setLook('auto')}
+ const autoPick=()=>{const pool=autoSoft?SOFT:HARD;return pool[autoLook%pool.length]};
+ function setLook(id){const L=id==='auto'?autoPick():LOOKS.find(x=>x.id===id)||LOOKS[0];if(L===lookTo)return;lookFrom=lookNow();lookFrom.name='';lookTo=L;lookT=0}
+ function nextAutoLook(){autoLook++;if(P.look==='auto')setLook('auto')}
+ // 音の性格（m15）が柔らかい⇔はっきりで切り替わった時、AUTO の配色をその系統へ
+ function setSoft(v){if(v===autoSoft)return;autoSoft=v;autoLook++;if(P.look==='auto')setLook('auto')}
  setLook(P.look);
  // 編集：小節（4 拍）でカメラのショット、フレーズ（8 小節）で形をカット、配色を替える
  const SHOTS=[[1,0,0,0],[.58,0,0,0],[1.65,0,0,0],[.8,.32,.16,-.1],[1.25,-.28,-.2,.12],[.7,-.12,-.22,-.16]];
@@ -629,7 +649,7 @@ const axiomLumen=(()=>{
    if(E.bars%4===0&&auto&&!hold&&!selectedClip){let n;do n=Math.floor(rng()*SHOTS.length);while(n===shot.i);shot.i=n}
    if(E.bars%8===0){nextAutoLook();if(auto&&!hold&&!selectedClip&&!rec&&age>duration*.3){advance();age=0;E.cuts++;axiomPulse.hit(.7)}}}
   E.lastPhase=s.barPhase}
- return {LOOKS,params:P,save,set(k,v){P[k]=v;if(k==='look')setLook(v);save()},look:lookNow,lookName:()=>lookTo.name,step:editStep,shot,edit:E,nextLook:nextAutoLook};
+ return {LOOKS,params:P,save,set(k,v){P[k]=v;if(k==='look')setLook(v);save()},look:lookNow,lookName:()=>lookTo.name,step:editStep,shot,edit:E,nextLook:nextAutoLook,setSoft,soft:()=>autoSoft,resetAuto(){autoSoft=false;autoLook=0;if(P.look==='auto')setLook('auto');lookFrom=lookTo;lookT=1}};
 })();
 window.axiomLumen=axiomLumen;
 cameraAt=(base=>T=>{const c=base(T),s=axiomLumen.shot;return {...c,zoom:c.zoom*s.z,twist:c.twist+s.r,x:c.x+s.x,y:c.y+s.y}})(cameraAt);
@@ -648,7 +668,7 @@ float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+react*(.45*
  up:H+`uniform sampler2D src;uniform vec2 texel;void main(){vec2 uv=gl_FragCoord.xy/res;vec3 c=vec3(0);
 c+=texture(src,uv+texel*vec2(-2,0)).rgb+texture(src,uv+texel*vec2(2,0)).rgb+texture(src,uv+texel*vec2(0,-2)).rgb+texture(src,uv+texel*vec2(0,2)).rgb;
 c+=2.*(texture(src,uv+texel*vec2(-1,-1)).rgb+texture(src,uv+texel*vec2(1,-1)).rgb+texture(src,uv+texel*vec2(-1,1)).rgb+texture(src,uv+texel*vec2(1,1)).rgb);frag=vec4(c/12.,1);}`,
- comp:H+`uniform sampler2D scene,fb,bloom,lum;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain,ev,react,kick,energy,bloomAmt,hdr,gradeAmt,sat,hueKick;uniform vec3 shTint,hiTint;
+ comp:H+`uniform sampler2D scene,fb,bloom,lum;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain,ev,react,kick,energy,bloomAmt,hdr,gradeAmt,sat,hueKick,milk;uniform vec3 shTint,hiTint;
 float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(1.87));}
@@ -658,7 +678,7 @@ vec2 off=c*rgb/vec2(asp,1.);vec3 s=vec3(texture(scene,q+off).r,texture(scene,q).
 if(hdr>.5){float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+react*(.45*kick+.3*energy));vec3 x=lin(s)*exv;x+=texture(bloom,uv).rgb*bloomAmt*(1.+react*.8*kick);x*=1.+ring*.6;
  col=aces(x*1.1);col=pow(col,vec3(1./2.2));col=mix(col,col*col*(3.-2.*col),.4);}else{col=s*(1.+ring*.5);}
 float l=dot(col,vec3(.2126,.7152,.0722));vec3 tint=mix(shTint,hiTint,smoothstep(.04,.75,l));col=mix(col,col*tint/max(dot(tint,vec3(.2126,.7152,.0722)),.05),gradeAmt);
-l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);col=mix(col,col.gbr,hueKick);
+l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);col=mix(col,col.gbr,hueKick);col=mix(col,col*.72+.2*hiTint/max(max(hiTint.r,hiTint.g),hiTint.b),milk);
 vec2 fc=(uv-.5)*vec2(asp,1.);float cs=cos(fbRot),sn=sin(fbRot);fc=mat2(cs,-sn,sn,cs)*fc/fbZoom/vec2(asp,1.);vec3 pv=texture(fb,fc+.5).rgb;
 col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,r);col+=(h1(dot(gl_FragCoord.xy,vec2(.1031,.3713))+fract(t*7.))-.5)*grain;frag=vec4(clamp(col,0.,1.),1.);}`};
  const PR={};try{for(const k in SRC)PR[k]=prog(SRC[k]);gpuReport21.lumen=half?'hdr':'ldr'}catch(e){gpuReport21.lumen=String(e);return off}
@@ -673,7 +693,7 @@ col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,r);col+=(h1
  function begin(){const p=axiomPulse.params,L=axiomLumen.params;active=(L.on||p.on)&&(p.impact>0||p.trails>0||L.on);if(!active){g.bindFramebuffer(g.FRAMEBUFFER,null);wasActive=false;return}size();
   if(!wasActive){for(const o of outs){g.bindFramebuffer(g.FRAMEBUFFER,o.fb);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT)}firstLum=true}g.bindFramebuffer(g.FRAMEBUFFER,scene.fb)}
  function end(){if(!active)return;if(window.axiomScope)axiomScope.gl(scene,axiomLumen.params.on&&half);wasActive=true;frames++;const f=axiomPulse.fx,s=axiomPulse.stats(),L=axiomLumen.params,look=axiomLumen.look(),hdr=L.on&&half;hdrNow=hdr;
-  const dt=Math.max(0,Math.min(.2,clock-lastClock));lastClock=clock;const ev=Math.pow(2,L.ev),react=L.react,kick=Math.min(1,s.kick),en=Math.min(1.2,s.env.all);
+  const dt=Math.max(0,Math.min(.2,clock-lastClock));lastClock=clock;const MS=window.axiomMod?axiomMod.lumen():{ev:0,react:1,bloom:1,sat:1,hue:0},ev=Math.pow(2,L.ev+MS.ev),react=L.react*MS.react,kick=Math.min(1,s.kick),en=Math.min(1.2,s.env.all);
   if(hdr){// 自動露出
    draw(PR.lum,lums[1-li],1,1);bindT(0,scene.t);bindT(1,lums[li].t);ii(PR.lum,'scene',0);ii(PR.lum,'prev',1);u(PR.lum,'dt',dt||1/60);u(PR.lum,'first',firstLum?1:0);g.drawArrays(g.TRIANGLES,0,3);li=1-li;firstLum=false;
    // 発光：明るい所を抜き出し、縮めて広げる
@@ -682,7 +702,7 @@ col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,r);col+=(h1
    g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);for(let i=bl.length-1;i>0;i--){draw(PR.up,bl[i-1],bl[i-1].w,bl[i-1].h);bindT(0,bl[i].t);ii(PR.up,'src',0);uv(PR.up,'texel',.5/bl[i].w,.5/bl[i].h);g.drawArrays(g.TRIANGLES,0,3)}g.disable(g.BLEND);}
   const dst=outs[oi],prev=outs[1-oi],P2=PR.comp;draw(P2,dst,W,H2);bindT(0,scene.t);bindT(1,prev.t);bindT(2,(bl[0]||scene).t);bindT(3,lums[li].t);ii(P2,'scene',0);ii(P2,'fb',1);ii(P2,'bloom',2);ii(P2,'lum',3);
   for(const k of ['rgb','flash','shockR','shockA','glitch','trails','fbZoom','fbRot','grain'])u(P2,k,f[k]);
-  const on=L.on;u(P2,'t',clock);u(P2,'ev',ev);u(P2,'react',on?react:0);u(P2,'kick',kick);u(P2,'energy',en);u(P2,'bloomAmt',on?.32*L.bloom:0);u(P2,'hdr',hdr?1:0);u(P2,'gradeAmt',on?look.amt:0);u(P2,'sat',on?look.sat*L.sat:1);u(P2,'hueKick',on?Math.min(.35,.25*react*s.snare):0);
+  const on=L.on;u(P2,'t',clock);u(P2,'ev',ev);u(P2,'react',on?react:0);u(P2,'kick',kick);u(P2,'energy',en);u(P2,'bloomAmt',on?.32*L.bloom*MS.bloom:0);u(P2,'hdr',hdr?1:0);u(P2,'gradeAmt',on?look.amt:0);u(P2,'sat',on?look.sat*L.sat*MS.sat:1);u(P2,'hueKick',on?Math.min(.35,.25*react*s.snare+MS.hue):0);u(P2,'milk',on?MS.milk||0:0);
   g.uniform3f(loc(P2,'shTint'),...look.sh);g.uniform3f(loc(P2,'hiTint'),...look.hi);g.drawArrays(g.TRIANGLES,0,3);
   g.bindFramebuffer(g.READ_FRAMEBUFFER,dst.fb);g.bindFramebuffer(g.DRAW_FRAMEBUFFER,null);g.blitFramebuffer(0,0,W,H2,0,0,W,H2,g.COLOR_BUFFER_BIT,g.NEAREST);g.bindFramebuffer(g.FRAMEBUFFER,null);
   for(let i=3;i>=1;i--){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,null)}g.activeTexture(g.TEXTURE0);oi=1-oi}
@@ -772,6 +792,75 @@ precision highp float;out vec4 frag;uniform vec2 res;uniform sampler2D src;unifo
 })();
 window.axiomScope=axiomScope;
 axiomOffline.init=(base=>function(...a){axiomScope.reset();return base.apply(this,a)})(axiomOffline.init);
+
+/* ===== AUTO MOD (m15) ===== */
+// 音で動かす：作ってあるパラメーター（細かさ・強さ・物質感・光学・音の力・相互作用・寄り・回転・発光・彩度・色相・露出・うねり・残像）を
+// 音の特徴（低音・中音・高音・音量・キック・スネア・ハット・明るさ・うねり・小節）で自動に動かす。
+// 割り当ては 8 小節ごと（拍が無い時は 12 秒ごと）に入れ替わるので、同じ揺れだけにならない。
+// 音の性格：打撃が少なく立ち上がりがなだらかな音（自然音・柔らかい音）ほど「やわらか」。やわらかい時は淡い配色、
+// 揺れ・露光・グリッチ・衝撃波を抑え、ゆっくりした源（うねり・小節・高音の平均）でゆっくり動かす。
+const axiomMod=(()=>{
+ const P={on:true,amount:1,character:'auto',lock:false};
+ try{Object.assign(P,JSON.parse(localStorage.getItem('av.mod')||'{}'))}catch(e){}
+ const save=()=>{try{localStorage.setItem('av.mod',JSON.stringify(P))}catch(e){}};
+ // 動かす先：kind 'val' は既存のつまみ（val() に足す、範囲 0〜1 の単位）。他は描画側で使う
+ const TARGETS=[
+  {id:'detail',name:'細かさ',kind:'val',depth:.28},{id:'intensity',name:'強さ',kind:'val',depth:.22},
+  {id:'materialDepth',name:'物質感',kind:'val',depth:.35},{id:'optics',name:'光学',kind:'val',depth:.35},
+  {id:'sonicForce',name:'音の力',kind:'val',depth:.35},{id:'coupling',name:'相互作用',kind:'val',depth:.3},
+  {id:'zoom',name:'寄り',depth:.16},{id:'twist',name:'回転',depth:.35},{id:'bloom',name:'発光',depth:.9},
+  {id:'sat',name:'彩度',depth:.35},{id:'hue',name:'色相',depth:.22},{id:'ev',name:'露出',depth:.6},
+  {id:'warp',name:'うねり',depth:.12},{id:'trails',name:'残像',depth:.35}];
+ // 音の源。soft：やわらかい時に選ぶ、hard：はっきりした時に選ぶ
+ const SOURCES=[
+  {id:'low',name:'低音',soft:1,hard:1},{id:'mid',name:'中音',soft:1,hard:1},{id:'high',name:'高音',soft:1,hard:1},
+  {id:'energy',name:'音量',soft:1,hard:1},{id:'bright',name:'音の明るさ',soft:1,hard:1},{id:'swell',name:'うねり',soft:1,hard:0},
+  {id:'bar',name:'小節',soft:1,hard:1},{id:'kick',name:'キック',soft:0,hard:1},{id:'snare',name:'スネア',soft:0,hard:1},{id:'hat',name:'ハット',soft:0,hard:1}];
+ const S={low:0,mid:0,high:0,energy:0,bright:.5,swell:0,bar:0,kick:0,snare:0,hat:0};
+ const off={},out={zoom:0,twist:0,bloom:0,sat:0,hue:0,ev:0,warp:0,trails:0};
+ let routes=[],pk=0,ps=0,lastBar=-1,bars=0,since=0,soft=.5,softRaw=.5,onsetRate=0,jag=0,prevE=0,slowE=0,isSoft=false,changes=0,lastLink='';
+ const norm={};// 源ごとの自動ゲイン（最近の最大で割る）
+ function pickRoutes(){const pool=SOURCES.filter(s=>isSoft?s.soft:s.hard),tg=TARGETS.slice();routes=[];
+  for(let k=0;k<5&&tg.length;k++){const t=tg.splice(Math.floor(rng()*tg.length),1)[0],s=pool[Math.floor(rng()*pool.length)];routes.push({t,s,sign:rng()<.25?-1:1,v:0})}changes++}
+ function features(dt){const st=window.axiomPulse?axiomPulse.stats():null,e=st?st.env:{low:lo,mid:mi,high:hi,all:energy};
+  const tot=e.low+e.mid+e.high+1e-4;
+  const raw={low:e.low,mid:e.mid,high:e.high,energy:e.all,bright:(e.high+.5*e.mid)/tot,kick:st?Math.min(1,st.kick):onset,snare:st?Math.min(1,st.snare):0,hat:st?Math.min(1,st.hat):0};
+  slowE+=(e.all-slowE)*(1-Math.exp(-dt/2.5));raw.swell=Math.max(0,Math.min(1,.5+(e.all-slowE)*2.5));
+  raw.bar=st&&st.bpm>0&&st.conf>.35?.5+.5*Math.sin(2*Math.PI*st.barPhase):.5+.5*Math.sin(clock*.6);
+  // やわらかい時は全部の源をゆっくり（0.6 秒）、はっきりした時は打撃は速く
+  for(const k in S){const fast=k==='kick'||k==='snare'||k==='hat',v=raw[k];norm[k]=Math.max(v,(norm[k]||.2)*Math.exp(-dt/6),.08);const x=Math.min(1,v/norm[k]),tau=soft>.5?.6:fast?.04:.18,up=x>S[k];S[k]+=(x-S[k])*(1-Math.exp(-dt/(up?tau*.5:tau*1.6)))}
+  // 音の性格：キック・スネアの頻度（3 秒平均、毎秒）。0.7 回以下＝やわらか、2 回以上＝はっきり。jag（音量の急な変化）は表示用
+  const kk=st?st.kick:onset,ss=st?st.snare:0,hits=(kk>.8&&pk<=.8?1:0)+(ss>.8&&ps<=.8?.7:0);pk=kk;ps=ss;onsetRate=onsetRate*Math.exp(-dt/3)+hits/3;
+  const d=Math.abs(e.all-prevE)/Math.max(dt,1/240);prevE=e.all;jag+=(Math.min(20,d/(slowE+.05))-jag)*(1-Math.exp(-dt/2.5));
+  const punch=Math.max(0,Math.min(1,(onsetRate-.7)/1.3));softRaw=e.all<.04?softRaw:1-punch;
+  let target=P.character==='soft'?1:P.character==='hard'?0:softRaw;
+  // SAE の「環境音」チャンネルは自然音として扱う
+  if(P.character==='auto'&&typeof source!=='undefined'&&source.startsWith('SAE')&&$('linkch')&&$('linkch').value==='2')target=Math.max(target,.8);
+  soft+=(target-soft)*(1-Math.exp(-dt/(P.character==='auto'?2.5:.4)));
+  const was=isSoft;isSoft=was?soft>.42:soft>.58;if(isSoft!==was){if(window.axiomLumen&&axiomLumen.setSoft)axiomLumen.setSoft(isSoft);if(!P.lock)pickRoutes()}}
+ function step(dt){dt=Math.max(0,Math.min(.1,dt||0));if(!dt)return;features(dt);for(const k in off)off[k]=0;for(const k in out)out[k]=0;
+  if(!routes.length)pickRoutes();
+  const st=window.axiomPulse?axiomPulse.stats():null;since+=dt;
+  if(!P.lock&&!offline&&!replay){if(st&&st.bpm>0&&st.conf>.45){if(st.barPhase+.5<lastBar){bars++;if(bars%8===0){pickRoutes();since=0}}lastBar=st.barPhase}else if(since>12){pickRoutes();since=0}}
+  if(offline&&since>12){pickRoutes();since=0}
+  if(!P.on||P.amount<=0)return;const A=P.amount*(isSoft?.8:1);
+  for(const r of routes){const x=S[r.s.id],v=(r.sign>0?x:x-1)*r.t.depth*A;r.v=v;if(r.t.kind==='val')off[r.t.id]=(off[r.t.id]||0)+v;else out[r.t.id]+=v}}
+ // 打撃の演出（揺れ・露光・グリッチ・衝撃波）の倍率：やわらかいほど小さく
+ function reset(){for(const k in S)S[k]=k==='bright'?.5:0;for(const k in norm)delete norm[k];soft=softRaw=.5;onsetRate=jag=prevE=slowE=0;pk=ps=0;isSoft=false;lastBar=-1;bars=since=0;if(window.axiomLumen&&axiomLumen.resetAuto)axiomLumen.resetAuto();pickRoutes()}
+ const punchScale=()=>1-.85*soft;
+ // 点滅（露光）とグリッチは「はっきり」と分かってから（最初は中間 0.5 から始まるので、判定がつくまで点滅しない）
+ const flashGate=()=>Math.max(0,Math.min(1,(.45-soft)/.3));
+ return {params:P,save,set(k,v){P[k]=v;if(k==='lock'&&!v)since=0;save()},step,off,out,routes:()=>routes,reset,reshuffle(){pickRoutes();since=0},
+  punchScale,flashGate,soft:()=>soft,isSoft:()=>isSoft,sources:S,
+  lumen:()=>({ev:out.ev+.2*soft,react:1-.6*soft,bloom:Math.max(.2,1+out.bloom+.25*soft),sat:Math.max(.2,1+out.sat-.3*soft),hue:Math.max(0,out.hue),milk:.5*soft}),
+  stats:()=>({soft:+soft.toFixed(3),softRaw:+softRaw.toFixed(3),isSoft,onsetRate:+onsetRate.toFixed(2),jag:+jag.toFixed(2),changes,routes:routes.map(r=>`${r.s.id}>${r.t.id}`),off:{...off},out:{...out}})};
+})();
+window.axiomMod=axiomMod;
+// 描画への接続：PULSE の打撃演出・うねり・残像・カメラ
+pulseTick=(base=>function(){base();const dt=offline?1/offlineFps:Math.max(0,Math.min(.1,clock-(pulseTick.lastC??clock)));pulseTick.lastC=clock;axiomMod.step(dt||1/60)})(pulseTick);
+lumenWarp=(base=>()=>{const w=base(),s=axiomMod.soft(),k=axiomMod.params.on?1:0;return [w[0]*(1-.45*s)*.75+k*Math.max(0,axiomMod.out.warp),w[1]*(1-.9*s)]})(lumenWarp);
+cameraAt=(base=>T=>{const c=base(T),o=axiomMod.out;return {...c,zoom:c.zoom*(1+o.zoom),twist:c.twist+o.twist}})(cameraAt);
+axiomOffline.init=(base=>function(...a){const r=base.apply(this,a);axiomMod.reset();return r})(axiomOffline.init);
 
 /* ===== UI 2.4 (m07) ===== */
 (()=>{const mk=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))e.setAttribute(n,v);e.append(...k);return e};
@@ -935,6 +1024,34 @@ setInterval(()=>{sync();const st=Sc.stats(),sr=an?ac.sampleRate:(linkLive?linkSR
 sync();const look=$('avLook');if(look)look.before(card);else panel.append(card);
 })();
 /* ===== /UI LINES ===== */
+/* ===== UI AUTO MOD (m15) ===== */
+(()=>{const mk=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))e.setAttribute(n,v);e.append(...k);return e};
+const panel=$('avPanel'),M=axiomMod;if(!panel)return;
+const card=mk('div',{class:'avCard',id:'avMod'}),tog=mk('button',{type:'button',class:'avMini',title:'作ったパラメーターを音で自動に動かす'});card.append(mk('h3',{},'AUTO MOD / 音で動かす',tog));
+// 音の性格
+const seg=mk('div',{class:'avModSeg',role:'group','aria-label':'音の性格'});
+for(const[id,label,tip]of [['auto','AUTO','音から自動で判定'],['soft','やわらか','自然音・柔らかい音：淡い色、揺れ・点滅を抑える'],['hard','はっきり','打撃のある音楽：強い打撃の演出']]){const b=mk('button',{type:'button','data-id':id,title:tip},label);b.onclick=()=>{M.set('character',id);sync()};seg.append(b)}
+const meter=mk('div',{class:'avModChar'},mk('span',{},'やわらか'),mk('div',{class:'avModTrack'},mk('i',{})),mk('span',{},'はっきり'));card.append(seg,meter);
+// 量
+const macro=mk('div',{class:'avMacro'});card.append(macro);
+const r=mk('input',{type:'range',min:0,max:200,step:1,value:Math.round(M.params.amount*100),'aria-label':'自動の量'}),o=mk('output',{hidden:''}),show=mk('output',{class:'avVal'});
+const upd=()=>show.textContent=r.value+'%';r.oninput=()=>{M.set('amount',+r.value/100);upd()};upd();macro.append(mk('label',{},mk('span',{},'自動の量',mk('small',{},'AMOUNT')),show,o,r));
+// 今の割り当て
+const list=mk('div',{class:'avModRoutes','aria-live':'off'});card.append(list);
+const row=mk('div',{class:'avDir',style:'margin-top:8px'}),shuf=mk('button',{type:'button',title:'割り当てを今すぐ入れ替える'},'↻ 入れ替え'),lock=mk('button',{type:'button',title:'今の割り当てを固定（小節ごとの入れ替えを止める）'});row.append(shuf,lock);card.append(row);
+const note=mk('p',{class:'avNote'});card.append(note);
+shuf.onclick=()=>{M.reshuffle();draw(true)};lock.onclick=()=>{M.set('lock',!M.params.lock);sync()};tog.onclick=()=>{M.set('on',!M.params.on);sync()};
+let sig='';const rows=[];
+function draw(force){const R=M.routes(),k=R.map(x=>x.s.id+x.t.id+x.sign).join();if(force||k!==sig){sig=k;list.replaceChildren();rows.length=0;
+  for(const x of R){const bar=mk('i',{}),el=mk('div',{class:'avModRow'},mk('span',{},x.s.name),mk('b',{title:x.sign<0?'逆向き（音が大きいほど下げる）':''},x.sign<0?'↘':'→'),mk('span',{},x.t.name),mk('div',{class:'avModBar'},bar));list.append(el);rows.push([x,bar])}}
+ for(const[x,bar]of rows){const v=Math.max(-1,Math.min(1,x.v/(x.t.depth*Math.max(.01,M.params.amount))));bar.style.left=v<0?(50+50*v)+'%':'50%';bar.style.width=Math.abs(50*v)+'%'}
+ meter.querySelector('i').style.left=((1-M.soft())*100).toFixed(1)+'%'}
+function sync(){tog.textContent=M.params.on?'ON':'OFF';tog.classList.toggle('on',M.params.on);card.classList.toggle('off',!M.params.on);seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===M.params.character));lock.textContent=M.params.lock?'🔒 固定中':'🔓 自動入れ替え';lock.classList.toggle('on',M.params.lock)}
+setInterval(()=>{draw(false);const st=M.stats();note.textContent=`${st.isSoft?'やわらか：淡い色・揺れと点滅を抑える':'はっきり：打撃の演出'} · 入れ替え ${st.changes} 回`},120);
+sync();draw(true);const lines=$('avLines');if(lines)lines.before(card);else panel.append(card);
+})();
+/* ===== /UI AUTO MOD ===== */
+
 
 
 
