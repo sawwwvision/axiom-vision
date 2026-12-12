@@ -5,7 +5,7 @@
   "vision": {
    "app": "saww-sound-archeology",
    "state": "CONNECTED",
-   "rms": 0.046365730464458466,
+   "rms": 0.0445910207927227,
    "format": "portrait",
    "sources": [
     "サティ「ジムノペディ 第1番」 · Mutopia · Dover Edition · Evin Robertson · Public Domain",
@@ -15,7 +15,7 @@
     "feature": true,
     "spectrum": true,
     "pcm": true,
-    "pcmExp": 1796951518181,
+    "pcmExp": 1797024648015,
     "events": true,
     "metadata": true,
     "channels": [
@@ -27,20 +27,22 @@
    }
   },
   "ssaStatus": "AXIOM VISION の窓で、形を選んで「録画」を押すと音つきの動画になります。",
+  "endcard": true,
+  "caption": "「ジムノペディ 第1番」の音から生まれた映像。\n\n♪ サティ「ジムノペディ 第1番」 · Mutopia · Dover Edition · Evin Robertson · Public Domain\n♪ Piano: Salamander Grand Piano · Alexander Holm · CC BY 3.0\n\nSound: sound archeology https://sawwaudio.github.io/sound-archeology/\nVisual: AXIOM VISION https://sawwwvision.github.io/axiom-vision/\n\n#soundarcheology #AXIOMVISION #クラシック #classicalmusic #publicdomain #visualizer #名曲",
   "reel": {
-   "bytes": 451974,
+   "bytes": 585940,
    "info": {
     "mode": "audio",
     "app": "sound archeology",
-    "underruns": 3,
-    "sent": 348160,
+    "underruns": 4,
+    "sent": 462848,
     "bysa": false
    },
    "audio": {
-    "duration": 8.22,
-    "rms": 0.03068845220307678
+    "duration": 14.52,
+    "rms": 0.03429720697209028
    },
-   "status": "録画完了 · video/webm;codecs=vp9,opus · 0.4 MB · sound archeology の音声つき"
+   "status": "録画完了 · video/webm;codecs=vp9,opus · 0.6 MB · sound archeology の音声つき"
   },
   "errors": [],
   "pass": true
@@ -51,7 +53,7 @@
   "vision": {
    "app": "saww-sound-archeology",
    "state": "CONNECTED",
-   "rms": 0.013424406759440899,
+   "rms": 0.035212401300668716,
    "ui": "sound archeology · 接続中 · Master"
   },
   "errors": [],

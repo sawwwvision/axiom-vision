@@ -1,0 +1,61 @@
+{
+ "SAE": {
+  "btnVisible": true,
+  "connectedAfterS": 1,
+  "beforePlay": {
+   "state": "CONNECTED",
+   "live": true,
+   "label": "◎ SAE の音ここに戻す"
+  },
+  "liveAfterPlayS": 1,
+  "playing": {
+   "state": "CONNECTED",
+   "live": true,
+   "label": "◎ SAE の音ここに戻す"
+  },
+  "bigLive": true,
+  "previewAfterBig": {
+   "state": "DISCONNECTED",
+   "live": false,
+   "label": "大きい AXIOM VISION で表示中ここに戻す"
+  },
+  "backLiveS": 1,
+  "previewBack": {
+   "state": "CONNECTED",
+   "live": true,
+   "label": "◎ SAE の音ここに戻す"
+  },
+  "closed": true,
+  "errors": []
+ },
+ "SSA": {
+  "btnVisible": true,
+  "connectedAfterS": 11,
+  "beforePlay": {
+   "state": "CONNECTED",
+   "live": true,
+   "label": "◎ sound archeology の音ここに戻す"
+  },
+  "liveAfterPlayS": 1,
+  "playing": {
+   "state": "CONNECTED",
+   "live": true,
+   "label": "◎ sound archeology の音ここに戻す"
+  },
+  "bigLive": true,
+  "previewAfterBig": {
+   "state": "DISCONNECTED",
+   "live": false,
+   "label": "大きい AXIOM VISION で表示中ここに戻す"
+  },
+  "backLiveS": 1,
+  "previewBack": {
+   "state": "CONNECTED",
+   "live": true,
+   "label": "◎ sound archeology の音ここに戻す"
+  },
+  "closed": true,
+  "errors": []
+ },
+ "pass": true
+}
