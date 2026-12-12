@@ -1,39 +1,39 @@
 {
  "before": {
-  "frames": 44,
+  "frames": 40,
   "rec": true
  },
  "hidden": {
   "rec": true,
   "bg": {
    "running": true,
-   "ticks": 9
+   "ticks": 5
   },
-  "frames": 54
+  "frames": 46
  },
  "back": {
   "rec": true,
   "bg": {
    "running": false,
-   "ticks": 9
+   "ticks": 5
   },
-  "frames": 61
+  "frames": 50
  },
  "clip": {
-  "bytes": 906026,
+  "bytes": 518397,
   "info": {
    "mode": "audio",
    "app": "SAE",
-   "underruns": 2,
-   "sent": 552960,
+   "underruns": 3,
+   "sent": 503808,
    "bysa": false
   },
   "audio": {
-   "duration": 13.14,
-   "rms": 0.021252368061895576
+   "duration": 13.56,
+   "rms": 0.01873591582559654
   }
  },
  "errors": [],
- "hiddenFrames": 10,
+ "hiddenFrames": 6,
  "pass": true
 }

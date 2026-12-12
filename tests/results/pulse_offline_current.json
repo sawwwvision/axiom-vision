@@ -1,0 +1,143 @@
+{
+ "engines": {
+  "1": {
+   "off": {
+    "motion": 0.0053,
+    "kickDiff": 2.44,
+    "lumaLift": 1.07,
+    "luma": 0.028,
+    "kickCoverage": 0.18
+   },
+   "pulse": {
+    "motion": 0.0078,
+    "kickDiff": 2.54,
+    "lumaLift": 1.18,
+    "luma": 0.03,
+    "kickCoverage": 0.26
+   },
+   "pulse+lumen": {
+    "motion": 0.013,
+    "kickDiff": 2.99,
+    "lumaLift": 1.04,
+    "luma": 0.107,
+    "kickCoverage": 0.35
+   }
+  },
+  "2": {
+   "off": {
+    "motion": 0.0067,
+    "kickDiff": 2.79,
+    "lumaLift": 1.06,
+    "luma": 0.06,
+    "kickCoverage": 0.29
+   },
+   "pulse": {
+    "motion": 0.0118,
+    "kickDiff": 3.71,
+    "lumaLift": 1.13,
+    "luma": 0.062,
+    "kickCoverage": 0.5
+   },
+   "pulse+lumen": {
+    "motion": 0.0259,
+    "kickDiff": 4.77,
+    "lumaLift": 1.16,
+    "luma": 0.167,
+    "kickCoverage": 0.67
+   }
+  },
+  "6": {
+   "off": {
+    "motion": 0.0037,
+    "kickDiff": 2.68,
+    "lumaLift": 1.07,
+    "luma": 0.039,
+    "kickCoverage": 0.06
+   },
+   "pulse": {
+    "motion": 0.0056,
+    "kickDiff": 3.22,
+    "lumaLift": 1.12,
+    "luma": 0.04,
+    "kickCoverage": 0.2
+   },
+   "pulse+lumen": {
+    "motion": 0.0081,
+    "kickDiff": 4.63,
+    "lumaLift": 1.06,
+    "luma": 0.112,
+    "kickCoverage": 0.35
+   }
+  },
+  "11": {
+   "off": {
+    "motion": 0.0055,
+    "kickDiff": 2.56,
+    "lumaLift": 1.06,
+    "luma": 0.048,
+    "kickCoverage": 0.2
+   },
+   "pulse": {
+    "motion": 0.0084,
+    "kickDiff": 3.23,
+    "lumaLift": 1.11,
+    "luma": 0.049,
+    "kickCoverage": 0.44
+   },
+   "pulse+lumen": {
+    "motion": 0.0137,
+    "kickDiff": 4.06,
+    "lumaLift": 1.1,
+    "luma": 0.134,
+    "kickCoverage": 0.58
+   }
+  },
+  "13": {
+   "off": {
+    "motion": 0.0034,
+    "kickDiff": 2.55,
+    "lumaLift": 1.13,
+    "luma": 0.032,
+    "kickCoverage": 0.06
+   },
+   "pulse": {
+    "motion": 0.0048,
+    "kickDiff": 2.86,
+    "lumaLift": 1.2,
+    "luma": 0.033,
+    "kickCoverage": 0.09
+   },
+   "pulse+lumen": {
+    "motion": 0.0071,
+    "kickDiff": 4.55,
+    "lumaLift": 1.1,
+    "luma": 0.113,
+    "kickCoverage": 0.2
+   }
+  },
+  "15": {
+   "off": {
+    "motion": 0.0061,
+    "kickDiff": 2.19,
+    "lumaLift": 1,
+    "luma": 0.071,
+    "kickCoverage": 0.22
+   },
+   "pulse": {
+    "motion": 0.0089,
+    "kickDiff": 3.38,
+    "lumaLift": 1.04,
+    "luma": 0.072,
+    "kickCoverage": 0.38
+   },
+   "pulse+lumen": {
+    "motion": 0.0198,
+    "kickDiff": 4.48,
+    "lumaLift": 1.09,
+    "luma": 0.183,
+    "kickCoverage": 0.56
+   }
+  }
+ },
+ "errors": []
+}

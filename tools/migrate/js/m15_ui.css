@@ -1,0 +1,11 @@
+/* m15: AUTO MOD カード */
+.avModSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.avModSeg button{padding:7px 4px;font-size:11px;min-height:0}
+.avModSeg button.on,#avMod .avDir button.on{background:#b4d3ba;color:#101212;border-color:#b4d3ba}
+.avModChar{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:10px;letter-spacing:.06em;color:#8d9a95;margin-bottom:10px}
+.avModTrack{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#9fb8c9,#c9b8a4 50%,#e0785a)}.avModTrack i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#eef3ef;box-shadow:0 0 0 2px #101212;transition:left .25s}
+.avModRoutes{display:grid;gap:5px;margin-top:8px}
+.avModRow{display:grid;grid-template-columns:5.5em 1.6em 5em 1fr;gap:6px;align-items:center;font-size:11px;color:#c7d6cb}.avModRow b{font-weight:400;color:#8d9a95;text-align:center}
+.avModBar{position:relative;height:6px;border-radius:3px;background:#222a26}.avModBar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#4b564f}.avModBar i{position:absolute;top:0;bottom:0;border-radius:3px;background:#b4d3ba}
+#avMod.off .avModRoutes,#avMod.off .avMacro{opacity:.45}
+#avMod .avMacro label{grid-template-columns:76px 1fr 64px}
+#avMod .avDir{display:grid;grid-template-columns:1fr 1fr;gap:6px}#avMod .avDir button{white-space:nowrap}

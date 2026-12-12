@@ -1,0 +1,192 @@
+{
+ "url": "http://127.0.0.1:8799/index.html",
+ "fs_native": {
+  "before": "wide",
+  "on": {
+   "state": {
+    "native": true,
+    "pseudo": false,
+    "count": 1,
+    "format": "wide"
+   },
+   "stage": [
+    1280,
+    800
+   ],
+   "canvas": [
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ],
+   "exitShown": true,
+   "hudHidden": true
+  },
+  "off": {
+   "state": {
+    "native": false,
+    "pseudo": false,
+    "count": 1,
+    "format": "wide"
+   }
+  },
+  "errs": []
+ },
+ "fs_noapi": {
+  "before": "portrait",
+  "on": {
+   "state": {
+    "native": false,
+    "pseudo": true,
+    "count": 1,
+    "format": "portrait"
+   },
+   "stage": [
+    390,
+    844
+   ],
+   "canvas": [
+    390,
+    844
+   ],
+   "view": [
+    390,
+    844
+   ],
+   "exitShown": true,
+   "hudHidden": true
+  },
+  "off": {
+   "state": {
+    "native": false,
+    "pseudo": false,
+    "count": 1,
+    "format": "portrait"
+   }
+  },
+  "errs": []
+ },
+ "dream": {
+  "poolX": [
+   -0.44,
+   0.434
+  ],
+  "focus": [
+   0.043,
+   0.162
+  ],
+  "emerge": [
+   0.15,
+   1
+  ],
+  "emergeLowShare": 0.28
+ },
+ "morph": {
+  "maxStep": 0.07,
+  "samples": 160,
+  "cutCode": false
+ },
+ "engines": {
+  "14": {
+   "name": "PHYLLOTAXIS / 葉序",
+   "mean": 0.567,
+   "sd": 0.142
+  },
+  "23": {
+   "name": "FIELD LINES / 磁力線",
+   "mean": 0.176,
+   "sd": 0.092
+  },
+  "24": {
+   "name": "CAUSTICS / 水底の光",
+   "mean": 0.526,
+   "sd": 0.251
+  },
+  "25": {
+   "name": "AURORA / オーロラ",
+   "mean": 0.546,
+   "sd": 0.101
+  },
+  "26": {
+   "name": "DIATOM / 珪藻",
+   "mean": 0.291,
+   "sd": 0.165
+  }
+ },
+ "light": {
+  "circle": {
+   "name": "circle",
+   "w": [
+    0.99,
+    0,
+    0,
+    0
+   ],
+   "lamt": 1,
+   "luma": 0.114
+  },
+  "ring": {
+   "name": "ring",
+   "w": [
+    0.01,
+    0.99,
+    0,
+    0
+   ],
+   "lamt": 1,
+   "luma": 0.109
+  },
+  "band": {
+   "name": "band",
+   "w": [
+    0,
+    0.02,
+    0.98,
+    0
+   ],
+   "lamt": 1,
+   "luma": 0.114
+  },
+  "scatter": {
+   "name": "scatter",
+   "w": [
+    0,
+    0,
+    0.01,
+    0.99
+   ],
+   "lamt": 1,
+   "luma": 0.118
+  },
+  "none": {
+   "name": "none",
+   "w": [
+    0,
+    0,
+    0,
+    0.01
+   ],
+   "lamt": 1,
+   "luma": 0.197
+  }
+ },
+ "fxMax": {
+  "luma": 0.22,
+  "now": {
+   "reverb": 1,
+   "delay": 1,
+   "interval": 0.29999999995665716
+  }
+ },
+ "names": {
+  "count": 27,
+  "has14": "PHYLLOTAXIS / 葉序",
+  "structural": false,
+  "fam": 27,
+  "density": 27
+ },
+ "errs": [],
+ "pass": true
+}

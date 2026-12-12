@@ -1,0 +1,152 @@
+{
+ "url": "http://127.0.0.1:8799/index.html",
+ "seconds": 14,
+ "errs": [],
+ "nature": {
+  "softEnd": 0.946,
+  "softMeanLastHalf": 0.983,
+  "isSoft": true,
+  "onsetRate": 0.74,
+  "jag": 6.63,
+  "punchScale": 0.196,
+  "fxMax": {
+   "shake": 0.0014,
+   "flash": 0,
+   "glitch": 0,
+   "rgb": 0.0021,
+   "shockA": 0.302
+  },
+  "moved": [
+   [
+    "materialDepth",
+    0.193
+   ],
+   [
+    "intensity",
+    0.066
+   ],
+   [
+    "pace",
+    0.171
+   ],
+   [
+    "novel",
+    0.184
+   ],
+   [
+    "twist",
+    0.152
+   ],
+   [
+    "bloom",
+    0.041
+   ],
+   [
+    "trails",
+    0.191
+   ],
+   [
+    "lineSize",
+    0.211
+   ],
+   [
+    "light",
+    0.584
+   ],
+   [
+    "coupling",
+    0.102
+   ]
+  ],
+  "routeChanges": 3,
+  "routes": [
+   "low>trails",
+   "mid>light",
+   "swell>lineSize",
+   "energy>novel",
+   "bar>twist",
+   "high>zoom",
+   "mid>coupling"
+  ],
+  "look": "MOSS",
+  "lookSoft": true
+ },
+ "beat": {
+  "softEnd": 0.006,
+  "softMeanLastHalf": 0.033,
+  "isSoft": false,
+  "onsetRate": 2.79,
+  "jag": 5.08,
+  "punchScale": 0.995,
+  "fxMax": {
+   "shake": 0.0426,
+   "flash": 0.2785,
+   "glitch": 0.9945,
+   "rgb": 0.0094,
+   "shockA": 0.9945
+  },
+  "moved": [
+   [
+    "materialDepth",
+    0.344
+   ],
+   [
+    "optics",
+    0.177
+   ],
+   [
+    "intensity",
+    0.136
+   ],
+   [
+    "novel",
+    0.178
+   ],
+   [
+    "coupling",
+    0.355
+   ],
+   [
+    "zoom",
+    0.074
+   ],
+   [
+    "twist",
+    0.264
+   ],
+   [
+    "trails",
+    0.22
+   ],
+   [
+    "lineWidth",
+    0.245
+   ],
+   [
+    "lineSize",
+    0.211
+   ],
+   [
+    "delay",
+    0.09
+   ],
+   [
+    "light",
+    0.427
+   ]
+  ],
+  "routeChanges": 4,
+  "routes": [
+   "bar>materialDepth",
+   "bright>novel",
+   "low>intensity",
+   "low>coupling",
+   "low>lineWidth",
+   "bar>delay",
+   "kick>optics"
+  ],
+  "look": "AURORA",
+  "lookSoft": false
+ },
+ "pass": true
+}
