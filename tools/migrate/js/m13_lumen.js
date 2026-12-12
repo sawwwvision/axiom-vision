@@ -58,7 +58,7 @@ float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+react*(.45*
  up:H+`uniform sampler2D src;uniform vec2 texel;void main(){vec2 uv=gl_FragCoord.xy/res;vec3 c=vec3(0);
 c+=texture(src,uv+texel*vec2(-2,0)).rgb+texture(src,uv+texel*vec2(2,0)).rgb+texture(src,uv+texel*vec2(0,-2)).rgb+texture(src,uv+texel*vec2(0,2)).rgb;
 c+=2.*(texture(src,uv+texel*vec2(-1,-1)).rgb+texture(src,uv+texel*vec2(1,-1)).rgb+texture(src,uv+texel*vec2(-1,1)).rgb+texture(src,uv+texel*vec2(1,1)).rgb);frag=vec4(c/12.,1);}`,
- comp:H+`uniform sampler2D scene,fb,bloom,lum;uniform vec2 ctr;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain,ev,react,kick,energy,bloomAmt,hdr,gradeAmt,sat,hueKick,milk;uniform vec3 shTint,hiTint;
+ comp:H+`uniform sampler2D scene,fb,bloom,lum,echo1,echo2;uniform float rvb,echoA,echoB,echoZ;uniform vec2 ctr;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain,ev,react,kick,energy,bloomAmt,hdr,gradeAmt,sat,hueKick,milk;uniform vec3 shTint,hiTint;
 float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(1.87));}
@@ -69,15 +69,15 @@ if(hdr>.5){float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+
  col=aces(x*1.1);col=pow(col,vec3(1./2.2));col=mix(col,col*col*(3.-2.*col),.4);}else{col=s*(1.+ring*.5);}
 float l=dot(col,vec3(.2126,.7152,.0722));vec3 tint=mix(shTint,hiTint,smoothstep(.04,.75,l));col=mix(col,col*tint/max(dot(tint,vec3(.2126,.7152,.0722)),.05),gradeAmt);
 l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);col=mix(col,col.gbr,hueKick);col=mix(col,col*.72+.2*hiTint/max(max(hiTint.r,hiTint.g),hiTint.b),milk);
-vec2 fc=(uv-.5)*vec2(asp,1.);float cs=cos(fbRot),sn=sin(fbRot);fc=mat2(cs,-sn,sn,cs)*fc/fbZoom/vec2(asp,1.);vec3 pv=texture(fb,fc+.5).rgb;
-col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,rv);col+=(h1(dot(gl_FragCoord.xy,vec2(.1031,.3713))+fract(t*7.))-.5)*grain;frag=vec4(clamp(col,0.,1.),1.);}`};
+vec2 fc=(uv-.5)*vec2(asp,1.);float cs=cos(fbRot),sn=sin(fbRot);fc=mat2(cs,-sn,sn,cs)*fc/fbZoom/vec2(asp,1.);vec2 fu=fc+.5;vec3 pv=texture(fb,fu).rgb;if(rvb>.001){vec2 o=(1.+rvb*4.)/res;pv=(pv*2.+texture(fb,fu+vec2(o.x,0.)).rgb+texture(fb,fu-vec2(o.x,0.)).rgb+texture(fb,fu+vec2(0.,o.y)).rgb+texture(fb,fu-vec2(0.,o.y)).rgb)/6.;}
+col=max(col,pv*trails);{vec3 e1=texture(echo1,(uv-.5)/echoZ+.5).rgb,e2=texture(echo2,(uv-.5)/(echoZ*echoZ)+.5).rgb;col=max(col,max(e1*echoA,e2*echoB));}col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,rv);col+=(h1(dot(gl_FragCoord.xy,vec2(.1031,.3713))+fract(t*7.))-.5)*grain;frag=vec4(clamp(col,0.,1.),1.);}`};
  const PR={};try{for(const k in SRC)PR[k]=prog(SRC[k]);gpuReport21.lumen=half?'hdr':'ldr'}catch(e){gpuReport21.lumen=String(e);return off}
  const tex=(w,h,hdr)=>{const t=g.createTexture(),fb=g.createFramebuffer();g.bindTexture(g.TEXTURE_2D,t);for(const[k,v]of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);
   if(hdr&&half)g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.HALF_FLOAT,null);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
   g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT);return {t,fb,w,h}};
  const kill=o=>{if(o){g.deleteTexture(o.t);g.deleteFramebuffer(o.fb)}};
- let W=0,H2=0,scene=null,outs=[],bl=[],lums=[],oi=0,li=0,active=false,hdrNow=false,wasActive=false,frames=0,firstLum=true,lastClock=0;
- function size(){if(W===c.width&&H2===c.height)return;W=c.width;H2=c.height;[scene,...outs,...bl,...lums].forEach(kill);scene=tex(W,H2,true);outs=[tex(W,H2,false),tex(W,H2,false)];bl=[];let w=W,h=H2;for(let i=0;i<5&&w>8&&h>8;i++){w=Math.max(1,w>>1);h=Math.max(1,h>>1);bl.push(tex(w,h,true))}lums=[tex(1,1,true),tex(1,1,true)];firstLum=true;wasActive=false}
+ let fxNow={reverb:0,delay:0,interval:.5},ring=[],ri=0,lastPush=-1,W=0,H2=0,scene=null,outs=[],bl=[],lums=[],oi=0,li=0,active=false,hdrNow=false,wasActive=false,frames=0,firstLum=true,lastClock=0;
+ function size(){if(W===c.width&&H2===c.height)return;W=c.width;H2=c.height;[scene,...outs,...bl,...lums,...ring].forEach(kill);ring=[];for(let i=0;i<8;i++)ring.push(tex(Math.max(1,W>>1),Math.max(1,H2>>1),false));ri=0;lastPush=-1;scene=tex(W,H2,true);outs=[tex(W,H2,false),tex(W,H2,false)];bl=[];let w=W,h=H2;for(let i=0;i<5&&w>8&&h>8;i++){w=Math.max(1,w>>1);h=Math.max(1,h>>1);bl.push(tex(w,h,true))}lums=[tex(1,1,true),tex(1,1,true)];firstLum=true;wasActive=false}
  function draw(prg,dst,w,h){g.bindFramebuffer(g.FRAMEBUFFER,dst?dst.fb:null);g.viewport(0,0,w,h);use(prg);uv(prg,'res',w,h);}
  function bindT(unit,t){g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,t)}
  function begin(){const p=axiomPulse.params,L=axiomLumen.params;active=(L.on||p.on)&&(p.impact>0||p.trails>0||L.on);if(!active){g.bindFramebuffer(g.FRAMEBUFFER,null);wasActive=false;return}size();
@@ -90,13 +90,17 @@ col=max(col,pv*trails);col*=1.+flash;col*=1.-.32*smoothstep(.55,1.25,rv);col+=(h
    draw(PR.pre,bl[0],bl[0].w,bl[0].h);bindT(0,scene.t);bindT(1,lums[li].t);ii(PR.pre,'scene',0);ii(PR.pre,'lum',1);u(PR.pre,'ev',ev);u(PR.pre,'react',react);u(PR.pre,'kick',kick);u(PR.pre,'energy',en);u(PR.pre,'thr',.9);g.drawArrays(g.TRIANGLES,0,3);
    for(let i=1;i<bl.length;i++){draw(PR.down,bl[i],bl[i].w,bl[i].h);bindT(0,bl[i-1].t);ii(PR.down,'src',0);uv(PR.down,'texel',1/bl[i-1].w,1/bl[i-1].h);g.drawArrays(g.TRIANGLES,0,3)}
    g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);for(let i=bl.length-1;i>0;i--){draw(PR.up,bl[i-1],bl[i-1].w,bl[i-1].h);bindT(0,bl[i].t);ii(PR.up,'src',0);uv(PR.up,'texel',.5/bl[i].w,.5/bl[i].h);g.drawArrays(g.TRIANGLES,0,3)}g.disable(g.BLEND);}
-  const dst=outs[oi],prev=outs[1-oi],P2=PR.comp;draw(P2,dst,W,H2);bindT(0,scene.t);bindT(1,prev.t);bindT(2,(bl[0]||scene).t);bindT(3,lums[li].t);ii(P2,'scene',0);ii(P2,'fb',1);ii(P2,'bloom',2);ii(P2,'lum',3);
+  const dst=outs[oi],prev=outs[1-oi],P2=PR.comp;draw(P2,dst,W,H2);bindT(0,scene.t);bindT(1,prev.t);bindT(2,(bl[0]||scene).t);bindT(3,lums[li].t);ii(P2,'scene',0);ii(P2,'fb',1);ii(P2,'bloom',2);ii(P2,'lum',3);{const X=window.axiomFX?axiomFX.now():{reverb:0,delay:0,interval:.5};bindT(4,ring[(ri+6)%8].t);bindT(5,ring[(ri+4)%8].t);ii(P2,'echo1',4);ii(P2,'echo2',5);u(P2,'rvb',X.reverb);u(P2,'echoA',.55*X.delay);u(P2,'echoB',.3*X.delay);u(P2,'echoZ',1.015+.03*X.delay);fxNow=X;}
   for(const k of ['rgb','flash','shockR','shockA','glitch','trails','fbZoom','fbRot','grain'])u(P2,k,f[k]);
-  const on=L.on;u(P2,'t',clock);u(P2,'ev',ev);u(P2,'react',on?react:0);u(P2,'kick',kick);u(P2,'energy',en);u(P2,'bloomAmt',on?.32*L.bloom*MS.bloom:0);u(P2,'hdr',hdr?1:0);u(P2,'gradeAmt',on?look.amt:0);u(P2,'sat',on?look.sat*L.sat*MS.sat:1);u(P2,'hueKick',on?Math.min(.35,.25*react*s.snare+MS.hue):0);u(P2,'milk',on?MS.milk||0:0);
+  const on=L.on;{const X=window.axiomFX?axiomFX.now():null;if(X&&X.reverb>0)u(P2,'trails',Math.min(.96,Math.max(f.trails,.45+.47*X.reverb)));}u(P2,'t',clock);u(P2,'ev',ev);u(P2,'react',on?react:0);u(P2,'kick',kick);u(P2,'energy',en);u(P2,'bloomAmt',on?.32*L.bloom*MS.bloom:0);u(P2,'hdr',hdr?1:0);u(P2,'gradeAmt',on?look.amt:0);u(P2,'sat',on?look.sat*L.sat*MS.sat:1);u(P2,'hueKick',on?Math.min(.35,.25*react*s.snare+MS.hue):0);u(P2,'milk',on?MS.milk||0:0);
   {const d=window.axiomDream?axiomDream.stats().pool:[0,0];g.uniform2f(loc(P2,'ctr'),d[0]*.5,d[1]*.5);}g.uniform3f(loc(P2,'shTint'),...look.sh);g.uniform3f(loc(P2,'hiTint'),...look.hi);g.drawArrays(g.TRIANGLES,0,3);
-  g.bindFramebuffer(g.READ_FRAMEBUFFER,dst.fb);g.bindFramebuffer(g.DRAW_FRAMEBUFFER,null);g.blitFramebuffer(0,0,W,H2,0,0,W,H2,g.COLOR_BUFFER_BIT,g.NEAREST);g.bindFramebuffer(g.FRAMEBUFFER,null);
-  for(let i=3;i>=1;i--){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,null)}g.activeTexture(g.TEXTURE0);oi=1-oi}
- return {begin,end,hdrFrame:()=>active&&axiomLumen.params.on&&half,stats:()=>({active,hdr:hdrNow,half,frames,size:[W,H2],bloomLevels:bl.length})};
+  g.bindFramebuffer(g.READ_FRAMEBUFFER,dst.fb);g.bindFramebuffer(g.DRAW_FRAMEBUFFER,null);g.blitFramebuffer(0,0,W,H2,0,0,W,H2,g.COLOR_BUFFER_BIT,g.NEAREST);
+  // 光のディレイ：間隔の半分ごとに縮めて 8 枚の輪に積む（2 枚前＝1 回目のこだま、4 枚前＝2 回目）
+  if(fxNow.delay>.001&&(lastPush<0||clock-lastPush>=fxNow.interval/2||clock<lastPush)){lastPush=clock;const R2=ring[ri];g.bindFramebuffer(g.DRAW_FRAMEBUFFER,R2.fb);g.blitFramebuffer(0,0,W,H2,0,0,R2.w,R2.h,g.COLOR_BUFFER_BIT,g.LINEAR);ri=(ri+1)%8}
+  g.bindFramebuffer(g.FRAMEBUFFER,null);
+  for(let i=5;i>=1;i--){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,null)}g.activeTexture(g.TEXTURE0);oi=1-oi}
+ function clearEcho(){for(const o of [...ring,...outs]){g.bindFramebuffer(g.FRAMEBUFFER,o.fb);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT)}g.bindFramebuffer(g.FRAMEBUFFER,null);lastPush=-1;ri=0;oi=0;firstLum=true;lastClock=clock}
+ return {begin,end,clearEcho,hdrFrame:()=>active&&axiomLumen.params.on&&half,stats:()=>({active,hdr:hdrNow,half,frames,size:[W,H2],bloomLevels:bl.length})};
 })();
 window.pulsePost=lumenPost;window.lumenPost=lumenPost;
 {const t0=window.pulseTick;window.pulseTick=function(){const before=clock-(axiomLumen._c??clock);axiomLumen._c=clock;t0();axiomLumen.step(Math.max(0,Math.min(.1,before)))}}

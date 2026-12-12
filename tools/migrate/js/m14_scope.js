@@ -38,11 +38,12 @@ const axiomScope=(()=>{
   const W=(gpu?c:cpu).width,H=(gpu?c:cpu).height;sizeTo(W,H);const cw=cv.width,ch=cv.height,uu=Math.min(cw,ch);
   let dt=lastClock<0?1/60:clock-lastClock;if(!(dt>0)||dt>.25)dt=1/60;lastClock=clock;
   // 残光：前の線を時定数で消す（残光 0 → 20 ms、100% → 0.6 秒）
-  const tau=.02+P.persist*P.persist*.6;
+  const MO=window.axiomMod?axiomMod.out:{},PW=Math.max(0,Math.min(1,P.width+(MO.lineWidth||0))),PS=Math.max(.05,P.size*(1+(MO.lineSize||0))),PP=Math.max(0,Math.min(1,P.persist+(MO.linePersist||0)));
+  const tau=.02+PP*PP*.6;
   if(lv<.005){hist=[];queue=[];x2.clearRect(0,0,cw,ch);return false}
   analyse();
   const st=window.axiomPulse?axiomPulse.stats():{kick:0,snare:0,env:{all:0}},kick=Math.min(1,st.kick||0),sn=Math.min(1,st.snare||0),{core,glow}=colors();
-  const amp=uu*.42*P.size*(1+.12*kick)/Math.max(peak,.02),width=Math.max(.6,uu/540*(.8+P.width*4.2)*(1+.6*kick)),alpha=Math.min(1,.35+.65*lv)*(1+.5*kick);
+  const amp=uu*.42*PS*(1+.12*kick)/Math.max(peak,.02),width=Math.max(.6,uu/540*(.8+PW*4.2)*(1+.6*kick)),alpha=Math.min(1,.35+.65*lv)*(1+.5*kick);
   spin+=dt*(.05+.6*sn);const m=mode();
   if(m===2||m===4){// オシロ：周期が分かれば 3 周期、なければ 1024 サンプル
    const win=period?Math.max(256,Math.min(1600,period*3)):1024,t0=trigger(win),n=Math.min(N-t0,win),y0=m===4?ch*.5:ch*.5,a2=m===4?amp*.55:amp;
@@ -53,7 +54,7 @@ const axiomScope=(()=>{
     const X=x*cs-y*sn2,Y=x*sn2+y*cs;pts[i*2]=cx+X*a2;pts[i*2+1]=cy-Y*a2}
    stroke(n,core,glow,width*.85,alpha*.85,false)}
   if(m===3){// 円形オシロ：1 周＝音の 1〜2 周期。半径が波形で揺れる
-   const win=period?Math.max(128,Math.min(1600,period*2)):1024,t0=trigger(win),n=Math.min(N-t0,win),R0=uu*.26*P.size*(1+.18*kick),cx=cw/2,cy=ch/2;
+   const win=period?Math.max(128,Math.min(1600,period*2)):1024,t0=trigger(win),n=Math.min(N-t0,win),R0=uu*.26*PS*(1+.18*kick),cx=cw/2,cy=ch/2;
    for(let i=0;i<n;i++){const th=spin+2*Math.PI*i/n,rr=R0+mono[t0+i]*amp*.45;pts[i*2]=cx+Math.cos(th)*rr;pts[i*2+1]=cy+Math.sin(th)*rr}stroke(n,core,glow,width,alpha,true)}
   flush(tau);lastStats={mode:m,period,delay:+delay.toFixed(1),peak:+peak.toFixed(3)};return true}
  // GPU（LUMEN の合成の前）：場面を「主役」の分だけ暗くし、線を HDR で足す。発光とトーンマップがそのまま線にかかる

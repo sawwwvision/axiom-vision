@@ -33,10 +33,17 @@ const URL = process.argv[2] || 'http://127.0.0.1:8799/index.html';
     await p.evaluate(i => { for (const id of ['a', 'b']) { const e = $(id); e.value = i; e.dispatchEvent(new Event('input')) } const m = $('mix'); m.value = 0; m.dispatchEvent(new Event('input')) }, i); await p.waitForTimeout(3000);
     R.engines[i] = await p.evaluate(i => { const t = document.createElement('canvas'); t.width = 64; t.height = 36; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage($('gl'), 0, 0, 64, 36); const d = x.getImageData(0, 0, 64, 36).data; let s = 0, s2 = 0; for (let k = 0; k < d.length; k += 4) { const l = (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255; s += l; s2 += l * l } const n = d.length / 4, m = s / n; return { name: names[i], mean: +m.toFixed(3), sd: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(3) } }, i);
   }
+  // 中央の光の形（形ごとに画面の明るさの分布が変わる）と、光のリバーブ・ディレイを最大にしても白く飛ばないこと
+  await p.evaluate(() => { for (const id of ['a', 'b']) { const e = $(id); e.value = 2; e.dispatchEvent(new Event('input')) } });
+  const lum = () => p.evaluate(() => { const t = document.createElement('canvas'); t.width = 48; t.height = 27; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage($('gl'), 0, 0, 48, 27); const d = x.getImageData(0, 0, 48, 27).data; let s = 0; for (let k = 0; k < d.length; k += 4) s += (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255; return +(s / (d.length / 4)).toFixed(3) });
+  R.light = {};
+  for (const sh of ['circle', 'ring', 'band', 'scatter', 'none']) { await p.evaluate(sh => { axiomDream.set('shape', sh); axiomDream.set('light', 1); axiomFX.set('reverb', 0); axiomFX.set('delay', 0) }, sh); await p.waitForTimeout(2200); R.light[sh] = await p.evaluate(() => { const d = axiomDream.stats(); return { name: d.shapeName, w: d.shape.map(v => +v.toFixed(2)), lamt: +d.lamt.toFixed(2) } }); R.light[sh].luma = await lum() }
+  await p.evaluate(() => { axiomDream.set('shape', 'auto'); axiomDream.set('light', .55); axiomFX.set('reverb', 1); axiomFX.set('delay', 1) }); await p.waitForTimeout(5000); R.fxMax = { luma: await lum(), now: await p.evaluate(() => axiomFX.now()) };
+  await p.evaluate(() => { axiomFX.set('reverb', .25); axiomFX.set('delay', .15) });
   R.names = await p.evaluate(() => ({ count: names.length, has14: names[14], structural: names.some(n => /構造色|STRUCTURAL/.test(n)), fam: fam.length, density: density.length }));
   R.errs = errs;
   const fsOK = k => R['fs_' + k].on.stage[0] >= R['fs_' + k].on.view[0] - 2 && R['fs_' + k].on.stage[1] >= R['fs_' + k].on.view[1] - 2 && R['fs_' + k].on.exitShown && !R['fs_' + k].off.state.native && !R['fs_' + k].off.state.pseudo && R['fs_' + k].errs.length === 0;
   R.pass = fsOK('native') && fsOK('noapi') && R['fs_noapi'].on.state.pseudo && R.dream.poolX[1] - R.dream.poolX[0] > .4 && R.dream.focus[0] < .05 && R.dream.emerge[0] < .3 && R.dream.emerge[1] > .95 && !R.morph.cutCode && R.morph.maxStep < .08
-    && Object.values(R.engines).every(e => e.mean > .02 && e.sd > .01) && !R.names.structural && R.names.count === 27 && R.names.fam === 27 && R.names.density === 27 && errs.length === 0;
+    && ['circle','ring','band','scatter'].every((k,i)=>R.light[k].w[i]>.9) && R.light.none.w.every(v=>v<.1) && R.fxMax.luma<.6 && Object.values(R.engines).every(e => e.mean > .02 && e.sd > .01) && !R.names.structural && R.names.count === 27 && R.names.fam === 27 && R.names.density === 27 && errs.length === 0;
   fs.writeFileSync('tests/results/dream.json', JSON.stringify(R, null, 1)); console.log(JSON.stringify(R, null, 1)); console.log(R.pass ? 'DREAM PASS' : 'DREAM FAIL'); await b.close();
 })();

@@ -70,7 +70,7 @@
  },
  "dream": {
   "poolX": [
-   -0.436,
+   -0.442,
    0.434
   ],
   "focus": [
@@ -81,38 +81,103 @@
    0.15,
    1
   ],
-  "emergeLowShare": 0.3
+  "emergeLowShare": 0.28
  },
  "morph": {
-  "maxStep": 0.06,
+  "maxStep": 0.07,
   "samples": 160,
   "cutCode": false
  },
  "engines": {
   "14": {
    "name": "PHYLLOTAXIS / 葉序",
-   "mean": 0.549,
-   "sd": 0.164
+   "mean": 0.156,
+   "sd": 0.122
   },
   "23": {
    "name": "FIELD LINES / 磁力線",
-   "mean": 0.194,
-   "sd": 0.115
+   "mean": 0.237,
+   "sd": 0.21
   },
   "24": {
    "name": "CAUSTICS / 水底の光",
-   "mean": 0.374,
-   "sd": 0.235
+   "mean": 0.361,
+   "sd": 0.276
   },
   "25": {
    "name": "AURORA / オーロラ",
-   "mean": 0.505,
-   "sd": 0.14
+   "mean": 0.599,
+   "sd": 0.136
   },
   "26": {
    "name": "DIATOM / 珪藻",
-   "mean": 0.226,
-   "sd": 0.166
+   "mean": 0.143,
+   "sd": 0.095
+  }
+ },
+ "light": {
+  "circle": {
+   "name": "circle",
+   "w": [
+    0.98,
+    0,
+    0,
+    0
+   ],
+   "lamt": 1,
+   "luma": 0.153
+  },
+  "ring": {
+   "name": "ring",
+   "w": [
+    0.01,
+    0.99,
+    0,
+    0
+   ],
+   "lamt": 1,
+   "luma": 0.132
+  },
+  "band": {
+   "name": "band",
+   "w": [
+    0,
+    0.01,
+    0.99,
+    0
+   ],
+   "lamt": 1,
+   "luma": 0.173
+  },
+  "scatter": {
+   "name": "scatter",
+   "w": [
+    0,
+    0,
+    0.02,
+    0.98
+   ],
+   "lamt": 1,
+   "luma": 0.158
+  },
+  "none": {
+   "name": "none",
+   "w": [
+    0,
+    0,
+    0,
+    0.01
+   ],
+   "lamt": 1,
+   "luma": 0.368
+  }
+ },
+ "fxMax": {
+  "luma": 0.459,
+  "now": {
+   "reverb": 1,
+   "delay": 1,
+   "interval": 0.29999999995656357
   }
  },
  "names": {

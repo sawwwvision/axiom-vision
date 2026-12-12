@@ -31,16 +31,16 @@ J = ROOT / 'tools/migrate/js'
 glsl = (J / 'm16_science.glsl').read_text(encoding='utf-8')
 glsl = '\n'.join(l for l in glsl.splitlines() if not l.startswith('//'))
 # シェーダー
-rep('uniform vec2 audioWarp;out vec4 frag;', 'uniform vec2 audioWarp;uniform vec3 pool;uniform float emerge,melt;out vec4 frag;', 'uniforms')
+rep('uniform vec2 audioWarp;out vec4 frag;', 'uniform vec2 audioWarp;uniform vec3 pool;uniform vec4 lshape;uniform float emerge,melt,lamt,lang,clar;out vec4 frag;', 'uniforms')
 rep('float rr=length(p);p+=wv*audioWarp.x+(rr>1e-4?p/rr:vec2(0.))*audioWarp.y*sin(rr*7.-t*5.);',
     'vec2 pc=p-pool.xy;float rr=length(pc);p+=wv*audioWarp.x+(rr>1e-4?pc/rr:vec2(0.))*audioWarp.y*sin(rr*7.-t*5.);', 'ripple center')
-rep('float mask=fb(p*2.5+seed);', '{float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt;}float mask=fb(p*2.5+seed);', 'melt')
+rep('float mask=fb(p*2.5+seed);', '{float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt*(1.9-1.7*clar);}float mask=fb(p*2.5+seed);', 'melt')
 rep('vec3 col=mix(relief(p,a,render(p,a,palA)),relief(p,b,render(p,b,palB)),blend);float v=exp(-.13*dot(p,p));',
-    'vec3 col=mix(relief(p,a,render(p,a,palA))*presence(p,a),relief(p,b,render(p,b,palB))*presence(p,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=exp(-pool.z*dot(sp,sp));', 'pool')
+    'vec3 col=mix(relief(p,a,render(p,a,palA))*presence(p,a),relief(p,b,render(p,b,palB))*presence(p,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=lightField(sp);', 'pool')
 rep('if(mode>=12&&mode<=14)return material(p,mode,pa);', 'if(mode==12||mode==13)return material(p,mode,pa);if(mode==14||mode>=23)return science(p,mode,pa);', 'dispatch')
 rep('vec3 render(vec2 p,int mode,float pa){', glsl.replace('`', '') + '\nvec3 render(vec2 p,int mode,float pa){', 'science')
 rep("{const aw=window.lumenWarp?lumenWarp():[0,0];g.uniform2f(loc(P,'audioWarp'),aw[0],aw[1]);}",
-    "{const aw=window.lumenWarp?lumenWarp():[0,0];g.uniform2f(loc(P,'audioWarp'),aw[0],aw[1]);}{const d=window.axiomDream?axiomDream.frame():{pool:[0,0,.13],emerge:1,melt:0};g.uniform3f(loc(P,'pool'),d.pool[0],d.pool[1],d.pool[2]);u(P,'emerge',d.emerge);u(P,'melt',d.melt);}", 'uniform set')
+    "{const aw=window.lumenWarp?lumenWarp():[0,0];g.uniform2f(loc(P,'audioWarp'),aw[0],aw[1]);}{const d=window.axiomDream?axiomDream.frame():{pool:[0,0,.13],emerge:1,melt:0,shape:[1,0,0,0],lamt:0,lang:0,clarity:.5};g.uniform3f(loc(P,'pool'),d.pool[0],d.pool[1],d.pool[2]);u(P,'emerge',d.emerge);u(P,'melt',d.melt);g.uniform4f(loc(P,'lshape'),d.shape[0],d.shape[1],d.shape[2],d.shape[3]);u(P,'lamt',d.lamt);u(P,'lang',d.lang);u(P,'clar',d.clarity);}", 'uniform set')
 # テンプレート
 rep("'STRUCTURAL COLOR / 構造色'", "'PHYLLOTAXIS / 葉序'", 'name 14')
 rep("'LIVING MEMBRANE / 生体膜'];", "'LIVING MEMBRANE / 生体膜','FIELD LINES / 磁力線','CAUSTICS / 水底の光','AURORA / オーロラ','DIATOM / 珪藻'];", 'names')

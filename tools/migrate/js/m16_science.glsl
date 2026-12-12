@@ -32,3 +32,10 @@ if(mode==26){// 珪藻（顕微鏡の殻）：六角の並びに、3〜8 回対�
  return palette(.12+hs*.35+rr*.15,pa)*inside*(.06+.55*pore+.5*rib+.9*rim)+palette(.6,pa)*.03*fb(p*3.);}
 return vec3(0.);}
 float presence(vec2 p,int mode){bool obj=mode==12||mode==13||mode==20||mode==21;float n=fb(p*2.2+vec2(t*.05,-t*.04)+seed),e=emerge*1.35-.175;return mix(1.,1.-smoothstep(e-.22,e+.22,n),obj?1.:.35);}
+// 中央の光（m17）：形の重み lshape＝（円・輪・帯・散らばる）、残り＝光のたまり無し（平ら）。lamt＝存在の強さ
+float lightField(vec2 sp){float r=length(sp),k=.7+pool.z*14.;
+ float cir=exp(-k*r*r*.6),R=.32+.22*sin(t*.13),ring=exp(-(r-R)*(r-R)*k*7.)+.06*cir;
+ vec2 bd=rot(lang)*sp;float band=exp(-bd.y*bd.y*k*3.);
+ float sc=0.;for(int i=0;i<4;i++){float fi=float(i);vec2 o=vec2(.95*sin(t*.071*(1.+fi*.37)+fi*2.1),.6*sin(t*.093*(1.+fi*.29)+fi*1.3))-pool.xy;vec2 d=sp-o;sc+=exp(-dot(d,d)*k*3.);}sc=min(sc,1.);
+ float sh=lshape.x*cir+lshape.y*ring+lshape.z*band+lshape.w*sc+max(0.,1.-dot(lshape,vec4(1.)));
+ return mix(1.,.06+.94*sh,lamt);}

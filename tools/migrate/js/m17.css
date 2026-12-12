@@ -1,0 +1,8 @@
+/* m17：中央の光・光の残響・音で動く位置の点 */
+.avLightShapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.avLightShapes button{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 4px;font-size:11px;min-height:0}
+.avLightShapes button b{font-weight:400;font-size:14px;opacity:.8}.avLightShapes button.on,#avFX .avDir button.on{background:#b4d3ba;color:#101212;border-color:#b4d3ba}
+#avLight .avMacro label,#avFX .avMacro label{grid-template-columns:86px 1fr 74px}#avFX .avMacro .avVal{white-space:nowrap}
+label.avHasDot{position:relative}
+.avModDot{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#f4fbf6;box-shadow:0 0 6px 2px rgba(180,211,186,.75);pointer-events:none;opacity:0;transition:transform .08s linear,opacity .3s}
+#avLook .avDir,#avFX .avDir{display:grid;grid-template-columns:1fr 1fr;gap:6px}#avFX .avDir{grid-template-columns:1fr}
+#avLook .avDir button,#avFX .avDir button{font-size:11px;white-space:nowrap;padding:8px 6px;min-height:0}

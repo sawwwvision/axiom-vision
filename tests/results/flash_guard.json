@@ -16,9 +16,9 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 1,
-   "swingAfter1_5s": 0.135,
+   "swingAfter1_5s": 0.107,
    "guardStats": {
-    "transitions": 80,
+    "transitions": 79,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 0,
@@ -33,32 +33,32 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.038,
+   "swingAfter1_5s": 0.092,
    "guardStats": {
-    "transitions": 160,
+    "transitions": 158,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 1,
     "on": true,
     "engaged": true,
-    "recentTransitions": 21
+    "recentTransitions": 20
    }
   },
   {
    "hz": 10,
    "guard": true,
    "soften": false,
-   "frames": 240,
+   "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.078,
+   "swingAfter1_5s": 0.09,
    "guardStats": {
-    "transitions": 240,
+    "transitions": 238,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 2,
     "on": true,
     "engaged": true,
-    "recentTransitions": 20
+    "recentTransitions": 21
    }
   },
   {
@@ -67,26 +67,26 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 4.5,
-   "swingAfter1_5s": 0.222,
+   "swingAfter1_5s": 0.247,
    "guardStats": {
-    "transitions": 272,
+    "transitions": 270,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 2,
     "on": false,
     "engaged": false,
-    "recentTransitions": 9
+    "recentTransitions": 8
    }
   },
   {
    "hz": 4,
    "guard": true,
    "soften": true,
-   "frames": 241,
-   "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.064,
+   "frames": 238,
+   "flashesPerSecMax": 1,
+   "swingAfter1_5s": 0.111,
    "guardStats": {
-    "transitions": 304,
+    "transitions": 302,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 3,
@@ -99,17 +99,17 @@
    "hz": 3,
    "guard": true,
    "soften": true,
-   "frames": 241,
+   "frames": 240,
    "flashesPerSecMax": 0.5,
-   "swingAfter1_5s": 0.094,
+   "swingAfter1_5s": 0.098,
    "guardStats": {
-    "transitions": 328,
+    "transitions": 325,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 4,
     "on": true,
     "engaged": true,
-    "recentTransitions": 7
+    "recentTransitions": 6
    }
   }
  ],

@@ -3,64 +3,90 @@
  "seconds": 14,
  "errs": [],
  "nature": {
-  "softEnd": 0.937,
-  "softMeanLastHalf": 0.982,
+  "softEnd": 0.974,
+  "softMeanLastHalf": 0.991,
   "isSoft": true,
-  "onsetRate": 0.75,
-  "jag": 6.83,
-  "punchScale": 0.203,
+  "onsetRate": 0.87,
+  "jag": 6.72,
+  "punchScale": 0.177,
   "fxMax": {
-   "shake": 0.0014,
+   "shake": 0.0017,
    "flash": 0,
    "glitch": 0,
-   "rgb": 0.002,
-   "shockA": 0.3193
+   "rgb": 0.0026,
+   "shockA": 0.3625
   },
   "moved": [
    [
-    "sonicForce",
-    0.24
+    "novel",
+    0.206
    ],
    [
-    "materialDepth",
-    0.275
-   ],
-   [
-    "bloom",
-    0.72
+    "zoom",
+    0.117
    ],
    [
     "sat",
-    0.233
+    0.204
    ],
    [
-    "ev",
-    0.238
-   ],
-   [
-    "warp",
-    0.096
+    "hue",
+    0.12
    ],
    [
     "trails",
-    0.172
+    0.24
    ],
    [
-    "intensity",
-    0.06
+    "lineWidth",
+    0.246
    ],
    [
-    "coupling",
-    0.078
+    "lineSize",
+    0.238
+   ],
+   [
+    "linePersist",
+    0.184
+   ],
+   [
+    "impact",
+    0.28
+   ],
+   [
+    "reverb",
+    0.341
+   ],
+   [
+    "delay",
+    0.307
+   ],
+   [
+    "clarity",
+    0.094
+   ],
+   [
+    "light",
+    0.121
+   ],
+   [
+    "sonicForce",
+    0.12
+   ],
+   [
+    "optics",
+    0.24
    ]
   ],
   "routeChanges": 3,
   "routes": [
-   "bright>detail",
-   "mid>trails",
-   "low>sat",
-   "swell>intensity",
-   "mid>coupling"
+   "energy>lineSize",
+   "bar>lineWidth",
+   "mid>sonicForce",
+   "high>optics",
+   "high>trails",
+   "high>novel",
+   "energy>sat"
   ],
   "look": "MOSS",
   "lookSoft": true
@@ -70,56 +96,78 @@
   "softMeanLastHalf": 0.032,
   "isSoft": false,
   "onsetRate": 2.79,
-  "jag": 5.09,
+  "jag": 5.02,
   "punchScale": 0.995,
   "fxMax": {
-   "shake": 0.0426,
+   "shake": 0.0383,
    "flash": 0.2785,
-   "glitch": 0.9946,
-   "rgb": 0.0094,
-   "shockA": 0.9946
+   "glitch": 0.9947,
+   "rgb": 0.0082,
+   "shockA": 0.9947
   },
   "moved": [
    [
-    "detail",
-    0.221
-   ],
-   [
-    "intensity",
-    0.296
-   ],
-   [
-    "coupling",
+    "novel",
     0.212
    ],
    [
-    "twist",
-    0.252
+    "sonicForce",
+    0.194
    ],
    [
-    "bloom",
-    0.649
+    "optics",
+    0.248
    ],
    [
     "sat",
-    0.228
-   ],
-   [
-    "hue",
-    0.152
+    0.215
    ],
    [
     "trails",
-    0.199
+    0.171
+   ],
+   [
+    "lineWidth",
+    0.321
+   ],
+   [
+    "lineSize",
+    0.235
+   ],
+   [
+    "reverb",
+    0.034
+   ],
+   [
+    "delay",
+    0.233
+   ],
+   [
+    "clarity",
+    0.525
+   ],
+   [
+    "detail",
+    0.15
+   ],
+   [
+    "pace",
+    0.184
+   ],
+   [
+    "intensity",
+    0.135
    ]
   ],
   "routeChanges": 4,
   "routes": [
-   "kick>coupling",
-   "snare>intensity",
-   "low>hue",
-   "high>bloom",
-   "high>twist"
+   "mid>trails",
+   "mid>detail",
+   "bright>clarity",
+   "bar>lineWidth",
+   "low>pace",
+   "kick>delay",
+   "high>intensity"
   ],
   "look": "AURORA",
   "lookSoft": false

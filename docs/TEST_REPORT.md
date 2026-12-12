@@ -113,6 +113,13 @@ engines（GPU、23 エンジン）：平均輝度 約 0.05 → **0.136**、標�
 - 新しいテンプレート 5 種（葉序・磁力線・水底の光・オーロラ・珪藻）は平均輝度 0.14〜0.61、エラー 0。構造色は無し、エンジン 27。
 回帰：flash_guard、record_smoke、lines、automod は PASS。engines（GPU・CPU、27 エンジン）と pulse_offline はエラー 0。
 
+### CENTER LIGHT・FX（m17）
+`tests/dream.cjs`：PASS。
+- 光の形 5 種それぞれ重み約 0.98 まで移る。平均輝度 円 0.153・輪 0.132・帯 0.173・散らばる 0.158・なし 0.368。
+- リバーブ 1・ディレイ 1 でも平均輝度 0.459（白飛びなし、基準 < 0.6）。
+- オフライン書き出しの決定性：6 通りの設定すべて同一（AUTO MOD の入れ替え途中の状態をリセットで消すよう修正）。
+回帰：lines、automod、flash_guard、record_smoke は PASS。engines GPU エラー 0。
+
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
 - ❌ 実際のマイク・オーディオインターフェイス・DJ 機器・MIDI 機器・OSC 機器
