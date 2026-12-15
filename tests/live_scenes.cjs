@@ -38,7 +38,7 @@ const path = require('node:path');
   await p.setInputFiles('#upload',path.join(__dirname,'results/tmp/calib.wav'));
   await p.waitForFunction(()=>source==='FILE');
   await click('#avLibrary');
-  await p.locator('#avScenes input').uncheck();
+  await p.locator('#avScenes input[type=checkbox]').uncheck();
   await click('.avScene');
   await p.waitForSelector('#avNotice');
   console.log(await p.locator('#avNotice').innerText());

@@ -138,7 +138,7 @@ label.avHasDot{position:relative}
 #avLibrary,#avTop .tools>button{border:1px solid var(--line);border-radius:99px;letter-spacing:.09em;background:#141917}
 #avLibrary{font-size:11px;min-height:40px;padding:6px 11px}
 #avLibrary svg,#avTop svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;width:18px;height:18px}
-.avCount{font:12px ui-monospace,monospace;color:var(--mint)}
+.avCount,.avSceneCount{font:12px ui-monospace,monospace;color:var(--mint)}
 button#avSaveScene{background:var(--mint);color:#0d1712;border-color:var(--mint)}
 .avDirector{grid-template-columns:repeat(3,1fr)}
 .avDirector #auto{grid-column:span 2}
@@ -153,21 +153,49 @@ button#avSaveScene{background:var(--mint);color:#0d1712;border-color:var(--mint)
 #avScenes{color:#eef3ed;background:#101512;border:1px solid #344038;border-radius:19px;padding:0 20px 22px;width:min(720px,94vw);max-height:85vh;max-height:85dvh;overscroll-behavior:contain}
 #avScenes::backdrop{background:#030605cc;backdrop-filter:blur(6px)}
 body:has(#avScenes[open]){overflow:hidden}
-.avSceneHead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#101512;padding:10px 0 5px}
+.avSceneHead{position:sticky;top:0;z-index:1;display:flex;gap:10px;align-items:center;background:#101512;padding:6px 0 4px}
 .avSceneHead h2{font:500 15px system-ui;letter-spacing:.2em;margin:0}
+.avSceneCount{margin-right:auto}
+#avExitScenes{min-width:44px}
 #avScenes p{color:#a3b4aa;line-height:1.7;margin:5px 0;font-size:13px}
 #avScenes label{display:flex;gap:6px;align-items:center;min-height:44px;font-size:12px;color:#e5eee7}
-#avScenes input{accent-color:var(--mint);width:18px;height:18px;margin:0}
+#avScenes input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;margin:0}
+.avSceneField{font:16px system-ui;width:100%;min-width:0;height:44px;box-sizing:border-box;background:#18211d;color:#edf4ef;caret-color:var(--mint);border:1px solid #35463d;border-radius:10px;padding:0 10px}
+.avSceneField::placeholder{color:#a7b5ad;font-size:14px}
+.avSceneSearch{position:relative;margin-top:10px}
+.avSceneSearch svg{position:absolute;left:13px;top:13px;fill:none;stroke:#a7b5ad;stroke-width:1.7;stroke-linecap:round;width:18px;height:18px;pointer-events:none}
+.avSceneSearch input{padding-left:40px;color-scheme:dark}
+#avScenes :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 #avScenes p.avSceneError{color:#f6b29e}
+#avScenes .avSceneError:empty{display:none}
+.avTiming{margin-left:auto;color:var(--mint);text-align:right;flex:1;line-height:1.45}
+#avScenes .avSceneGrid~p:not(.avEmpty){font-size:12px;margin-top:16px}
+#avPlan{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:15px 0 0;padding:12px 0;border-block:1px solid var(--line);color:#e3eee6;font-size:13px;font-variant-numeric:tabular-nums}
+#avPlan strong{font:600 12px ui-monospace,monospace;color:var(--mint);letter-spacing:.08em}
+#avPlan small{flex-basis:100%;font-size:12px;letter-spacing:0;line-height:1.55;color:#b6c6bb}
+#avPlan small:empty,#avShareStatus:empty{display:none}
+#avShareStatus{font-size:13px;line-height:1.6;color:var(--mint);margin:6px 0}
+#clipvideo{max-height:55svh;background:#050606}
+#clipout #cliplink, #clipout button{min-height:44px;padding-block:12px}
+#reel .bar button{min-height:44px}
+#reel #avReplayStatus{font-size:12px;line-height:1.65;color:#d5e9db}
+#avDock #avRec[data-plan]:after{content:attr(data-plan);display:block;color:#c3d4c8;font-size:10px;font-weight:400;letter-spacing:0;margin-top:2px}
+#avDock #avRec.rec:after{display:none}
+#avPlan,#clipout{scroll-margin-top:64px}
 .avSceneGrid{display:grid;gap:18px 12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
-.avSceneGrid article{min-width:0}
+.avSceneGrid article{min-width:0;scroll-margin-top:62px}
 #avScenes .avEmpty{grid-column:1/-1;text-align:center;padding:40px 16px;background:#18211b;border-radius:10px}
 .avSceneGrid button{background:none;min-height:44px;border:0;padding:0;font-size:12px}
-.avSceneGrid .avScene{width:100%;display:grid;gap:6px;text-align:left;letter-spacing:.05em}
+.avSceneGrid .avScene{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;text-align:left;letter-spacing:.05em}
 .avScene img{width:100%;aspect-ratio:1;object-fit:contain;background:black;border-radius:9px}
-.avScene strong{font-size:12px;font-weight:500;overflow-wrap:anywhere}
-.avSceneActions{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.avSceneActions button{color:var(--mint)}
+.avScene img.avWide{aspect-ratio:16/9}
+.avScene strong{font-size:14px;font-weight:550;margin-top:4px;overflow-wrap:anywhere}
+.avScene small{font-size:11px;letter-spacing:.02em;color:#a0b1a6;overflow-wrap:anywhere}
+.avSceneActions{border-bottom:1px solid var(--line)}
+.avSceneActions:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+.avSceneActions button{color:var(--mint);min-width:44px}
+.avSceneActions button:hover{background:#24312a}
+.avSceneEdit{margin:6px 0 0}
 .avSceneActions button:last-child{color:#abb5ae}
 .avSceneActions button[data-confirm=yes]{color:#f7ab91}
 #avLibrary:hover,#avTop .tools button:hover,.avScene img:hover{border-color:var(--mint)}
@@ -226,6 +254,14 @@ body:has(#avScenes[open]){overflow:hidden}
  .avLamps{gap:8px}
  #avTop .tools #avJump{margin-left:auto}
 }
+@media(max-width:359px){
+ #avScenes{padding-inline:10px;width:97vw}
+ .avSceneGrid{column-gap:8px}
+ .avSceneActions button{font-size:11px}
+}
+@media(max-width:315px){
+ .avSceneGrid{grid-template-columns:1fr}
+}
 @media(max-width:365px){
  .av2 h1 svg{width:25px}
  body.av2 h1{font-size:12px;gap:5px;letter-spacing:.16em}
@@ -233,6 +269,8 @@ body:has(#avScenes[open]){overflow:hidden}
  #avTop .tools button{padding:5px 8px}
  .avLiveRow button{font-size:11px}
  .avLamps{gap:5px}
+ .avLamp{padding-inline:5px;gap:4px}
+ .avBpm{min-width:48px}
 }
 @media(max-height:539px) and (max-width:1099px){
  body.av2 #avStageCol #stage:not(:fullscreen){max-width:min(100%,calc((100svh - 104px - var(--edge))*16/9))}
@@ -251,7 +289,10 @@ body:has(#avScenes[open]){overflow:hidden}
 #avTop button:disabled{opacity:.55}
 #avScenes .avScene[disabled]{opacity:.6}
 @media(max-width:1099px){
- #avReplayQuick{bottom:calc(76px + var(--edge))}
+ .avLiveRow.rewinding{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr) minmax(0,1.1fr);gap:4px}
+ #avDock #avReplayQuick{position:static;min-height:48px;padding:2px 0;border-radius:12px;font-size:11px}
+ #avReplayQuick small{display:block;font-size:10px;letter-spacing:0;margin-top:2px;color:#c3d4c8;font-variant-numeric:tabular-nums}
+ #avDock .rewinding #avRec[data-plan]:after{display:none}
  #avHint{display:none}
  #avStageCol #status{display:block;font:10px ui-monospace,monospace;margin:10px auto 0;letter-spacing:.045em;text-align:center}
 }
@@ -286,7 +327,7 @@ body:has(#avScenes[open]){overflow:hidden}
  body.av2 #avStageCol #stage:not(:fullscreen){max-width:min(100%,calc((100svh - 126px - var(--edge))*16/9))}
  body.av2 #avStageCol #stage.portrait:not(:fullscreen){max-width:min(100%,calc((100svh - 126px - var(--edge))*9/16))}
 }
-</style><main><header><div><h1>AXIOM VISION</h1><small>FROM AXIOMS TO AESTHETICS · 公理から美へ · <span id="avVersion">2.4.0</span></small></div><small id="status">INITIALIZING</small></header><div id="stage"><canvas id="gl" width="960" height="540"></canvas><canvas id="scope" width="960" height="540"></canvas><div id="hud"></div><div id="safezone"></div><div id="linkcard" hidden role="dialog" aria-live="polite" aria-label="接続"></div></div><div id="meter"><div id="progress"></div></div><div class="bar"><button id="mic">MIC</button><button id="file">AUDIO FILE</button><input id="upload" type="file" accept="audio/*" hidden><button id="link" title="saww audio ecosystem / sound archeology の音で描く">SAE</button><button id="demo" class="on">DEMO</button><button id="auto" class="on">DIRECTOR ON</button><button id="next">NEXT</button><button id="hold">HOLD</button><button id="full">FULLSCREEN</button><button id="projector" title="操作画面と別の窓に映像だけを出す（プロジェクター・2 枚目の画面）">PROJECTOR / 投影</button><button id="hudbtn">HUD</button><button id="dimPreview" aria-pressed="true">DIM PREVIEW ON</button><button id="reset">RESET</button><button id="like">＋ FAVORITE</button></div><div id="linkbar" hidden role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 10px;font-size:11px;letter-spacing:.08em;color:#a9b6ad"><span id="linkstate" style="padding:4px 8px;border:1px solid #424c46;border-radius:4px">SAE</span><label style="display:flex;gap:6px;align-items:center">CHANNEL<select id="linkch" style="width:auto;margin:0;padding:4px 8px"><option value="65535">Master</option><option value="1">生き物 / Bio</option><option value="2">環境音 / Field</option><option value="3">音楽 / Music</option><option value="4">サンプラー / Sampler</option></select></label><span id="linkhelp"></span><button id="linkretry" hidden style="padding:4px 10px">接続 / RETRY</button><span id="linkcredit" style="flex-basis:100%;color:#8d9a95"></span></div><audio id="player" controls></audio><section id="reel"><h2>REEL STUDIO / 音響同期動画</h2><div class="controls"><label>画面 / FORMAT<select id="format"><option value="wide">16:9 / VJ</option><option value="portrait" selected>9:16 / REELS</option></select></label><label>出力解像度<select id="quality"><option value="1080">1080 / Full HD</option><option value="720" selected>720 / HD</option></select></label><label>FPS<select id="recfps"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label><label>尺<select id="length"><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">60秒</option><option value="90">90秒</option></select></label><label>音源の開始位置 (秒)<input id="startat" type="number" min="0" step="0.1" value="0"></label><label>演出<select id="reelstyle"><option value="1">短尺向け / Director</option><option value="0">通常 / VJ</option></select></label></div><div class="bar"><button id="guide">SAFE AREA</button><button id="rec">● RECORD CLIP</button><button id="stoprec" disabled>■ STOP</button></div><div class="bar"><button id="analyzeclips">ANALYZE / 3 CLIPS</button><button id="saveplan" disabled>EXPORT RENDER PLAN</button></div><div id="offlineinfo">音源から異なる3つの候補区間・演出を抽出。正確なフレーム書き出しは同梱のオフラインレンダラーでMP4に変換できます。</div><div id="candidates"></div><div id="recprogress"><div></div></div><div id="recstatus">音源ファイルまたはマイクを選択してください。画面内のHUD・ガイドは録画されません。</div><div id="clipout" hidden><video id="clipvideo" controls playsinline></video><a id="cliplink" download>動画を保存</a> <button id="shareclip">共有</button> <button id="copycaption" hidden>投稿文をコピー</button><textarea id="captiontext" hidden readonly rows="7" style="display:block;width:100%;margin-top:8px;background:#141917;color:#dfe7e1;border:1px solid #39443d;border-radius:6px;padding:8px;font:12px/1.6 system-ui"></textarea></div></section><div class="controls"><label>ENGINE A<select id="a"></select></label><label>ENGINE B<select id="b"></select></label><label>MORPH <output></output><input id="mix" type="range" min="0" max="100" value="0"></label><label>STYLE<select id="style"><option value="0">Ambient</option><option value="1" selected>Evolution</option><option value="2">Psychedelic</option><option value="3">Experimental</option></select></label><label>PACE <output></output><input id="pace" type="range" min="0" max="100" value="60"></label><label>NOVELTY <output></output><input id="novel" type="range" min="0" max="100" value="70"></label><label>DETAIL <output></output><input id="detail" type="range" min="0" max="100" value="60"></label><label>AUDIO GAIN <output></output><input id="gain" type="range" min="0" max="200" value="100"></label><label>INTENSITY <output></output><input id="intensity" type="range" min="10" max="100" value="75"></label><label>SCOPE <output></output><input id="scopelevel" type="range" min="0" max="100" value="0"></label><label>SCOPE MODE<select id="scopemode"><option value="0">リサージュ</option><option value="1">ステレオ XY</option><option value="2">オシロ</option><option value="3">円形</option><option value="4">オシロ＋リサージュ</option></select></label><label>PALETTE<select id="palette"><option value="-1">Director</option><option value="0">Mineral / cyan</option><option value="1">Ember / amber</option><option value="2">Iridescent</option><option value="3">Ink / ivory</option><option value="4">Marine / violet</option></select></label></div><section id="cinema" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">CINEMATIC DIRECTOR / 空間・物質・時間</h2><div class="controls"><label>視点 / CAMERA<select id="camera"><option value="0">Original / 固定</option><option value="1" selected>Journey / 視点移動</option><option value="2">Macro / 微細構造</option><option value="3">Orbit / 周回</option></select></label><label>物質感 / MATERIAL <output></output><input id="materialDepth" type="range" min="0" max="100" value="78"></label><label>構成の時間軸<select id="longArc"><option value="0">Original</option><option value="1" selected>Live / 5分</option><option value="2">Deep / 60分</option></select></label></div><div class="controls"><label>音響物質力 / SONIC FORCE <output></output><input id="sonicForce" type="range" min="0" max="100" value="75"></label><label>多層光学 / OPTICAL DEPTH <output></output><input id="optics" type="range" min="0" max="100" value="80"></label><label>長期構成 / DIRECTOR MEMORY <output></output><input id="directorMemory" type="range" min="0" max="100" value="85"></label></div><div id="sonicstatus" style="font:12px monospace;color:#b4d3ba">SONIC MATTER</div><div id="cinemastatus" style="font:12px monospace;margin:8px 0;color:#c7d6cb">CINEMATIC WORLD</div><div class="bar"><button id="audition">AUDITION / 3 WORLDS</button><button id="applyBest" disabled>APPLY SELECTED</button><button id="exportAudition" disabled>EXPORT REPORT</button></div><div id="auditionResults" class="controls" style="background:none;padding:0;border:0"></div><small>評価値は構図・色彩・変化の代理指標。人間の美的評価とは異なる。候補生成中はライブを一時停止。</small></section><section id="grammar" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL GRAMMAR / 映像文法</h2><div class="controls"><label>構成方式<select id="grammarMode"><option value="0">Original / 従来</option><option value="1" selected>Motif / 変奏と回帰</option><option value="2">Contrast / 対比と解放</option></select></label><label>モチーフ<select id="motif"></select></label><label>回帰の強さ <output></output><input id="recall" type="range" min="0" max="100" value="70"></label></div><div id="grammarStatus" role="status" style="font:12px monospace;color:#b4d3ba">MOTIF · VARIATION · CONTRAST · RETURN</div><small>音響の緩急・経過時間・過去の場面から次の生成系を選択。学習済み美的評価ではありません。</small></section><section id="evolution" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">EVOLUTION ATLAS / 生成規則の進化</h2><div class="controls"><label>生態相互作用 <output></output><input id="ecology" type="range" min="0" max="100" value="0"></label><label>変異幅 <output></output><input id="mutation" type="range" min="0" max="100" value="45"></label></div><div class="bar"><button id="evolve">EVOLVE / 2 GENERATIONS</button><button id="adopt" disabled>ADOPT SELECTED</button><button id="exportGenome" disabled>EXPORT GENOME</button><button id="importGenome">IMPORT GENOME</button><input id="genomefile" type="file" accept=".json,application/json" hidden></div><div id="evolutionStatus" role="status">3系統 × 2世代。音源を停止して実行。</div><div class="bar"><button id="atlasSave">EXPORT ATLAS</button><button id="atlasLoad">IMPORT ATLAS</button><input id="atlasFile" type="file" accept=".json" hidden><button id="atlasClear">CLEAR ATLAS</button></div><label for="adaptive16">Adaptive director</label><select id="adaptive16"><option value="1">ON</option><option value="0">OFF</option></select><div id="timbre16" role="status"></div><div id="temporalStatus" role="status"></div><button id="temporalExport">EXPORT TEMPORAL METRICS</button><div id="atlasStatus" role="status"></div><div id="atlasGrid" class="controls"></div><div id="evolutionResults" class="controls" style="background:none;padding:0;border:0;margin-top:10px"></div><small>評価は画像統計・変化・選好の代理指標。</small></section><section id="intel" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><small>VISUAL / AUDIO INTELLIGENCE</small><div class="controls"><label>自己評価<select id="assess"><option value="1">ON / 構成補助</option><option value="0">OFF</option></select></label><label>物理相互作用 <output></output><input id="coupling" type="range" min="0" max="100" value="65"></label><label>拍による場面遷移<select id="beatlock"><option value="1">ON / 推定拍</option><option value="0">OFF</option></select></label></div><div id="intelmeter" style="font:12px monospace;line-height:1.8;color:#c7d6cb">分析中</div><small>数値は映像の構成指標であり、脳活動や美的価値の測定ではありません。</small></section><section id="dna" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL DNA / PERSONAL INSTRUMENT</h2><div class="controls"><label>WORLD SEED<input id="worldseed" type="number" min="1" max="4294967295" value="773" style="width:100%;padding:8px;background:#202722;color:#eee;border:1px solid #424c46"></label><label>作家性 / SIGNATURE <output></output><input id="signature" type="range" min="0" max="100" value="65"></label></div><div class="bar"><button id="applyseed">REBUILD WORLD</button><button id="rejectscene">− PASS</button><button id="savedna">EXPORT DNA</button><button id="loaddna">IMPORT DNA</button><input id="dnafile" type="file" accept="application/json,.json" hidden><button id="cleardna">CLEAR TASTE</button></div><p id="dnainfo" aria-live="polite">初期世界を指定し、FAVORITE / PASSで作家の選好を蓄積。DNAはローカル保存・JSON移行可能。</p><small>DNAは生成条件と選好。ライブ演奏や物理状態の完全なスナップショットではありません。</small></section><section id="worldlab" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">WORLD INSTRUMENT / 世界の継承と再演</h2><div class="controls"><label>世界間継承 <output></output><input id="inherit" type="range" min="0" max="100" value="50"></label><label>再演収録上限<select id="takeLimit"><option value="10">10秒</option><option value="30" selected>30秒</option><option value="60">60秒</option></select></label></div><div class="bar"><button id="worldsave">SAVE WORLD</button><button id="worldload">LOAD WORLD</button><input id="worldfile" type="file" accept=".json" hidden><button id="worldfreeze">FREEZE WORLD</button><button id="transplant">TRANSFER NOW</button></div><div class="bar"><button id="takeRecord">CAPTURE TAKE</button><button id="takeStop" disabled>STOP TAKE</button><button id="takePlay" disabled>REPLAY TAKE</button><button id="takeSave" disabled>EXPORT TAKE</button><button id="takeLoad">IMPORT TAKE</button><input id="takefile" type="file" accept=".json" hidden></div><p id="worldstatus" aria-live="polite">世界状態を保存・復元。TAKEは描画時刻と音響特徴、操作結果を収録（音声本体は含まない）。</p><h2 style="font:500 13px system-ui;letter-spacing:.18em">PERFORMANCE I/O</h2><div class="bar"><button id="midiConnect">MIDI CONNECT</button><button id="oscConnect">OSC BRIDGE</button><button id="ioOff">DISCONNECT</button></div><p id="iostatus">MIDI CC 1–8: morph / pace / detail / intensity / coupling / scope / novelty / inheritance。OSCは同梱ローカルブリッジから接続。</p></section><p id="history"></p><details><summary>仕様 / 操作</summary>DEMOは無音の疑似入力。MICはマイク権限を許可。AUDIO FILEはローカル音源を再生・解析。DIRECTOR OFFでA/B/MORPH手動操作。HOLDは自動での構図・配色・割り当て変更を止め、音への反応を保ちます。FAVORITEは現在のエンジンへのセッション内選択重みを増加。GPUはWebGL2と浮動小数点描画に対応する環境が必要。非対応の場合はCPU近似プレビュー（低解像度の反応拡散・顔料輸送を実行。3D質感は近似）に切り替わる。点滅を意図的に生成しないが光刺激に敏感な方は強度を下げて使用。</details></main><script>
+</style><main><header><div><h1>AXIOM VISION</h1><small>FROM AXIOMS TO AESTHETICS · 公理から美へ · <span id="avVersion">2.4.0</span></small></div><small id="status">INITIALIZING</small></header><div id="stage"><canvas id="gl" width="960" height="540"></canvas><canvas id="scope" width="960" height="540"></canvas><div id="hud"></div><div id="safezone"></div><div id="linkcard" hidden role="dialog" aria-live="polite" aria-label="接続"></div></div><div id="meter"><div id="progress"></div></div><div class="bar"><button id="mic">MIC</button><button id="file">AUDIO FILE</button><input id="upload" type="file" accept="audio/*" hidden><button id="link" title="saww audio ecosystem / sound archeology の音で描く">SAE</button><button id="demo" class="on">DEMO</button><button id="auto" class="on">DIRECTOR ON</button><button id="next">NEXT</button><button id="hold">HOLD</button><button id="full">FULLSCREEN</button><button id="projector" title="操作画面と別の窓に映像だけを出す（プロジェクター・2 枚目の画面）">PROJECTOR / 投影</button><button id="hudbtn">HUD</button><button id="dimPreview" aria-pressed="true">DIM PREVIEW ON</button><button id="reset">RESET</button><button id="like">＋ FAVORITE</button></div><div id="linkbar" hidden role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 10px;font-size:11px;letter-spacing:.08em;color:#a9b6ad"><span id="linkstate" style="padding:4px 8px;border:1px solid #424c46;border-radius:4px">SAE</span><label style="display:flex;gap:6px;align-items:center">CHANNEL<select id="linkch" style="width:auto;margin:0;padding:4px 8px"><option value="65535">Master</option><option value="1">生き物 / Bio</option><option value="2">環境音 / Field</option><option value="3">音楽 / Music</option><option value="4">サンプラー / Sampler</option></select></label><span id="linkhelp"></span><button id="linkretry" hidden style="padding:4px 10px">接続 / RETRY</button><span id="linkcredit" style="flex-basis:100%;color:#8d9a95"></span></div><audio id="player" controls></audio><section id="reel"><h2>REEL STUDIO / 音響同期動画</h2><div class="controls"><label>画面 / FORMAT<select id="format"><option value="wide">16:9 / VJ</option><option value="portrait" selected>9:16 / REELS</option></select></label><label>出力解像度<select id="quality"><option value="1080">1080 / Full HD</option><option value="720" selected>720 / HD</option></select></label><label>FPS<select id="recfps"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label><label>尺<select id="length"><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">60秒</option><option value="90">90秒</option></select></label><label>音源の開始位置 (秒)<input id="startat" type="number" min="0" step="0.1" value="0"></label><label>演出<select id="reelstyle"><option value="1">短尺向け / Director</option><option value="0">通常 / VJ</option></select></label></div><div class="bar"><button id="guide">SAFE AREA</button><button id="rec">● RECORD CLIP</button><button id="stoprec" disabled>■ STOP</button></div><div class="bar"><button id="analyzeclips">ANALYZE / 3 CLIPS</button><button id="saveplan" disabled>EXPORT RENDER PLAN</button></div><div id="offlineinfo">音源から異なる3つの候補区間・演出を抽出。正確なフレーム書き出しは同梱のオフラインレンダラーでMP4に変換できます。</div><div id="candidates"></div><div id="recprogress"><div></div></div><div id="recstatus">音源ファイルまたはマイクを選択してください。画面内のHUD・ガイドは録画されません。</div><div id="clipout" hidden><video id="clipvideo" controls playsinline></video><a id="cliplink" download>動画を保存</a> <button id="shareclip">共有</button><p id="avShareStatus" role="status"></p> <button id="copycaption" hidden>投稿文をコピー</button><textarea id="captiontext" hidden readonly rows="7" style="display:block;width:100%;margin-top:8px;background:#141917;color:#dfe7e1;border:1px solid #39443d;border-radius:6px;padding:8px;font:12px/1.6 system-ui"></textarea></div></section><div class="controls"><label>ENGINE A<select id="a"></select></label><label>ENGINE B<select id="b"></select></label><label>MORPH <output></output><input id="mix" type="range" min="0" max="100" value="0"></label><label>STYLE<select id="style"><option value="0">Ambient</option><option value="1" selected>Evolution</option><option value="2">Psychedelic</option><option value="3">Experimental</option></select></label><label>PACE <output></output><input id="pace" type="range" min="0" max="100" value="60"></label><label>NOVELTY <output></output><input id="novel" type="range" min="0" max="100" value="70"></label><label>DETAIL <output></output><input id="detail" type="range" min="0" max="100" value="60"></label><label>AUDIO GAIN <output></output><input id="gain" type="range" min="0" max="200" value="100"></label><label>INTENSITY <output></output><input id="intensity" type="range" min="10" max="100" value="75"></label><label>SCOPE <output></output><input id="scopelevel" type="range" min="0" max="100" value="0"></label><label>SCOPE MODE<select id="scopemode"><option value="0">リサージュ</option><option value="1">ステレオ XY</option><option value="2">オシロ</option><option value="3">円形</option><option value="4">オシロ＋リサージュ</option></select></label><label>PALETTE<select id="palette"><option value="-1">Director</option><option value="0">Mineral / cyan</option><option value="1">Ember / amber</option><option value="2">Iridescent</option><option value="3">Ink / ivory</option><option value="4">Marine / violet</option></select></label></div><section id="cinema" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">CINEMATIC DIRECTOR / 空間・物質・時間</h2><div class="controls"><label>視点 / CAMERA<select id="camera"><option value="0">Original / 固定</option><option value="1" selected>Journey / 視点移動</option><option value="2">Macro / 微細構造</option><option value="3">Orbit / 周回</option></select></label><label>物質感 / MATERIAL <output></output><input id="materialDepth" type="range" min="0" max="100" value="78"></label><label>構成の時間軸<select id="longArc"><option value="0">Original</option><option value="1" selected>Live / 5分</option><option value="2">Deep / 60分</option></select></label></div><div class="controls"><label>音響物質力 / SONIC FORCE <output></output><input id="sonicForce" type="range" min="0" max="100" value="75"></label><label>多層光学 / OPTICAL DEPTH <output></output><input id="optics" type="range" min="0" max="100" value="80"></label><label>長期構成 / DIRECTOR MEMORY <output></output><input id="directorMemory" type="range" min="0" max="100" value="85"></label></div><div id="sonicstatus" style="font:12px monospace;color:#b4d3ba">SONIC MATTER</div><div id="cinemastatus" style="font:12px monospace;margin:8px 0;color:#c7d6cb">CINEMATIC WORLD</div><div class="bar"><button id="audition">AUDITION / 3 WORLDS</button><button id="applyBest" disabled>APPLY SELECTED</button><button id="exportAudition" disabled>EXPORT REPORT</button></div><div id="auditionResults" class="controls" style="background:none;padding:0;border:0"></div><small>評価値は構図・色彩・変化の代理指標。人間の美的評価とは異なる。候補生成中はライブを一時停止。</small></section><section id="grammar" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL GRAMMAR / 映像文法</h2><div class="controls"><label>構成方式<select id="grammarMode"><option value="0">Original / 従来</option><option value="1" selected>Motif / 変奏と回帰</option><option value="2">Contrast / 対比と解放</option></select></label><label>モチーフ<select id="motif"></select></label><label>回帰の強さ <output></output><input id="recall" type="range" min="0" max="100" value="70"></label></div><div id="grammarStatus" role="status" style="font:12px monospace;color:#b4d3ba">MOTIF · VARIATION · CONTRAST · RETURN</div><small>音響の緩急・経過時間・過去の場面から次の生成系を選択。学習済み美的評価ではありません。</small></section><section id="evolution" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">EVOLUTION ATLAS / 生成規則の進化</h2><div class="controls"><label>生態相互作用 <output></output><input id="ecology" type="range" min="0" max="100" value="0"></label><label>変異幅 <output></output><input id="mutation" type="range" min="0" max="100" value="45"></label></div><div class="bar"><button id="evolve">EVOLVE / 2 GENERATIONS</button><button id="adopt" disabled>ADOPT SELECTED</button><button id="exportGenome" disabled>EXPORT GENOME</button><button id="importGenome">IMPORT GENOME</button><input id="genomefile" type="file" accept=".json,application/json" hidden></div><div id="evolutionStatus" role="status">3系統 × 2世代。音源を停止して実行。</div><div class="bar"><button id="atlasSave">EXPORT ATLAS</button><button id="atlasLoad">IMPORT ATLAS</button><input id="atlasFile" type="file" accept=".json" hidden><button id="atlasClear">CLEAR ATLAS</button></div><label for="adaptive16">Adaptive director</label><select id="adaptive16"><option value="1">ON</option><option value="0">OFF</option></select><div id="timbre16" role="status"></div><div id="temporalStatus" role="status"></div><button id="temporalExport">EXPORT TEMPORAL METRICS</button><div id="atlasStatus" role="status"></div><div id="atlasGrid" class="controls"></div><div id="evolutionResults" class="controls" style="background:none;padding:0;border:0;margin-top:10px"></div><small>評価は画像統計・変化・選好の代理指標。</small></section><section id="intel" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><small>VISUAL / AUDIO INTELLIGENCE</small><div class="controls"><label>自己評価<select id="assess"><option value="1">ON / 構成補助</option><option value="0">OFF</option></select></label><label>物理相互作用 <output></output><input id="coupling" type="range" min="0" max="100" value="65"></label><label>拍による場面遷移<select id="beatlock"><option value="1">ON / 推定拍</option><option value="0">OFF</option></select></label></div><div id="intelmeter" style="font:12px monospace;line-height:1.8;color:#c7d6cb">分析中</div><small>数値は映像の構成指標であり、脳活動や美的価値の測定ではありません。</small></section><section id="dna" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL DNA / PERSONAL INSTRUMENT</h2><div class="controls"><label>WORLD SEED<input id="worldseed" type="number" min="1" max="4294967295" value="773" style="width:100%;padding:8px;background:#202722;color:#eee;border:1px solid #424c46"></label><label>作家性 / SIGNATURE <output></output><input id="signature" type="range" min="0" max="100" value="65"></label></div><div class="bar"><button id="applyseed">REBUILD WORLD</button><button id="rejectscene">− PASS</button><button id="savedna">EXPORT DNA</button><button id="loaddna">IMPORT DNA</button><input id="dnafile" type="file" accept="application/json,.json" hidden><button id="cleardna">CLEAR TASTE</button></div><p id="dnainfo" aria-live="polite">初期世界を指定し、FAVORITE / PASSで作家の選好を蓄積。DNAはローカル保存・JSON移行可能。</p><small>DNAは生成条件と選好。ライブ演奏や物理状態の完全なスナップショットではありません。</small></section><section id="worldlab" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">WORLD INSTRUMENT / 世界の継承と再演</h2><div class="controls"><label>世界間継承 <output></output><input id="inherit" type="range" min="0" max="100" value="50"></label><label>再演収録上限<select id="takeLimit"><option value="10">10秒</option><option value="30" selected>30秒</option><option value="60">60秒</option></select></label></div><div class="bar"><button id="worldsave">SAVE WORLD</button><button id="worldload">LOAD WORLD</button><input id="worldfile" type="file" accept=".json" hidden><button id="worldfreeze">FREEZE WORLD</button><button id="transplant">TRANSFER NOW</button></div><div class="bar"><button id="takeRecord">CAPTURE TAKE</button><button id="takeStop" disabled>STOP TAKE</button><button id="takePlay" disabled>REPLAY TAKE</button><button id="takeSave" disabled>EXPORT TAKE</button><button id="takeLoad">IMPORT TAKE</button><input id="takefile" type="file" accept=".json" hidden></div><p id="worldstatus" aria-live="polite">世界状態を保存・復元。TAKEは描画時刻と音響特徴、操作結果を収録（音声本体は含まない）。</p><h2 style="font:500 13px system-ui;letter-spacing:.18em">PERFORMANCE I/O</h2><div class="bar"><button id="midiConnect">MIDI CONNECT</button><button id="oscConnect">OSC BRIDGE</button><button id="ioOff">DISCONNECT</button></div><p id="iostatus">MIDI CC 1–8: morph / pace / detail / intensity / coupling / scope / novelty / inheritance。OSCは同梱ローカルブリッジから接続。</p></section><p id="history"></p><details><summary>仕様 / 操作</summary>DEMOは無音の疑似入力。MICはマイク権限を許可。AUDIO FILEはローカル音源を再生・解析。DIRECTOR OFFでA/B/MORPH手動操作。HOLDは自動での構図・配色・割り当て変更を止め、音への反応を保ちます。FAVORITEは現在のエンジンへのセッション内選択重みを増加。GPUはWebGL2と浮動小数点描画に対応する環境が必要。非対応の場合はCPU近似プレビュー（低解像度の反応拡散・顔料輸送を実行。3D質感は近似）に切り替わる。点滅を意図的に生成しないが光刺激に敏感な方は強度を下げて使用。</details></main><script>
 'use strict';const PI=Math.PI;const $=id=>document.getElementById(id),c=$('gl'),s=$('scope'),ctx=s.getContext('2d');const g=c.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});const names=['VOID / 星間','CYMATICS / 音響節線','QUASICRYSTAL / 準周期','MORPHOGENESIS / 反応拡散','PIGMENT / 顔料輸送','HYPERBOLIC / 双曲','OCEAN / 波動','JULIA / 複素写像','MANDALA / 対称性','DUNES / 砂紋','CELLULAR / 細胞','INTERFERENCE / 干渉','LIQUID METAL / 液体金属','OPTICAL GLASS / 透明体','PHYLLOTAXIS / 葉序','EMERGENCE / 相互作用','WAVE ECOLOGY / 波動生態','HOPF MAP / 四次元投影','PHASE VORTEX / 位相特異点','ECOLOGY / 競合と再生','TESSERACT / 四次元超立方体','TORUS KNOT / 結び目','LIVING MEMBRANE / 生体膜','FIELD LINES / 磁力線','CAUSTICS / 水底の光','AURORA / オーロラ','DIATOM / 珪藻'];for(const id of ['a','b','motif'])names.forEach((x,i)=>$(id).add(new Option(x,i)));$('b').value=2;$('motif').value=1;
 const gpuReport21={webgl2:!!g,floatColor:false,framebuffer:null,shader:null,reason:null};
 function probe21(){if(!g){gpuReport21.reason='WebGL2 unavailable';return false;}let tex,fb;try{gpuReport21.floatColor=!!g.getExtension('EXT_color_buffer_float');if(!gpuReport21.floatColor)throw Error('EXT_color_buffer_float unavailable');tex=g.createTexture();fb=g.createFramebuffer();g.bindTexture(g.TEXTURE_2D,tex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,2,2,0,g.RGBA,g.FLOAT,null);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);gpuReport21.framebuffer=g.checkFramebufferStatus(g.FRAMEBUFFER);if(gpuReport21.framebuffer!==g.FRAMEBUFFER_COMPLETE)throw Error('Float framebuffer incomplete');return true;}catch(e){gpuReport21.reason=String(e);return false;}finally{g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindTexture(g.TEXTURE_2D,null);if(fb)g.deleteFramebuffer(fb);if(tex)g.deleteTexture(tex);}}
@@ -387,7 +428,7 @@ vec3 relief(vec2 p,int mode,vec3 color){if(!(mode==3||mode==4||mode==15||mode==1
 void main(){vec2 p=(gl_FragCoord.xy-res*.5)/res.y*2.;p=rot(twist)*p*zoom+cameraPose.xy;{vec2 q=p*1.3;vec2 wv=vec2(fb(q+vec2(t*.21,0.)),fb(q+vec2(5.2,-t*.17)))-.5;vec2 pc=p-pool.xy;float rr=length(pc);p+=wv*audioWarp.x+(rr>1e-4?pc/rr:vec2(0.))*audioWarp.y*sin(rr*7.-t*5.);}{float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt*(1.9-1.7*clar);}float mask=fb(p*2.5+seed);float blend=clamp(m+(mask-.5)*sin(m*PI)*1.05,0.,1.);blend=smoothstep(0.,1.,blend);vec3 col=mix(relief(p,a,render(p,a,palA))*presence(p,a),relief(p,b,render(p,b,palB))*presence(p,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=lightField(sp);col*=v*intensity*(.7+.3*arc);if(hdrOut>.5)col=max(col,0.);else col=pow(clamp(col,0.,1.),vec3(.85));frag=vec4(col,1);}`;
 function prog(f){const p=g.createProgram();for(const [type,src] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,f]]){const sh=g.createShader(type);g.shaderSource(sh,src);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh));g.attachShader(p,sh)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));return p}let S=null,P=null;if(gpu){try{S=prog(sim);P=prog(fs);gpuReport21.shader='linked';}catch(e){gpuReport21.shader=String(e);gpuReport21.reason='Shader initialization failed';gpu=false;setupCPU21();}}const buf=gpu?g.createBuffer():null;if(gpu){g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);}function use(p){g.useProgram(p);const a=g.getAttribLocation(p,'p');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0)}const cache=new Map();function loc(p,k){if(!cache.has(p))cache.set(p,new Map());const m=cache.get(p);if(!m.has(k))m.set(k,g.getUniformLocation(p,k));return m.get(k)}function u(p,k,v){g.uniform1f(loc(p,k),v)}function ii(p,k,v){g.uniform1i(loc(p,k),v)}function uv(p,k,x,y){g.uniform2f(loc(p,k),x,y)}function bind(t){g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,t)}
 const targets=[];let idx=0;const CS=96,CL=CS*CS;let caa=new Float32Array(CL),cbb=new Float32Array(CL),cii=new Float32Array(CL),cmm=new Float32Array(CL),cna=new Float32Array(CL),cnb=new Float32Array(CL),cni=new Float32Array(CL),cnm=new Float32Array(CL);function seedPhase(n){n=n>>>0;n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return ((n^(n>>>16))>>>0)/4294967296*6.283185307;}function cpuInit(){let ws=Number($('worldseed').value)>>>0;let ph=seedPhase(ws); caa.fill(1);cbb.fill(0);cii.fill(0);cmm.fill(0);for(let y=0;y<CS;y++)for(let x=0;x<CS;x++){let i=y*CS+x;if(Math.sin(x*.27+ph)*Math.cos(y*.31-ph*.618)>.83){caa[i]=.46;cbb[i]=.52;}}}function sonicCoefficients(L=w,R=r){let x=[],y=[];for(let k of [2,5,11,23]){let ar=0,ai=0,br=0,bi=0;for(let j=0;j<L.length;j+=4){let ph=2*PI*k*j/L.length,cs=Math.cos(ph),sn=Math.sin(ph);ar+=L[j]*cs;ai+=L[j]*sn;br+=R[j]*cs;bi+=R[j]*sn;}let q=8/L.length;x.push(clamp(ar*q,-1,1),clamp(ai*q,-1,1));y.push(clamp(br*q,-1,1),clamp(bi*q,-1,1));}return {x,y};}let sonicField=null;function axisForce(coef,t){let pressure=0,grad=0;for(let i=0;i<4;i++){let k=[2,5,11,23][i],a=2*PI*k*t,c=Math.cos(a),s=Math.sin(a);pressure+=(coef[2*i]*c+coef[2*i+1]*s)*.5;grad+=(-coef[2*i]*s+coef[2*i+1]*c)*k/23*.5;}return [pressure,grad];}function vortex17(x,y,t,amp){const k=2*Math.PI/CS,X=k*x,Y=k*y;return [amp*(Math.sin(X+t*.17)*Math.cos(Y-t*.11)+.5*Math.sin(2*X-t*.07)*Math.cos(2*Y+t*.13)), -amp*(Math.cos(X+t*.17)*Math.sin(Y-t*.11)+.5*Math.cos(2*X-t*.07)*Math.sin(2*Y+t*.13))];}function cpuSim(steps){const C=val('coupling'),E=val('ecology'),S=val('sonicForce'),ax=S?Array.from({length:CS},(_,i)=>axisForce(sonicField.x,i/CS)):null,ay=S?Array.from({length:CS},(_,i)=>axisForce(sonicField.y,i/CS)):null,f=.034+.003*Math.sin(clock*.043),k=.058+.004*mi;for(let n=0;n<steps;n++){const sx=.5+.28*Math.cos(clock*.21+seed),sy=.5+.28*Math.sin(clock*.17+seed);for(let y=0;y<CS;y++)for(let x=0;x<CS;x++){let i=y*CS+x,L=y*CS+(x+CS-1)%CS,R=y*CS+(x+1)%CS,U=((y+CS-1)%CS)*CS+x,D=((y+1)%CS)*CS+x;let A=caa[i],B=cbb[i],I=cii[i],M=cmm[i],reaction=A*B*B;let vx=Math.sin(y/CS*12.566+clock*.13)-C*(cbb[D]-cbb[U])*8,vy=Math.cos(x/CS*12.566-clock*.09)+C*(cbb[R]-cbb[L])*8;vx=vx*(1-E*.65*B)-E*(cmm[R]-cmm[L])*10;vy=vy*(1-E*.65*B)-E*(cmm[D]-cmm[U])*10;let vv=vortex17(x,y,clock, C*.65);vx+=vv[0];vy+=vv[1];let dep=0;if(S){let [px,gx]=ax[x],[py,gy]=ay[y];vx+=S*gy*5;vy-=S*gx*5;dep=S*clamp((Math.abs(px+py)-.12)*1.7)**2;}let xx=((x-vx)%CS+CS)%CS,yy=((y-vy)%CS+CS)%CS,ix=Math.floor(xx),iy=Math.floor(yy),fx=xx-ix,fy=yy-iy,j=iy*CS+ix,jr=iy*CS+(ix+1)%CS,jd=((iy+1)%CS)*CS+ix,jdr=((iy+1)%CS)*CS+(ix+1)%CS;const adv=q=>lerp(lerp(q[j],q[jr],fx),lerp(q[jd],q[jdr],fx),fy);let d=Math.exp(-((x/CS-sx)**2+(y/CS-sy)**2)*900);let na=A+.2*(caa[L]+caa[R]+caa[U]+caa[D]-4*A)-reaction+(f+.008*C*I+E*(.010*M-.006*B))*(1-A);let nb=B+.1*(cbb[L]+cbb[R]+cbb[U]+cbb[D]-4*B)+reaction-(f+k+.003*C*M+E*.014*I)*B;cna[i]=clamp(na*(1-.1*C)+adv(caa)*.1*C);cnb[i]=clamp(Math.max(nb*(1-.1*C)+adv(cbb)*.1*C,d*(.34+onset*.28)));cni[i]=clamp(adv(cii)*.98+.014*C*B+d*(.015+.025*lo)+dep*.012*(1-I));cnb[i]=clamp(cnb[i]+dep*.0025*(1-B));cnm[i]=M+(B-M)*.012;}[caa,cna]=[cna,caa];[cbb,cnb]=[cnb,cbb];[cii,cni]=[cni,cii];[cmm,cnm]=[cnm,cmm];}}function sampleWorld(x,y){let X=((x*.32+.5)%1+1)%1*CS,Y=((y*.32+.5)%1+1)%1*CS,xx=Math.floor(X),yy=Math.floor(Y),fx=X-xx,fy=Y-yy,i=yy*CS+xx,j=yy*CS+(xx+1)%CS,k=((yy+1)%CS)*CS+xx,l=((yy+1)%CS)*CS+(xx+1)%CS;return [cbb,cii,cmm].map(q=>lerp(lerp(q[i],q[j],fx),lerp(q[k],q[l],fx),fy))}function init(){cpuInit();if(!gpu)return;let ph=seedPhase(Number($('worldseed').value));let data=new Float32Array(256*256*4);for(let y=0;y<256;y++)for(let x=0;x<256;x++){let i=(y*256+x)*4,z=(Math.sin(x*.101+ph)*Math.cos(y*.116-ph*.618)>.83);data[i]=z?.46:1;data[i+1]=z?.52:0;data[i+2]=0;data[i+3]=0}for(let j=0;j<2;j++){let obj=targets[j]||{tex:g.createTexture(),fb:g.createFramebuffer()};targets[j]=obj;bind(obj.tex);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.REPEAT);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,256,256,0,g.RGBA,g.FLOAT,data);g.bindFramebuffer(g.FRAMEBUFFER,obj.fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,obj.tex,0);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer incomplete')}g.bindFramebuffer(g.FRAMEBUFFER,null);idx=0;}init();
-let chosenFile=null;let ac,src,stream,an,anR,fileNode,source='DEMO',url,sourceVersion=0;const N=2048,w=new Float32Array(N),r=new Float32Array(N),spec=new Uint8Array(N/2),prev=new Float32Array(N/2);let lo=0,mi=0,hi=0,onset=0,avgFlux=.005,energy=0,avgEnergy=.1,stereo=false;function audioCtx(){ac=ac||new AudioContext();return ac}function detach(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(src)try{src.disconnect()}catch(e){}if(window.axiomPulse)axiomPulse.detach();src=null;an=anR=null;stereo=false;$('player').pause();$('player').style.display='none';if(url){$('player').removeAttribute('src');URL.revokeObjectURL(url);url=null}prev.fill(0);for(let x of ['mic','file','demo','link'])$(x).classList.remove('on');if(window.axiomLinkInput)window.axiomLinkInput.stop()}
+let chosenFile=null;let ac,src,stream,an,anR,fileNode,source='DEMO',url,sourceVersion=0;const N=2048,w=new Float32Array(N),r=new Float32Array(N),spec=new Uint8Array(N/2),prev=new Float32Array(N/2);let lo=0,mi=0,hi=0,onset=0,avgFlux=.005,energy=0,avgEnergy=.1,stereo=false;function audioCtx(){ac=ac||new AudioContext();return ac}function detach(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(src)try{src.disconnect()}catch(e){}if(window.axiomPulse)axiomPulse.detach();src=null;an=anR=null;stereo=false;$('player').pause();$('player').style.display='none';if(url){$('player').removeAttribute('src');URL.revokeObjectURL(url);url=null}prev.fill(0);for(let x of ['mic','file','demo','link','linkssa'])$(x)?.classList.remove('on');if(window.axiomLinkInput)window.axiomLinkInput.stop()}
 function attach(node,isStereo,monitor){src=node;stereo=isStereo;an=ac.createAnalyser();an.fftSize=N;an.smoothingTimeConstant=.65;if(isStereo){let split=ac.createChannelSplitter(2);src.connect(split);split.connect(an,0);anR=ac.createAnalyser();anR.fftSize=N;split.connect(anR,1)}else src.connect(an);if(monitor)src.connect(ac.destination);if(window.axiomPulse)axiomPulse.attach(src,monitor);}
 $('demo').onclick=()=>{selectedClip=null;sourceVersion++;detach();source='DEMO';$('demo').classList.add('on')};$('mic').onclick=async()=>{selectedClip=null;let request=++sourceVersion;detach();source='DEMO';$('demo').classList.add('on');try{audioCtx();await ac.resume();const incoming=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:2},echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(request!==sourceVersion){incoming.getTracks().forEach(t=>t.stop());return}stream=incoming;attach(ac.createMediaStreamSource(stream),(stream.getAudioTracks()[0].getSettings().channelCount||1)>1,false);source=stereo?'MIC STEREO':'MIC MONO';$('demo').classList.remove('on');$('mic').classList.add('on')}catch(e){if(request===sourceVersion){detach();source='DEMO · MIC unavailable';$('demo').classList.add('on')}}};$('file').onclick=()=>$('upload').click();$('upload').onchange=async()=>{let f=$('upload').files[0];if(!f)return;chosenFile=f;selectedClip=null;clipPlans=[];$('candidates').replaceChildren();$('saveplan').disabled=true;let request=++sourceVersion;detach();try{audioCtx();await ac.resume();if(request!==sourceVersion)return;url=URL.createObjectURL(f);$('player').src=url;fileNode=fileNode||ac.createMediaElementSource($('player'));attach(fileNode,true,true);source='FILE';$('player').style.display='block';$('file').classList.add('on');await $('player').play()}catch(e){if(request===sourceVersion){detach();source='DEMO · FILE unavailable';$('demo').classList.add('on')}}};
 let a=1,b=2,pa=0,pb=2,age=0,duration=13,clock=0,auto=true,hold=false,seed=1,history=[a],likes=Array(names.length).fill(0),visits=Array(names.length).fill(0),last=0,frames=0,fps=0,fsTime=0,force=false;const fam=[0,1,1,2,2,3,0,3,1,0,2,1,4,4,2,2,0,3,1,2,3,3,2,1,4,0,2],density=[.15,.55,.8,.7,.5,.9,.25,.9,.75,.35,.65,.55,.56,.35,.7,.78,.42,.68,.52,.7,.52,.48,.65,.5,.6,.4,.7];const val=id=>{const e=$(id),v=+e.value/100,m=window.axiomMod&&axiomMod.off[id];return m?Math.max(+e.min/100,Math.min(+e.max/100,v+m)):v},lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x);
@@ -414,16 +455,45 @@ function grammarWeight(j,from,T){let mode=+$('grammarMode').value;if(!mode)retur
 function directorFactor(j,from,h=history){let S=val('directorMemory'),tail=h.slice(-16),family=fam[j],familyCount=tail.filter(x=>fam[x]===family).length,pairs=tail.filter((x,i)=>i>0&&x===j&&tail[i-1]===from).length;let phase=phraseAt(clock).index,motif=+$('motif').value,returning=phase===5&&j===motif;let penalty=1/(1+.32*familyCount+.85*pairs);return lerp(1,returning?Math.max(.85,penalty):penalty,S);}function choose(){let style=+$('style').value,nov=val('novel'),target=clamp([.28,.55,.8,.62][style]+.18*Math.sin(clock*.065)+.14*(energy-avgEnergy));if(an&&timbre16.centroid>0)target=clamp(target+.12*(clamp(timbre16.centroid/5000)-.5)+.08*timbre16.flatness);if(+$('longArc').value)target=lerp(target,longForm(clock).target,.66);let weights=names.map((_,j)=>{if(j===a)return 0;let recent=history.slice(-5).reverse().indexOf(j);return Math.exp(-Math.abs(density[j]-target)*3)*(recent<0?1.6:.08+recent*.1)*(fam[j]!==fam[a]?1+nov:1-nov*.55)*(1+likes[j]*.22)*tasteWeight(j,a)*grammarWeight(j,a,clock)*directorFactor(j,a)*adaptive16(j)*compositionFactor20(j)/(1+visits[j]*.06)*($('assess').value==='1'?(.55+engineQuality[j])*(intel.similarity>.92&&fam[j]===fam[a]?.65:1):1)*(intel.section==='解放'&&density[j]<.5?1.6:1)});let pick=rng()*weights.reduce((x,y)=>x+y,0);for(let j=0;j<weights.length;j++){pick-=weights[j];if(pick<=0&&weights[j]>0)return j}return (a+1)%names.length}
 function advance(){lastTransition=[a,b];const from=a;a=b;transferWorld(from,a);pa=pb;visits[a]++;history.push(a);if(history.length>30)history.shift();b=choose();pb=(pa+1+Math.floor(rng()*4))%5;age=0;duration=(rec&&$('reelstyle').value==='1'?4+rng()*5:12+rng()*17)*[1.5,1,.75,.9][+$('style').value];$('a').value=a;$('b').value=b;force=false}
 function setAuto(on){auto=on;$('auto').classList.toggle('on',on);$('auto').textContent=on?'DIRECTOR ON':'DIRECTOR OFF';if(on){a=+$('a').value;b=+$('b').value;age=duration*(.56+.44*val('mix'))}}$('auto').onclick=()=>{selectedClip=null;setAuto(!auto)};for(const id of ['a','b','mix'])$(id).addEventListener('input',()=>{selectedClip=null;if(auto)setAuto(false);let nextA=+$('a').value;if(a!==nextA)transferWorld(a,nextA);a=nextA;b=+$('b').value});$('a').value=a;$('next').onclick=()=>{selectedClip=null;if(!auto)setAuto(true);setHold(false);force=true;age=Math.max(age,duration*.58)};$('hold').onclick=()=>setHold(!hold);$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('stage').requestFullscreen)$('stage').requestFullscreen().catch(()=>{});else $('status').textContent='Fullscreen unavailable'};$('hudbtn').onclick=()=>$('hud').classList.toggle('hide');$('like').onclick=()=>{vote(1);likes[val('mix')>.5?b:a]++;$('like').textContent='SAVED ✓';setTimeout(()=>$('like').textContent='＋ FAVORITE',700)};$('reset').onclick=()=>{if(take||replay)return;selectedClip=null;resetIntel();init();lastTransition=null;a=1;b=2;pa=0;pb=2;age=clock=0;duration=13;history=[a];visits.fill(0);likes.fill(0);$('a').value=a;$('b').value=b;$('mix').value=0;setAuto(true);age=0;setHold(false);resetViewTime()};
-function audio(dt){if(an){an.getFloatTimeDomainData(w);an.getByteFrequencyData(spec);if(anR)anR.getFloatTimeDomainData(r);else r.set(w)}else if(linkFill(dt)){}else{for(let i=0;i<N;i++){let x=i/N*PI*12;w[i]=.55*Math.sin(x)+.13*Math.sin(x*2.01+clock*.3);r[i]=.55*Math.sin(x*1.5+clock*.18)}for(let i=0;i<spec.length;i++)spec[i]=110*Math.exp(-i/100)*(.62+.34*Math.sin(clock*3-i*.08)**2)}let hz=an?ac.sampleRate/N:(linkLive?linkSR:48000)/N;function band(l,h){let a=Math.max(1,Math.floor(l/hz)),b=Math.min(spec.length,Math.max(a+1,Math.ceil(h/hz))),sum=0;for(let i=a;i<b;i++)sum+=spec[i]/255;return sum/(b-a)}let gain=val('gain');const ar=(o,v)=>lerp(o,v,1-Math.exp(-dt*(v>o?30:6)));lo=ar(lo,clamp(band(25,160)*gain));mi=ar(mi,clamp(band(160,2000)*gain));hi=ar(hi,clamp(band(2000,9000)*gain));let flux=0,rms=0;for(let i=0;i<spec.length;i++){let v=spec[i]/255;flux+=Math.max(0,v-prev[i]);prev[i]=v}for(let v of w)rms+=v*v;energy=clamp(Math.sqrt(rms/N)*gain);avgEnergy=lerp(avgEnergy,energy,dt*.25);flux/=spec.length;avgFlux=lerp(avgFlux,flux,dt*.6);onset=Math.max(onset*Math.exp(-dt*4),clamp((flux-avgFlux*2)*14));}
+function audio(dt){if(an){an.getFloatTimeDomainData(w);an.getByteFrequencyData(spec);if(anR)anR.getFloatTimeDomainData(r);else r.set(w)}else if(linkFill(dt)){}else if(source.startsWith('SAE')){w.fill(0);r.fill(0);spec.fill(0)}else{for(let i=0;i<N;i++){let x=i/N*PI*12;w[i]=.55*Math.sin(x)+.13*Math.sin(x*2.01+clock*.3);r[i]=.55*Math.sin(x*1.5+clock*.18)}for(let i=0;i<spec.length;i++)spec[i]=110*Math.exp(-i/100)*(.62+.34*Math.sin(clock*3-i*.08)**2)}let hz=an?ac.sampleRate/N:(linkLive?linkSR:48000)/N;function band(l,h){let a=Math.max(1,Math.floor(l/hz)),b=Math.min(spec.length,Math.max(a+1,Math.ceil(h/hz))),sum=0;for(let i=a;i<b;i++)sum+=spec[i]/255;return sum/(b-a)}let gain=val('gain');const ar=(o,v)=>lerp(o,v,1-Math.exp(-dt*(v>o?30:6)));lo=ar(lo,clamp(band(25,160)*gain));mi=ar(mi,clamp(band(160,2000)*gain));hi=ar(hi,clamp(band(2000,9000)*gain));let flux=0,rms=0;for(let i=0;i<spec.length;i++){let v=spec[i]/255;flux+=Math.max(0,v-prev[i]);prev[i]=v}for(let v of w)rms+=v*v;energy=clamp(Math.sqrt(rms/N)*gain);avgEnergy=lerp(avgEnergy,energy,dt*.25);flux/=spec.length;avgFlux=lerp(avgFlux,flux,dt*.6);onset=Math.max(onset*Math.exp(-dt*4),clamp((flux-avgFlux*2)*14));}
 function scope(){ctx.clearRect(0,0,s.width,s.height);if(window.axiomScope&&axiomScope.overlay(ctx,s))return;let alpha=val('scopelevel')*(.45+.55*(1-Math.sin(clock*.11)**2));if(alpha<.01)return;let mode=+$('scopemode').value,scale=s.height*.36*val('gain'),delay=28+Math.round(20*Math.sin(clock*.06));ctx.save();ctx.translate(s.width/2,s.height/2);ctx.strokeStyle=`rgba(190,225,215,${alpha})`;ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<N-delay;i+=2){let x,y;if(mode===2){x=(i/N-.5)*s.width*.86;y=w[i]*scale}else{x=w[i]*scale;y=(mode===1&&(stereo||(replay?replay.q.frames[replay.i]?.demo:!an))?r[i]:w[i+delay])*scale}if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}ctx.stroke();ctx.restore()}
 function cpuMaterial(x,y,n,T,colors){let z=-1,sx=x,sy=y;const spheres=n===12?Array.from({length:5},(_,i)=>[.32*Math.cos(i*1.2566+T*.21),.32*Math.sin(i*1.2566+T*.21),.31+.035*lo]):[[0,0,.65]];for(const [cx,cy,R] of spheres){let u=x-cx,v=y-cy,q=R*R-u*u-v*v;if(q>0&&Math.sqrt(q)/R>z){z=Math.sqrt(q)/R;sx=u/R;sy=v/R}}if(z<0)return [.012,.017,.023];if(n===13&&x*x+y*y<.15)return [.015,.023,.035];let diffuse=clamp(-sx*.5+sy*.65+z*.55),edge=(1-z)**2,shine=clamp(-sx*.35+sy*.32+z*.88)**24,band=Math.exp(-Math.abs(sy+.23)*14);let depth=val('materialDepth'),grain=.5+.25*Math.sin(sx*53+sy*31)+.25*Math.sin(sy*87+z*33),stripe=Math.exp(-Math.abs(2*sy*z+.35)*18),fres=.04+.96*(1-z)**5;let base;if(n===12)base=[(.12+diffuse*.4+shine*.65+band*.5),(.17+diffuse*.45+shine*.58+band*.35),(.23+diffuse*.5+shine*.45+band*.24)];else if(n===13)base=[.04+shine*.8+edge*.7+band*.17,.11+shine*.85+edge*.8+band*.4,.19+shine*.9+edge*.85+band*.5];else base=[0,1,2].map(i=>(.5+.5*Math.cos(6.283*((1.4+.5*Math.sin(x*7+y*4+T*.22))*z*(1.11+i*.25)+i*.16)))*(.2+.7*diffuse)+shine*.2);let O=val('optics'),broad=clamp(-sx*.35+sy*.32+z*.88)**8,narrow=clamp(-sx*.35+sy*.32+z*.88)**100;return base.map((v,i)=>{let a=n===13?Math.exp(-2*z*[.95,.28,.12][i]):1;return clamp((v*(1-depth*.24*grain)+depth*(stripe*[.35,.48,.59][i]+fres*colors[i]*.3+shine*.08))*(1-O*.16)*lerp(1,a,O*.8)+O*(.15*broad*colors[i]+.32*narrow*[1,.96,.87][i]+.1*edge*a));});}
 function spatialEdges(mode,T){const rot2=(v,i,j,t)=>{let x=v[i],y=v[j];v[i]=x*Math.cos(t)-y*Math.sin(t);v[j]=x*Math.sin(t)+y*Math.cos(t)};const project=v=>[v[0]/(1.2-v[2]*.45),v[1]/(1.2-v[2]*.45),v[2]];let out=[];if(mode===20){let vs=Array.from({length:16},(_,i)=>{let v=Array.from({length:4},(_,k)=>(i>>k&1)*2-1);rot2(v,0,3,T*.19+seed*.1);rot2(v,1,2,T*.13+lo*.3);rot2(v,2,3,T*.08);let q=v.slice(0,3).map(x=>x/(3.4-v[3]));rot2(q,0,2,T*.09);return project(q)});for(let i=0;i<16;i++)for(let k=0;k<4;k++)if(!(i&(1<<k)))out.push([vs[i],vs[i+(1<<k)],k/4]);}else{let vs=Array.from({length:64},(_,i)=>{let q=i*PI*2/64,r=.53+.23*Math.cos(3*q),v=[r*Math.cos(2*q),r*Math.sin(2*q),.23*Math.sin(3*q)];rot2(v,1,2,T*.12);rot2(v,0,2,T*.08+lo*.2);return project(v.map(x=>x*.79))});for(let i=0;i<64;i++)out.push([vs[i],vs[(i+1)%64],i/64]);}return out;}
 function cpuFrame(m,arc){const T=clock,D=val('detail'),I=val('intensity'),cam=cameraAt(T),z=cam.zoom,angle=cam.twist,ca=Math.cos(angle),sa=Math.sin(angle),k=4+Math.floor(D*7);const fixed=+$('palette').value;const colors=[[.12,.4,.65],[.7,.28,.1],[.5,.4,.7],[.8,.78,.7],[.25,.25,.65]];const edges={};for(let mode of [a,b])if(mode===20||mode===21)edges[mode]=spatialEdges(mode,T);function spatialColor(x,y,n,base){let rgb=[0,0,0];for(let [A,B,h] of edges[n]){let dx=B[0]-A[0],dy=B[1]-A[1],u=clamp(((x-A[0])*dx+(y-A[1])*dy)/Math.max(1e-8,dx*dx+dy*dy)),d=Math.hypot(x-A[0]-u*dx,y-A[1]-u*dy);if(d>.095)continue;let l=Math.exp(-d*d*(n===20?18000:6500))+.24*Math.exp(-d*55),z=lerp(A[2],B[2],u);for(let k=0;k<3;k++)rgb[k]+=l*(.4*base[k]+.48*(.5+.5*Math.cos(2*PI*(h+z*.17+k/3))));}return rgb;}function livingColor(x,y,base){let [B,I,M]=sampleWorld(x,y),dx=sampleWorld(x+.014,y)[0]-sampleWorld(x-.014,y)[0],dy=sampleWorld(x,y+.014)[0]-sampleWorld(x,y-.014)[0],nz=1/Math.hypot(dx*12,dy*12,1),lit=clamp((dx*6-dy*8+1)*nz/1.32),ridge=Math.exp(-Math.abs(B-.18)*28),film=1.2+B*4+M*2,depth=val('materialDepth');return base.map((v,k)=>lerp(v,.5+.5*Math.cos(2*PI*(film*nz*[1,1.23,1.52][k]+k*.15)),depth)*(.06+lit*.8)*(ridge*.7+B*1.5+I*.4)+lit**22*ridge*.17);}const optical=val('optics');function reliefColor(x,y,n,base){let [B,I,M]=sampleWorld(x,y),dx=sampleWorld(x+.018,y)[0]-sampleWorld(x-.018,y)[0],dy=sampleWorld(x,y+.018)[0]-sampleWorld(x,y-.018)[0],norm=1/Math.hypot(dx*17,dy*17,1),light=clamp((dx*7-dy*11+1)*norm/1.38),rim=(1-norm)**2,gloss=light**26,ridge=Math.exp(-Math.abs(B-.18)*21),d=field(x,y,n);return base.map((v,i)=>lerp(v*d,(v*(.14+light*.72)*d+ridge*gloss*.25+rim*[.24,.35,.48][i]+I*.16),optical));}function field(x,y,n){if(n===17){let X=x*1.65,Y=y*1.65,Z=.7*Math.sin(T*.15)+lo*.25,rr=X*X+Y*Y+Z*Z,den=1+rr,xx=2*X/den,yy=2*Y/den,zz=2*Z/den,ww=(rr-1)/den,hx=2*(xx*zz+yy*ww),hy=2*(yy*zz-xx*ww),hz=xx*xx+yy*yy-zz*zz-ww*ww;return .09+.68*Math.exp(-Math.abs(Math.sin(Math.atan2(hy,hx)*5+hz*5))*14)+.34*Math.exp(-Math.abs(Math.sin(hz*(13+D*14)))*12)}if(n===18){let X=0,Y=0;for(let j=0;j<5;j++){let th=2*Math.PI*j/5,ph=(x*Math.cos(th)+y*Math.sin(th))*(10+D*13)+Math.sin(T*.21+j*1.7)*(1+lo);X+=Math.cos(ph);Y+=Math.sin(ph)}let amp=Math.hypot(X,Y)/5;return .05+.4*amp+.35*Math.exp(-Math.abs(Math.sin(Math.atan2(Y,X)*4))*12)*amp+.8*Math.exp(-amp*28)}if(n===19){let [B,I,M]=sampleWorld(x,y);return .08+1.5*B+.65*I+.8*Math.exp(-Math.abs(B-.19)*32)+.23*Math.exp(-Math.abs(M-.10)*25)}if(n===3||n===4||n===15||n===16){let [B,I,M]=sampleWorld(x,y),wave=Math.sin(Math.hypot(x-.35,y)*(22+lo*9)-T*.6)+Math.sin(Math.hypot(x+.35,y)*25+T*.41),ridge=Math.exp(-Math.abs(B+.32*I-.23)*24),fossil=Math.exp(-Math.abs(M-.14)*25),edge=Math.exp(-Math.abs(wave+B*4)*7);if(n===3)return .055+Math.exp(-Math.abs(B-.19)*25)*.85+Math.sqrt(B)*.85;if(n===4)return .02+I*.85;return n===15?.055+ridge*.85+fossil*.24+Math.sqrt(I)*.65+edge*(.12+B*.5)+Math.sqrt(B)*.45:.04+edge*(.12+I*.6)+ridge*.3;}let r=Math.hypot(x,y),q=Math.atan2(y,x),f=0;if(n===0){f=Math.pow(Math.max(0,Math.sin(x*51)*Math.sin(y*47)*Math.cos(x*17+y*32)),14)*(.6+.4*Math.sin(T*.2+x*17));return f}if(n===1)f=Math.cos(k*x*2.8)*Math.cos((k+2)*y*2.8)-Math.cos(k*y*2.8)*Math.cos((k+2)*x*2.8)+.12*lo*Math.sin(x*8+T);else if(n===2){for(let j=0;j<5;j++){let t=j*Math.PI/5;f+=Math.cos((x*Math.cos(t)+y*Math.sin(t))*(14+D*18)+.28*Math.sin(T*.27+j*1.1))/5}}else if(n===3)f=Math.sin(x*18+3*Math.sin(y*8+T*.2))+Math.sin(y*18+3*Math.sin(x*7-T*.2));else if(n===4)f=Math.sin(x*9+4*Math.sin(y*4+T*.2)+Math.cos(x*6-y*6));else if(n===5)f=Math.sin(Math.log(r+.04)*12+Math.cos(q*k)*2-T*.3)*Math.cos(q*k);else if(n===6)f=Math.sin(y*21+x*3+T*.45+2*Math.sin(x*4-T*.2));else if(n===7){let X=x*1.35,Y=y*1.35,trap=9;for(let j=0;j<30;j++){let a=X*X-Y*Y-.745+.048*Math.sin(T*.11),b=2*X*Y+.17+.09*Math.cos(T*.09);X=a;Y=b;trap=Math.min(trap,Math.abs(Math.hypot(X,Y)-.7));if(X*X+Y*Y>16)break}return Math.exp(-trap*9)}else if(n===8)f=Math.sin(r*24+3*Math.cos(q*(k*2)+T*.2))+Math.cos(q*k*4-r*11);else if(n===9)f=Math.sin(y*33+8*Math.sin(x*3+T*.035));else if(n===10)f=Math.sin(x*12+3*Math.sin(y*6))*Math.sin(y*12+3*Math.sin(x*6));else f=Math.sin(Math.hypot(x-.4,y-.1)*28-T)+Math.sin(Math.hypot(x+.4,y+.1)*28+T*.7);return .06+.8*Math.exp(-Math.abs(f)*9)}let A=colors[fixed<0?pa:fixed],B=colors[fixed<0?pb:fixed];for(let y=0;y<small.height;y++)for(let x=0;x<small.width;x++){let u=(x-small.width/2)/(small.height/2),v=(y-small.height/2)/(small.height/2),X=z*(u*ca-v*sa)+cam.x,Y=z*(u*sa+v*ca)+cam.y,ma=ease(clamp(m+.35*Math.sin(X*3+Math.sin(Y*4))*Math.sin(m*Math.PI))),fa=a===22?livingColor(X,Y,A):edges[a]?spatialColor(X,Y,a,A):a>=12&&a<=14?cpuMaterial(X,Y,a,T,A):optical&&[3,4,15,16,19].includes(a)?reliefColor(X,Y,a,A):A.map(v=>v*field(X,Y,a)),fb=b===22?livingColor(X,Y,B):edges[b]?spatialColor(X,Y,b,B):b>=12&&b<=14?cpuMaterial(X,Y,b,T,B):optical&&[3,4,15,16,19].includes(b)?reliefColor(X,Y,b,B):B.map(v=>v*field(X,Y,b)),light=I*(.7+.3*arc)*Math.exp(-.13*(X*X+Y*Y)),j=(y*small.width+x)*4;for(let k=0;k<3;k++)im.data[j+k]=255*clamp((fa[k]*(1-ma)+fb[k]*ma)*light*1.5);im.data[j+3]=255}sc.putImageData(im,0,0);cc.drawImage(small,0,0,cpu.width,cpu.height)}
 
-let rec=null,recDest=null,recStream=null,recChunks=[],recStarted=0,recLimit=0,recURL=null,recBlob=null,recName='',recTimer=null,recPending=false,recLast=0,recFrames=0,recFps=30,recTarget=null,recCtx=null;
-const recLocks=['mic','file','demo','format','quality','recfps','length','startat','reelstyle','reset','upload','worldseed','applyseed','rejectscene','loaddna','cleardna','worldload','worldfreeze','takeRecord','takeLoad','takePlay','transplant'];
+// Use the same duration and audio permissions in the live dock and encoder.
+function recordingPlan(){
+ const linked=source.startsWith('SAE'),file=source==='FILE';
+ const input=linked?linkAppNow():file?'FILE':source.startsWith('MIC')?'MIC':'DEMO';
+ const player=$('player'),start=file?Math.max(0,+$('startat').value||0):0;
+ let seconds=+$('length').value,reason='';
+ if(!recorderFormat()||!HTMLCanvasElement.prototype.captureStream)reason='録画に対応していません。iPhone は Safari、Mac は Chrome で開いてください。';
+ else if(linked&&(!linkLive||linkIn?.autonomous))reason=input+' で音を鳴らし、接続を確認してください。';
+ else if(!linked&&(!src||!an))reason=source.includes('MIC unavailable')?'マイクの許可を確認し、Safari または Chrome で開き直してください。':'録画するには FILE または MIC を選んでください。';
+ else if(file){
+  if(!Number.isFinite(player.duration)||start>=player.duration-.2)reason='音源の長さを確認して開始位置を戻してください。';
+  else seconds=Math.min(seconds,player.duration-start,selectedClip&&Math.abs(selectedClip.start-start)<=.01?selectedClip.duration:Infinity);
+ }else if(!linked&&!stream?.active)reason='マイクを接続して、MIC を選び直してください。';
+ const audio=!linked||linkAudioAllowed();
+ return {input,linked,audio,file,start,seconds,reason};
+}
+function showClip(blob,name){
+ if(!blob.size)throw new Error('映像を取得できませんでした。録画をやり直してください。');
+ const next=URL.createObjectURL(blob),prev=recURL;
+ recURL=next;recBlob=blob;recName=name;
+ $('clipvideo').src=next;$('cliplink').href=next;$('cliplink').download=name;
+ $('cliplink').textContent=blob.type.startsWith('video/mp4')?'MP4を保存':'WebMを保存';
+ $('clipout').hidden=false;$('avShareStatus').textContent='';linkCaptionShow();
+ if(prev)URL.revokeObjectURL(prev)
+}
+function recFailure(e){
+ return e?.name==='QuotaExceededError'?'空き容量が不足しています。容量を確保し、短い尺で録り直してください。':
+  '録画できません。'+(e?.message||'Safari または Chrome で開き直してください。')
+}
+let rec=null,recDest=null,recStream=null,recStarted=0,recFrom=0,recLimit=0,recURL=null,recBlob=null,recName='',recTimer=null,recPending=false,recLast=0,recFrames=0,recFps=30,recTarget=null,recCtx=null;
+const recLocks=['mic','file','demo','link','linkssa','linkretry','linkch','format','quality','recfps','length','startat','reelstyle','reset','upload','worldseed','applyseed','rejectscene','loaddna','cleardna','worldload','worldfreeze','takeRecord','takeLoad','takePlay','transplant'];
 function setLocks(on){recLocks.forEach(id=>$(id).disabled=on);$('rec').disabled=on;$('stoprec').disabled=!on;$('player').style.pointerEvents=on?'none':'';}
-function setFormat(){let portrait=$('format').value==='portrait',q=+$('quality').value,wide=Math.round(q*16/9/2)*2;let W=portrait?q:wide,H=portrait?wide:q;outW=W;outH=H;$('stage').classList.toggle('portrait',portrait);for(let can of [gpu?c:cpu,s]){can.width=W;can.height=H}if(!gpu){small.width=portrait?180:320;small.height=portrait?320:180;im=sc.createImageData(small.width,small.height)}$('recstatus').textContent=`${W} × ${H} / 音源またはマイクを選択して録画`}
+function setFormat(){let portrait=$('format').value==='portrait',q=+$('quality').value,wide=Math.round(q*16/9/2)*2;let W=portrait?q:wide,H=portrait?wide:q;outW=W;outH=H;$('stage').classList.toggle('portrait',portrait);for(let can of [gpu?c:cpu,s]){can.width=W;can.height=H}if(!gpu){small.width=portrait?180:320;small.height=portrait?320:180;im=sc.createImageData(small.width,small.height)}$('recstatus').textContent=`${W} × ${H} / 録画サイズ`}
 $('format').onchange=$('quality').onchange=setFormat;setFormat();
 $('guide').onclick=()=>{$('stage').classList.toggle('guides');$('guide').classList.toggle('on')};
 function recorderFormat(){if(!window.MediaRecorder)return null;return ['video/mp4;codecs=avc1.420034,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus'].find(x=>MediaRecorder.isTypeSupported(x))||null}
@@ -432,11 +502,84 @@ function stopRecord(now){if(!rec||rec.state==='inactive')return;
  if(!now&&linkOutroWanted()){if(linkOutroAt)return;linkOutroAt=performance.now();linkCaptionSnap=linkCaptionText();clearTimeout(recTimer);recTimer=setTimeout(()=>stopRecord(true),LINK_OUTRO_MS);$('stoprec').disabled=true;return}
  if(!linkCaptionSnap||!linkOutroAt)linkCaptionSnap=linkCaptionText();rec.stop();}
 $('stoprec').onclick=()=>stopRecord();
-function drawRecording(now){if(!rec||rec.state!=='recording')return;if(!recLast||now>=recLast){output20(recCtx,gpu?c:cpu,s,now);linkCreditDraw(recCtx);linkOutroDraw(recCtx);recLast=recLast?Math.max(recLast+1000/recFps,now-1000/recFps+1):now+1000/recFps;recFrames++;}let elapsed=(performance.now()-recStarted)/1000;$('recprogress').firstElementChild.style.width=Math.min(100,elapsed/recLimit*100)+'%';$('recstatus').textContent=`● REC ${elapsed.toFixed(1)} / ${recLimit.toFixed(1)} 秒 · ${Math.round(recFrames/Math.max(.1,elapsed))} fps実測`+(gpu&&c.width<outW?' · 描画 '+Math.round(100*c.width/outW)+'%':'');if(linkOutroAt)$('recstatus').textContent='● REC · END CARD';if(elapsed>=recLimit&&!linkOutroAt)stopRecord()}
+// A busy AudioContext can lag the wall clock. For a FILE, stop at the
+// requested audio position, with a bounded fallback for a stalled player.
+function recordedSeconds(){
+ return source==='FILE'?Math.max(0,$('player').currentTime-recFrom):(performance.now()-recStarted)/1000;
+}
+function checkRecordEnd(){
+ if(!rec||rec.state!=='recording'||linkOutroAt)return;
+ const left=recLimit-recordedSeconds();
+ if(left<=0||source!=='FILE'||$('player').paused||performance.now()-recStarted>(recLimit*1.5+3)*1000){stopRecord();return}
+ recTimer=setTimeout(checkRecordEnd,Math.max(20,Math.min(500,left*1000)));
+}
+function drawRecording(now){if(!rec||rec.state!=='recording')return;if(!recLast||now>=recLast){output20(recCtx,gpu?c:cpu,s,now);linkCreditDraw(recCtx);linkOutroDraw(recCtx);recLast=recLast?Math.max(recLast+1000/recFps,now-1000/recFps+1):now+1000/recFps;recFrames++;}const elapsed=recordedSeconds();$('recprogress').firstElementChild.style.width=Math.min(100,elapsed/recLimit*100)+'%';$('recstatus').textContent=`● REC ${elapsed.toFixed(1)} / ${recLimit.toFixed(1)} 秒 · ${Math.round(recFrames/Math.max(.1,(performance.now()-recStarted)/1000))} fps実測`+(gpu&&c.width<outW?' · 描画 '+Math.round(100*c.width/outW)+'%':'');if(linkOutroAt)$('recstatus').textContent='● REC · END CARD';if(elapsed>=recLimit&&!linkOutroAt)stopRecord()}
 function seekTo(el,t){return new Promise((resolve,reject)=>{if(Math.abs(el.currentTime-t)<.02&&!el.seeking){resolve();return}let timer;const done=()=>{clearTimeout(timer);el.removeEventListener('seeked',done);resolve()};timer=setTimeout(()=>{el.removeEventListener('seeked',done);reject(Error('音源のシークに失敗'))},5000);el.addEventListener('seeked',done);el.currentTime=t;})}
-$('rec').onclick=async()=>{if(rec||recPending||take||replay||worldFrozen)return;const linkRec=source.startsWith('SAE')&&linkLive;if((!src||!an)&&!linkRec){$('recstatus').textContent=source.startsWith('SAE')?'SAE / sound archeology の音が届いてから録画してください（送信元で ▶）。':'AUDIO FILE または MIC で音源を選んでください。DEMOには録音する音がありません。';return}let mime=recorderFormat();if(!mime){$('recstatus').textContent='このブラウザは音声付き動画録画に非対応です。Mac Chromeをお試しください。';return}recPending=true;setLocks(true);$('stoprec').disabled=true;let player=$('player');try{audioCtx();await ac.resume();recLimit=+$('length').value;recFps=+$('recfps').value;if(source==='FILE'){player.pause();let start=Math.max(0,+$('startat').value||0);if(selectedClip&&Math.abs(selectedClip.start-start)>.01)selectedClip=null;if(selectedClip)recLimit=Math.min(recLimit,selectedClip.duration);if(!Number.isFinite(player.duration)||start>=player.duration-.2)throw Error('開始位置が音源の範囲外です');recLimit=Math.min(recLimit,player.duration-start);await seekTo(player,start);}if($('reelstyle').value==='1'&&auto&&!hold){age=0;duration=4+Math.random()*3;}recTarget=document.createElement('canvas');recTarget.width=s.width;recTarget.height=s.height;recCtx=recTarget.getContext('2d',{alpha:false});output20(recCtx,gpu?c:cpu,s,performance.now(),true);recDest=ac.createMediaStreamDestination();if(src)src.connect(recDest);else await linkAudioStart(recDest);recStream=new MediaStream([...recTarget.captureStream(recFps).getVideoTracks(),...recDest.stream.getAudioTracks()]);recChunks=[];rec=new MediaRecorder(recStream,{mimeType:mime,videoBitsPerSecond:s.width*s.height>=2000000?12000000:7500000,audioBitsPerSecond:192000});rec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};rec.onerror=e=>{$('recstatus').textContent='録画エラー: '+(e.error?.message||'unknown');cleanupRecord()};rec.onstop=()=>{let actual=rec?.mimeType||mime,mp4=actual.startsWith('video/mp4');recBlob=new Blob(recChunks,{type:actual});if(source==='FILE')player.pause();if(recURL)URL.revokeObjectURL(recURL);recURL=URL.createObjectURL(recBlob);recName=`AXIOM-VISION-${new Date().toISOString().replace(/[:.]/g,'-')}.${mp4?'mp4':'webm'}`;$('clipvideo').src=recURL;$('cliplink').href=recURL;$('cliplink').download=recName;$('cliplink').textContent=mp4?'MP4を保存':'WebMを保存（投稿前にMP4変換）';$('clipout').hidden=false;linkCaptionShow();$('recstatus').textContent=`録画完了 · ${actual} · ${(recBlob.size/1048576).toFixed(1)} MB`+(linkRecInfo.mode==='video-only'?(linkRecInfo.bysa?' · 映像のみ（SAE の商用モードが「BY-SA を含む」のため音声なし。「BY-SAを除く」にすると音つきで録れます）':' · 映像のみ（送信元の書き出し権限が無いため音声なし）'):linkRecInfo.mode==='audio'?` · ${linkRecInfo.app} の音声つき`:'');$('recprogress').firstElementChild.style.width='100%';cleanupRecord()};recStarted=performance.now();recLast=0;recFrames=0;rec.start(500);if(source==='FILE')await player.play();recPending=false;$('stoprec').disabled=false;$('rec').classList.add('on');recTimer=setTimeout(stopRecord,recLimit*1000+100); }catch(e){if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}cleanupRecord();$('recstatus').textContent='録画できません: '+e.message;}};
+$('rec').onclick=async()=>{
+ if(rec||recPending||take||replay||worldFrozen)return;
+ const plan=recordingPlan(),player=$('player'),status=$('recstatus');
+ if(plan.reason){status.textContent=plan.reason;return}
+ const mime=recorderFormat();
+ recPending=true;setLocks(true);$('stoprec').disabled=true;
+ try{
+  audioCtx();await ac.resume();
+  recFrom=plan.start;recLimit=plan.seconds;recFps=+$('recfps').value;
+  if(plan.file){
+   player.pause();
+   if(selectedClip&&Math.abs(selectedClip.start-plan.start)>.01)selectedClip=null;
+   await seekTo(player,plan.start)
+  }
+  if($('reelstyle').value==='1'&&auto&&!hold){age=0;duration=4+Math.random()*3}
+  recTarget=document.createElement('canvas');recTarget.width=s.width;recTarget.height=s.height;
+  recCtx=recTarget.getContext('2d',{alpha:false});output20(recCtx,gpu?c:cpu,s,performance.now(),true);
+  recDest=ac.createMediaStreamDestination();
+  if(plan.linked)await linkAudioStart(recDest);
+  else {linkRecInfo={mode:null,app:null,underruns:0,sent:0};src.connect(recDest)}
+  recStream=new MediaStream([...recTarget.captureStream(recFps).getVideoTracks(),...recDest.stream.getAudioTracks()]);
+  const writer=rec=new MediaRecorder(recStream,{mimeType:mime,videoBitsPerSecond:s.width*s.height>=2000000?12000000:7500000,audioBitsPerSecond:192000});
+  const chunks=[];
+  writer.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  writer.onerror=e=>{
+   writer.onstop=null;
+   if(rec===writer){cleanupRecord();status.textContent=recFailure(e.error)}
+  };
+  writer.onstop=()=>{
+   if(rec!==writer)return;
+   try{
+    const type=writer.mimeType||mime,mp4=type.startsWith('video/mp4');
+    if(plan.file)player.pause();
+    showClip(new Blob(chunks,{type}),'AXIOM-VISION-'+new Date().toISOString().replace(/[:.]/g,'-')+(mp4?'.mp4':'.webm'));
+    status.textContent='録画完了 · '+(mp4?'MP4':'WebM')+' · '+(recBlob.size/1048576).toFixed(1)+' MB · '+plan.input+
+     (linkRecInfo.mode==='video-only'?' · 映像のみ（音声なし）':' · 音声つき');
+    $('recprogress').firstElementChild.style.width='100%'
+   }catch(e){status.textContent=recFailure(e)}
+   finally{cleanupRecord()}
+  };
+  recStarted=performance.now();recLast=0;recFrames=0;writer.start(500);
+  recStream.getVideoTracks()[0]?.requestFrame?.();
+  if(plan.file)await player.play();
+  if(rec!==writer)return;
+  recPending=false;$('stoprec').disabled=false;$('rec').classList.add('on');
+  recTimer=setTimeout(checkRecordEnd,recLimit*1000+100)
+ }catch(e){
+  if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}
+  cleanupRecord();status.textContent=recFailure(e)
+ }
+};
 $('player').addEventListener('ended',()=>{if(rec)stopRecord()});
-$('shareclip').onclick=async()=>{if(!recBlob)return;let f=new File([recBlob],recName,{type:recBlob.type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')$('recstatus').textContent='共有できません。保存リンクを利用してください。'}}else $('recstatus').textContent='この環境はファイル共有非対応です。保存してInstagramへ投稿してください。'};
+$('shareclip').onclick=async()=>{
+ const clip=recBlob;if(!clip)return;
+ const status=$('avShareStatus'),button=$('shareclip');
+ button.disabled=true;status.textContent='';
+ try{
+  const files=[new File([clip],recName,{type:clip.type.split(';')[0]})];
+  if(!navigator.canShare?.({files}))throw Error();
+  await navigator.share({files})
+ }catch(e){
+  if(recBlob===clip)status.textContent=e.name==='AbortError'?'共有をキャンセルしました。再生、保存、再共有ができます。':
+   '共有できません。動画の下の保存リンクから保存してください。'
+ }finally{button.disabled=false}
+};
 /*m43*/const axvBg=(()=>{let w=null,u=null,n=0;const tick=()=>{if(!w)return;n++;if(linkPump&&window.axvPumpOnce)try{window.axvPumpOnce()}catch(e){}try{frame(performance.now(),1)}catch(e){console.warn(e)}if(w)w.postMessage(0)};const start=()=>{if(w)return;try{u=URL.createObjectURL(new Blob(['onmessage=()=>setTimeout(()=>postMessage(0),33);postMessage(0)'],{type:'text/javascript'}));w=new Worker(u);w.onmessage=tick}catch(e){w=null}};const stop=()=>{if(!w)return;w.terminate();w=null;URL.revokeObjectURL(u);last=0};const sync=()=>{if(document.hidden&&(rec||linkPump))start();else stop()};document.addEventListener('visibilitychange',sync);return{sync,stats:()=>({running:!!w,ticks:n})}})();window.axvBackground=axvBg;
 
 const temporal=[];let temporalLast=-1;
@@ -623,13 +766,13 @@ const comfort17=document.createElement('canvas');comfort17.id='comfort17';comfor
 const LINK_ORIGINS=['https://sawwaudio.github.io'].concat(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?['http://localhost:8765','http://127.0.0.1:8765','http://localhost:8766','http://127.0.0.1:8766']:[]);
 const LINK_DB_OFFSET=-9,LINK_CH_NAMES={65535:'Master',1:'生き物',2:'環境音',3:'音楽',4:'サンプラー'};
 const LINK_HELP={no_peer_window:'SAE ボタンで SAE を開いて接続します（SAE の「◎ 映像」から開いた時は自動）',discover_timeout:'SAE が応答しません。SAE を開いたまま「接続」を押してください',peer_closed:'SAE が閉じられました。SAE ボタンでもう一度開けます',gave_up:'接続できませんでした。「接続」でもう一度試します',major_mismatch:'AXIOM LINK の版が合いません。両方のページを再読み込みしてください',replaced:'別の窓が SAE に接続しました。映像の窓を 1 つにしてください',load_failed:'接続用のファイルを読み込めませんでした'};
-let linkIn=null,linkEver=false,linkLive=false,linkSR=48000,linkSynth=false,linkLoad=null,linkPh=new Float64Array(8),linkFps=0,linkFpsT=0,linkStats={filled:0,synth:0,pcm:0,autonomous:0};
+let linkPeerApp='SAE',openerApp=null,linkIn=null,linkEver=false,linkLive=false,linkSR=48000,linkSynth=false,linkLoad=null,linkPh=new Float64Array(8),linkFps=0,linkFpsT=0,linkStats={filled:0,synth:0,pcm:0,autonomous:0};
 const linkQ=new Float32Array(N),LINK_BANDS=[[40,'bandSub'],[150,'bandLow'],[350,'bandLowMid'],[1000,'bandMid'],[2800,'bandHighMid'],[4900,'bandPresence'],[10000,'bandBrilliance']];
 function linkScript(){if(window.AxiomLinkReceiver)return Promise.resolve();return linkLoad=linkLoad||new Promise((ok,ng)=>{const e=document.createElement('script');e.src='vendor/axiom-link-receiver.js';e.onload=ok;e.onerror=()=>{linkLoad=null;ng(Error('load_failed'))};document.head.appendChild(e)});}
 function linkChannel(){return +$('linkch').value;}
 function linkSubscribe(){const ch=[65535,1,2,3,4];return [{stream:'feature',rate:60,channels:ch},{stream:'spectrum',rate:30,bands:64,channels:ch},{stream:'pcm',channels:[65535],block:4096}];}/*m41*/
 async function linkStart(){
- selectedClip=null;let request=++sourceVersion;detach();source='SAE';linkEver=false;$('link').classList.add('on');$('linkbar').hidden=false;linkUi();
+ selectedClip=null;let request=++sourceVersion;detach();source='SAE';linkEver=false;$(linkPeerApp==='SSA'?'linkssa':'link')?.classList.add('on');$('linkbar').hidden=false;linkUi();
  try{await linkScript();}catch(e){if(request===sourceVersion){source='SAE · '+e.message;linkUi(e.message)}return}
  if(request!==sourceVersion)return;
  linkIn=AxiomLinkReceiver.connectToSource({allowedOrigins:LINK_ORIGINS,subscribe:linkSubscribe(),peer:linkPeer&&!linkPeer.closed?linkPeer:null,maxAttempts:linkPeer?60:8});
@@ -659,21 +802,38 @@ function linkUi(err){
  const st=$('linkstate'),help=$('linkhelp'),retry=$('linkretry');if(!st)return;
  if(err){st.textContent='SAE · 未接続';help.textContent=LINK_HELP[err]||err;retry.hidden=false;return}
  if(!linkIn){st.textContent='SAE · 準備中';help.textContent='';retry.hidden=true;return}
+ const md=linkIn.metadata;
+ if(md?.app){
+  linkPeerApp=linkAppNow();
+  if(!linkPeer)openerApp=linkPeerApp;
+  $('link').classList.toggle('on',linkPeerApp==='SAE');
+  $('linkssa').classList.toggle('on',linkPeerApp==='SSA');
+  // A recording always follows the master. Don't label a master fallback as a live stem.
+  if(Array.isArray(md.channels)){
+   for(const o of $('linkch').options)o.disabled=+o.value!==65535&&!md.channels.some(c=>c.id===+o.value);
+   if($('linkch').selectedOptions[0]?.disabled)$('linkch').value='65535';
+  }
+ }
  const s=linkIn.state;let reason=(linkIn.r&&(linkIn.r.sm.reason||linkIn.r.lastError))||'';if(reason==='no_peer_window'&&linkEver)reason='peer_closed';
  const live=!linkIn.autonomous,app=linkIn.metadata&&linkIn.metadata.app==='saww-sound-archeology'?'sound archeology':'SAE';
  st.textContent=live?`${app} · 接続中 · ${LINK_CH_NAMES[linkChannel()]}${linkSynth?' · SYNTH WAVE':''}`:s==='CONNECTED'||s==='DEGRADED'?`${app} · 音待ち（自律生成で描画中）`:s==='DISCONNECTED'?`${app} · 未接続（自律生成で描画中）`:`${app} · 接続中…`;
- st.style.borderColor=live?'#b4d3ba':'#424c46';help.textContent=live?'':s==='DISCONNECTED'?(LINK_HELP[reason]||reason):s==='CONNECTED'||s==='DEGRADED'?'SAE で ▶ を押すと音に反応します':(linkPeer&&!linkPeer.closed?'SAE の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください（SAE v1.15 以降）':'');retry.hidden=s!=='DISCONNECTED';
+ st.style.borderColor=live?'#b4d3ba':'#424c46';help.textContent=live?'':s==='DISCONNECTED'?(LINK_HELP[reason]||reason):s==='CONNECTED'||s==='DEGRADED'?app+' で ▶ を押すと音に反応します':(linkPeer&&!linkPeer.closed?'SAE の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください（SAE v1.15 以降）':'');retry.hidden=s!=='DISCONNECTED';
 }
 window.axiomLinkInput={start:linkStart,stop:linkStopNow,get input(){return linkIn},set input(v){},stats:()=>({...linkStats,live:linkLive,synth:linkSynth,sampleRate:linkSR,state:linkIn?linkIn.state:null,diagnostics:linkIn?linkIn.diagnostics():null}),origins:LINK_ORIGINS};
 const SAE_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8765/index.html':'https://sawwaudio.github.io/audio-ecosystem/';
 let linkPeer=null;
-function linkOpenOrStart(){
- if((window.opener&&!window.opener.closed)||window.parent!==window){linkStart();return}
- if(linkPeer&&!linkPeer.closed){try{linkPeer.focus()}catch(e){}linkStart();return}
- const w=window.open(SAE_URL+'#axl=vision','saww-ae');
- if(!w){source='SAE · popup';linkUi('popup');return}
- linkPeer=w;linkStart();
+function openLinkApp(app,url,name){
+ if(rec||recPending)return;
+ if(!linkPeer&&(!openerApp||openerApp===app)&&((window.opener&&!window.opener.closed)||window.parent!==window)){
+  linkPeerApp=app;linkStart();return
+ }
+ if(linkPeer&&!linkPeer.closed&&linkPeerApp===app){try{linkPeer.focus()}catch(e){}linkStart();return}
+ // Keep the current connection intact if the browser blocked the new window.
+ const w=window.open(url+'#axl=vision',name);
+ if(!w){$('linkbar').hidden=false;linkUi('popup');return}
+ linkPeer=w;linkPeerApp=app;linkStart();
 }
+function linkOpenOrStart(){openLinkApp('SAE',SAE_URL,'saww-ae')}
 LINK_HELP.popup='SAE の窓を開けませんでした。このサイトのポップアップを許可してください';
 $('link').title='SAE を開き、音を流しながら操作（SAE の「◎ 映像」から開いた時はそのまま接続）';
 window.axiomLinkInput.openSae=linkOpenOrStart;
@@ -1609,20 +1769,11 @@ setInterval(()=>{if(document.hidden)return;for(const[r,d,fn]of dots){const mn=+r
 
 /* ===== SSA (m09) ===== */
 const SSA_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8766/index.html':'https://sawwaudio.github.io/sound-archeology/';
-let linkPeerApp='SAE';
-function linkOpenSsa(){
- if(linkPeer&&!linkPeer.closed&&linkPeerApp==='SSA'){try{linkPeer.focus()}catch(e){}linkStart();return}
- const w=window.open(SSA_URL+'#axl=vision','saww-ssa');
- if(!w){source='SAE · popup';linkUi('popup');return}
- linkPeer=w;linkPeerApp='SSA';linkStart();
-}
+function linkOpenSsa(){openLinkApp('SSA',SSA_URL,'saww-ssa')}
 (()=>{const b=document.createElement('button');b.id='linkssa';b.type='button';b.textContent='SSA';
  b.title='sound archeology を開き、曲を鳴らしながら操作';b.onclick=()=>linkOpenSsa();
  $('link').after(b);
- const sae=$('link');sae.addEventListener('click',()=>{linkPeerApp='SAE'},true);
  $('linkretry').onclick=()=>linkPeerApp==='SSA'?linkOpenSsa():linkOpenOrStart();
- const sync=()=>{const on=$('link').classList.contains('on');b.classList.toggle('on',on&&linkPeerApp==='SSA');if(on&&linkPeerApp==='SSA')$('link').classList.remove('on')};
- new MutationObserver(sync).observe($('link'),{attributes:true,attributeFilter:['class']});
  const help=$('linkhelp');new MutationObserver(()=>{if(linkPeerApp==='SSA'&&help.textContent.includes('SAE の窓で'))help.textContent='sound archeology の窓で「▶ 音を流して AXIOM VISION とつなぐ」を押してください'}).observe(help,{childList:true,characterData:true,subtree:true});
  window.axiomLinkInput.openSsa=linkOpenSsa;
 })();
@@ -1633,8 +1784,8 @@ function linkAppNow(){if(linkIn&&linkIn.metadata&&linkIn.metadata.app)return lin
 function linkAppLabel(a){return a==='SSA'?'sound archeology':'SAE'}
 function linkCardHide(){const c=$('linkcard');c.hidden=true;c.classList.remove('fade');linkCardKey=''}
 function linkCardShow(key,html,wire){const c=$('linkcard');if(linkCardKey!==key){c.innerHTML=html;linkCardKey=key;if(wire)wire(c)}c.classList.remove('fade');c.hidden=false}
-function linkReopen(){const a=(linkFlow&&linkFlow!=='OPENER')?linkFlow:linkAppNow();if(linkPeer&&!linkPeer.closed){try{linkPeer.close()}catch(e){}}linkPeer=null;a==='SSA'?linkOpenSsa():linkOpenOrStart()}
-function linkCancel(){linkFlow=null;linkCardHide();linkStopNow();sourceVersion++;$('link').classList.remove('on');const s=$('linkssa');if(s)s.classList.remove('on');const d=$('demo');if(d)d.click()}
+function linkReopen(){if(rec||recPending)return;const a=(linkFlow&&linkFlow!=='OPENER')?linkFlow:linkAppNow();if(linkPeer&&!linkPeer.closed){try{linkPeer.close()}catch(e){}}linkPeer=null;a==='SSA'?linkOpenSsa():linkOpenOrStart()}
+function linkCancel(){if(rec||recPending)return;linkFlow=null;linkCardHide();linkStopNow();sourceVersion++;$('link').classList.remove('on');const s=$('linkssa');if(s)s.classList.remove('on');const d=$('demo');if(d)d.click()}
 function linkCardActs(c,list){const box=c.querySelector('.acts');for(const [label,fn,primary] of list){const b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';b.onclick=fn;box.appendChild(b)}}
 function linkCard(err){
  if(!linkFlow){if(!$('linkcard').hidden&&!linkCardDoneAt)linkCardHide();return}
@@ -1678,12 +1829,12 @@ function linkCard(err){
 (()=>{
  if(/[?&]mode=preview\b/.test(location.search))return;
  const box=document.createElement('div');
- box.innerHTML='<h3>REWIND　/　直前の映像・試験版</h3><small>AUDIO FILE・MIC 専用。ON の間だけ直近最大10秒の映像と音を端末のメモリに保持。OFF・音源変更・画面を離れると破棄。HD・最大24fps。動画の作成中はこの画面を表示してください。</small><div class="bar"><button type="button" id="avArmReplay" aria-pressed="false">REWIND OFF</button><button type="button" id="avSaveReplay" disabled>直前を動画にする</button></div><div id="avReplayStatus" role="status"></div>';
+ box.innerHTML='<h3>REWIND　/　直前の映像・試験版</h3><small>FILE・MIC 専用。最大10秒、HD・24fps。OFF・音源変更・画面を離れると未保存の映像と音は消えます。動画の作成中は画面を開いたままにしてください。</small><div class="bar"><button type="button" id="avArmReplay" aria-pressed="false">REWIND OFF</button><button type="button" id="avSaveReplay" disabled>直前を動画にする</button></div><div id="avReplayStatus" role="status"></div>';
  $('recstatus').after(box);
  const arm=$('avArmReplay'),save=$('avSaveReplay'),status=$('avReplayStatus'),player=$('player');
  const mime=recorderFormat(),fps=24,limit=10,budget=24*1024*1024;
  if(!mime||!window.AudioWorkletNode||!window.createImageBitmap||!HTMLCanvasElement.prototype.captureStream){
-  arm.disabled=true;status.textContent='このブラウザでは REWIND を利用できません。';return;
+  arm.disabled=true;status.textContent='REWIND 非対応です。Safari または Chrome で開き、通常録画をお試しください。';return;
  }
  let active=null,registered;
  function prepare(){
@@ -1821,13 +1972,9 @@ function linkCard(err){
  function publish(h,blob){
   if(!valid(h))return;
   if(!blob.size){stop('動画を作成できませんでした。');return}
-  const mp4=blob.type.startsWith('video/mp4');
-  if(recURL)URL.revokeObjectURL(recURL);
-  recBlob=blob;recURL=URL.createObjectURL(blob);
-  recName='AXIOM-REWIND-'+Date.now()+(mp4?'.mp4':'.webm');
-  $('clipvideo').src=recURL;$('cliplink').href=recURL;$('cliplink').download=recName;
-  $('cliplink').textContent=mp4?'MP4を保存':'WebMを保存（投稿前にMP4変換）';
-  $('clipout').hidden=false;linkCaptionSnap='';linkCaptionShow();
+  linkCaptionSnap='';
+  try{showClip(blob,'AXIOM-REWIND-'+Date.now()+(blob.type.startsWith('video/mp4')?'.mp4':'.webm'))}
+  catch(e){stop(recFailure(e));return}
   $('recstatus').textContent='REWIND 完了 · '+(blob.size/1048576).toFixed(1)+' MB';
   stop('動画を作成しました。下のプレビューから保存・共有できます。');
  }
@@ -1853,7 +2000,7 @@ function linkCard(err){
   const encoder=h.encoder=new MediaRecorder(h.stream,{mimeType:mime,videoBitsPerSecond:5400000,audioBitsPerSecond:160000});
   const chunks=[];
   encoder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  encoder.onerror=()=>{if(active===h)stop('動画の作成に失敗しました。')};
+  encoder.onerror=e=>{if(active===h)stop(recFailure(e.error))};
   encoder.onstop=()=>publish(h,new Blob(chunks,{type:encoder.mimeType||mime}));
   audio.onended=()=>{cancelAnimationFrame(h.raf);if(encoder.state==='recording')encoder.stop()};
   encoder.start();h.stream.getVideoTracks()[0]?.requestFrame?.();
@@ -1994,6 +2141,31 @@ function linkCard(err){
  }
  q18.title='ON では端末負荷に応じて録画中も描画解像度を調整します。動画の出力サイズは固定です。';
  const recBtn=$('avRec'),stop=$('stoprec'),recStatus=$('recstatus');
+ const origin=el('strong',''),limits=el('span',''),detail=el('small','');
+ const line=el('div','',origin,limits,detail);line.id='avPlan';line.setAttribute('role','status');
+ $('rec').parentNode.before(line);$('rec').setAttribute('aria-describedby','avPlan');
+ function showPlan(){
+  if(rec||recPending)return;
+  const p=recordingPlan(),seconds=(Math.floor(p.seconds*10)/10)+'秒';
+  const label=p.audio?'音声つき':'映像のみ';
+  const note=p.reason||(p.linked?
+   (p.audio?'音声はマスターを収録。':linkBySa()?'SAE で「BY-SAを除く」を選ぶと音声を録れます。':'送信元で音声の書き出しが許可されていません。')+
+   '末尾にクレジットを'+LINK_OUTRO_MS/1000+'秒追加。REWIND 対象外。':
+   'REWIND は'+(p.file?'再生中に':'')+'オンにすると直前の映像と音を最大10秒保持。');
+  const info=p.reason?'録画待ち':seconds+' · '+label+' · '+($('format').value==='portrait'?'9:16':'16:9');
+  if(limits.textContent!==info)limits.textContent=info;
+  if(origin.textContent!==p.input)origin.textContent=p.input;
+  if(detail.textContent!==note)detail.textContent=note;
+  if(p.reason)delete recBtn.dataset.plan;
+  else if(recBtn.dataset.plan!==seconds+' '+label)recBtn.dataset.plan=seconds+' '+label;
+  const title=p.input+' · '+info;
+  if(recBtn.title!==title)recBtn.title=title;
+  if(recBtn.getAttribute('aria-label')!=='録画 '+title)recBtn.setAttribute('aria-label','録画 '+title)
+ }
+ showPlan();setInterval(showPlan,500);
+ $('reel').addEventListener('input',showPlan);
+ $('reel').addEventListener('change',showPlan);
+ $('player').addEventListener('loadedmetadata',showPlan);
  recBtn.onclick=()=>{
   if(!stop.disabled){stop.click();return}
   if(worldFrozen||take||replay||offline){notify('録画するにはフリーズや再生を解除してください');return}
@@ -2006,7 +2178,7 @@ function linkCard(err){
   recBtn.classList.toggle('rec',on);recBtn.disabled=!on&&$('rec').disabled;
   const label=on?'■ STOP':'● REC';
   if(recBtn.textContent!==label)recBtn.textContent=label;
-  recBtn.title=on?'録画停止（R）':'リールを録画（R）';
+  if(on){recBtn.title='録画停止（R）';recBtn.setAttribute('aria-label','録画停止')}else showPlan();
   fmtBtns.forEach(b=>b.disabled=$('format').disabled)
  }
  const recWatch=new MutationObserver(recSync);
@@ -2022,12 +2194,21 @@ function linkCard(err){
  if($('avArmReplay')){
   const arm=$('avArmReplay'),render=$('avSaveReplay'),report=$('avReplayStatus');
   const back=button('avReplayQuick','','直前を動画にする',()=>render.click());
-  document.body.append(back);
   function updateReplay(){
    back.hidden=arm.getAttribute('aria-pressed')!=='true';
    back.disabled=render.disabled;
-   back.textContent=back.disabled?report.textContent:'↶ 直前を保存 · '+(report.textContent.split(' · ')[1]||'').split(' / ')[0]
+   row.classList.toggle('rewinding',quick.matches&&!back.hidden);
+   const seconds=(report.textContent.split(' · ')[1]||'').split(' / ')[0];
+   if(quick.matches){
+    if(back.parentNode!==row)recBtn.before(back);
+    const state=report.textContent.includes('作成中')?'作成中':back.disabled?'準備中':'直前を保存';
+    back.replaceChildren(state,el('small','',seconds.replace('残り ','')))
+   }else{
+    if(back.parentNode!==document.body)document.body.append(back);
+    back.textContent=back.disabled?report.textContent:'↶ 直前を保存 · '+seconds
+   }
   }
+  quick.addEventListener('change',updateReplay);
   const watch=new MutationObserver(updateReplay);
   arm.addEventListener('click',()=>{if(quick.matches&&arm.getAttribute('aria-pressed')==='true')toStage()});
   watch.observe(arm,{attributes:true});watch.observe(render,{attributes:true});watch.observe(report,{childList:true});
@@ -2037,11 +2218,44 @@ function linkCard(err){
  const dialog=el('dialog',''),grid=el('div','avSceneGrid'),err=el('p','avSceneError');
  dialog.id='avScenes';dialog.setAttribute('aria-labelledby','avSceneTitle');
  const heading=el('h2','','SCENES');heading.id='avSceneTitle';
+ const found=el('span','avSceneCount');found.setAttribute('role','status');
+ const search=el('input','avSceneField');search.type='search';search.autocomplete='off';
+ search.id='avSceneSearch';search.placeholder='シーン名・形で検索';search.setAttribute('aria-label',search.placeholder);
+ const searchBox=el('div','avSceneSearch',icon('M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0'),search);
+ const empty=el('p','avEmpty');
  const sync=el('input','');sync.type='checkbox';sync.checked=true;
- const intro=el('p','','このブラウザに保存したシーン。画像を押すと、今の音源と画面比率のまま呼び出します。');
+ const intro=el('p','','今の音源と画面比率のまま、HOLD で呼び出します。');
+ const localNote=el('p','','WORLD に保存されるのは映像の設定です。シーン名はこのブラウザに残ります。');
+ const canSync=p=>!worldFrozen&&p.bpm>0&&p.conf>.45;
+ const timing=el('span','avTiming');
+ function showTiming(){
+  if(!dialog.open)return;
+  const text=!sync.checked?'すぐに切り替え':canSync(axiomPulse.stats())?'次の小節で切り替え':'拍が不安定なため、すぐに切り替え';
+  if(timing.textContent!==text)timing.textContent=text;
+ }
+ let timingTimer;
+ sync.onchange=showTiming;
+ dialog.addEventListener('close',()=>clearInterval(timingTimer));
  const exit=button('avExitScenes','×','シーンを閉じる',()=>dialog.close());
  err.setAttribute('role','status');
- dialog.append(el('div','avSceneHead',heading,exit),intro,el('label','',sync,' 拍が取れているときは次の小節で切り替え'),err,grid);
+ dialog.append(el('div','avSceneHead',heading,found,exit),intro,searchBox,el('label','',sync,' 小節に合わせる',timing),err,grid,empty,localNote);
+ const foldName=text=>text.normalize('NFKC').toLowerCase();
+ function filterScenes(){
+  // Keep the search box in place while the number of matching rows changes.
+  if(search.value&&!dialog.style.height)dialog.style.height=dialog.offsetHeight+'px';
+  if(!search.value)dialog.style.height='';
+  const words=foldName(search.value).trim().split(/\s+/);
+  let shown=0;
+  for(const card of grid.children){
+   card.hidden=!words.every(word=>card.dataset.search.includes(word));
+   if(!card.hidden)shown++
+  }
+  const total=grid.childElementCount;
+  found.textContent=(shown===total?total:shown+' / '+total)+'件';
+  empty.hidden=shown>0;
+  empty.textContent=total?'一致するシーンがありません。':'映像が気に入ったら SAVE を押してください。'
+ }
+ search.addEventListener('input',filterScenes);
  document.body.append(dialog);
  dialog.addEventListener('click',e=>{
   if(e.target!==dialog)return;
@@ -2089,9 +2303,47 @@ function linkCard(err){
   }catch(e){notify(e?.name==='QuotaExceededError'?'空き容量が不足しています':'保存できません。ブラウザの保存設定を確認してください',null,null,7000)}
   finally{save.disabled=false}
  }
+ // Keep the original bilingual form name searchable. Aliases only live in thumbnail
+ // metadata, so v1 scenes and exported WORLD files keep their original format.
+ function editName(id,meta,card,rename,refresh){
+  const form=el('form','avSceneEdit'),field=el('input','avSceneField');
+  field.type='text';field.maxLength=40;field.autocomplete='off';field.value=meta.alias||'';
+  field.placeholder=meta.name.split(' / ')[0];field.setAttribute('aria-label','シーン名（空欄で元の形名に戻す）');
+  const actions=rename.parentElement;
+  function close(){
+   form.remove();actions.hidden=false;
+   if(card.isConnected&&dialog.open)(card.hidden?search:rename).focus()
+  }
+  const submit=el('button','','保存'),cancel=button('','取消','名前の変更を取り消す',close);
+  submit.type='submit';
+  const problem=el('p','avSceneError');problem.setAttribute('role','alert');
+  form.append(field,el('div','avSceneActions',submit,cancel),problem);
+  form.onkeydown=e=>{
+   if(e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!submit.disabled)close()}
+  };
+  form.onsubmit=async e=>{
+   e.preventDefault();
+   if(submit.disabled)return;
+   const alias=field.value.trim();
+   field.readOnly=submit.disabled=cancel.disabled=true;
+   try{
+    const row=await access(true,(_,thumbs)=>{
+     const read=thumbs.get(id);
+     read.onsuccess=()=>{if(read.result)thumbs.put({...read.result,alias},id)};
+     return read
+    });
+    if(!row){problem.textContent='このシーンは削除されました。';return}
+    meta.alias=alias;refresh();filterScenes();close()
+   }catch(e){problem.textContent='名前を保存できませんでした。'}
+   finally{field.readOnly=submit.disabled=cancel.disabled=false}
+  };
+  actions.hidden=true;card.append(form);field.focus();field.select()
+ }
  async function openLibrary(){
   cancelCue();clearNote();err.textContent='';grid.replaceChildren();
-  if(!dialog.open)dialog.showModal();
+  if(!dialog.open){search.value='';dialog.style.height=''}
+  found.textContent='';empty.hidden=searchBox.hidden=true;
+  if(!dialog.open){dialog.showModal();showTiming();timingTimer=setInterval(showTiming,350)}
   try{
    const rows=await access(false,(_,t)=>{
     const result={result:[]},cursor=t.openCursor(null,'prev');
@@ -2099,13 +2351,28 @@ function linkCard(err){
     return result
    });
    grid.replaceChildren();badge.textContent=rows.length;
-   if(!rows.length)grid.append(el('p','avEmpty','映像が気に入ったら SAVE を押してください。'));
+   if(!rows.length)search.value='';
+   searchBox.hidden=!rows.length;
    for(const [id,meta] of rows){
-    const im=el('img','');im.src=meta.src;im.alt='';
-    const play=button('','',meta.name+' を呼び出す',()=>select(id));
+    const card=el('article',''),im=el('img',''),label=el('strong','');
+    im.onload=()=>im.classList.toggle('avWide',im.naturalWidth>im.naturalHeight);
+    im.src=meta.src;im.alt='';
+    const play=button('','','',()=>select(id,meta.alias||formName));
     const date=new Date(meta.date).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    play.append(im,el('strong','',meta.name.split(' / ')[0]),el('small','',date+' · '+meta.backend.toUpperCase()));
+    const detail=el('small','');
+    play.append(im,label,detail);
     play.className='avScene';
+    const rename=button('','名前','名前を変更',()=>editName(id,meta,card,rename,refresh));
+    const [formName,formJa]=meta.name.split(' / ');
+    function refresh(){
+     label.textContent=meta.alias||formName;
+     detail.textContent=(meta.alias?(formJa||formName)+' · ':'')+date+' · '+meta.backend.toUpperCase();
+     const title=(meta.alias?meta.alias+' · ':'')+meta.name;
+     card.dataset.search=foldName(title);
+     play.title=title+' を呼び出す';play.setAttribute('aria-label',play.title);
+     rename.setAttribute('aria-label',label.textContent+' の名前を変更')
+    }
+    refresh();
     const del=button('','削除','シーンを削除',async()=>{
      if(del.dataset.confirm!=='yes'){
       del.dataset.confirm='yes';del.textContent='削除する';
@@ -2116,8 +2383,9 @@ function linkCard(err){
     const exportBtn=button('','書き出す','WORLD ファイルに書き出す',async()=>{
      try{saveJSON(await fetchScene(id),'axiom-scene-'+id+'.json')}catch(e){err.textContent='書き出せませんでした'}
     });
-    grid.append(el('article','',play,el('div','avSceneActions',exportBtn,del)))
+    card.append(play,el('div','avSceneActions',rename,exportBtn,del));grid.append(card)
    }
+   filterScenes()
   }catch(e){err.textContent='この環境ではシーンを読み込めません'}
  }
  async function fetchScene(id){
@@ -2126,7 +2394,7 @@ function linkCard(err){
  let cue=0;
  function cancelCue(){if(cue){cancelAnimationFrame(cue);cue=0;clearNote()}}
  const busy=()=>rec||recPending||unavailable();
- async function select(id){
+ async function select(id,name){
   const locked='録画・解析・TAKE・書き出しの終了後に呼び出せます';
   if(busy()){err.textContent=locked;return}
   try{
@@ -2141,22 +2409,22 @@ function linkCard(err){
      // Keep output format, source and learned preferences of this performance.
      restoreWorld({...q,hold:true,force:false,format:$('format').value,quality:$('quality').value,
       dna:{...q.dna,taste:dnaObject().taste},likes:[...likes],wave:packed(w),right:packed(r),stereo});
-     freezeWorld(false);notify('シーンを呼び出しました · HOLD','解除',()=>{if(hold)holdBtn.click()})
+     freezeWorld(false);notify(name+' · HOLD','解除',()=>{if(hold)holdBtn.click()})
     }catch(e){notify('シーンを復元できませんでした')}
    }
    const pulse=axiomPulse.stats(),start=performance.now();
-   if(!sync.checked||worldFrozen||!(pulse.bpm>0&&pulse.conf>.45))return play();
+   if(!sync.checked||!canSync(pulse))return play();
    let lastPhase=pulse.barPhase;
-   notify('次の小節で切り替え','キャンセル',cancelCue,0);
+   notify(name+' · 次の小節で切り替え','キャンセル',cancelCue,0);
    const wait=()=>{
     const s=axiomPulse.stats();
-    if(busy()||worldFrozen||s.conf<=.45||s.barPhase+.5<lastPhase||performance.now()-start>4500)return play();
+    if(busy()||!canSync(s)||s.barPhase+.5<lastPhase||performance.now()-start>4500)return play();
     lastPhase=s.barPhase;cue=requestAnimationFrame(wait)
    };
    cue=requestAnimationFrame(wait)
   }catch(e){err.textContent='シーンを読み込めませんでした'}
  }
- for(const id of ['next','hold','avRec','avSaveScene','file','mic','demo','link','linkssa','avDismiss'])$(id)?.addEventListener('click',cancelCue,true);
+ for(const id of ['next','hold','avRec','rec','avSaveScene','file','mic','demo','link','linkssa','avDismiss'])$(id)?.addEventListener('click',cancelCue,true);
  document.querySelector('.avGallery').addEventListener('click',cancelCue,true);
  window.addEventListener('pagehide',cancelCue);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelCue()});
@@ -2165,7 +2433,7 @@ function linkCard(err){
   if(!source.includes('unavailable')){lastFailure='';return}
   if(lastFailure===source)return;
   lastFailure=source;
-  notify(source.includes('MIC')?'マイクを開けません。ブラウザのマイク許可を確認してください。':'音源を再生できません。別のファイルを選択してください。')
+  notify(source.includes('MIC')?'マイクを許可し、Safari または Chrome で開き直してください。':'音源を再生できません。別のファイルを選択してください。')
  }).observe($('status'),{childList:true});
 })();
 window.axiomFlashGuard=flashGuard;window.axiomVision={flashGuard:()=>flashGuard.stats(),version:'2.5.0-dev',gpu:()=>window.matter21.diagnostics(),perf:()=>window.matter18.stats(),timbre:()=>window.matter16.timbre(),composition:()=>window.matter19.composition?window.matter19.composition():null};requestAnimationFrame(frame);
