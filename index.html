@@ -138,7 +138,7 @@ label.avHasDot{position:relative}
 #avLibrary,#avTop .tools>button{border:1px solid var(--line);border-radius:99px;letter-spacing:.09em;background:#141917}
 #avLibrary{font-size:11px;min-height:40px;padding:6px 11px}
 #avLibrary svg,#avTop svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;width:18px;height:18px}
-.avCount{font:12px ui-monospace,monospace;color:var(--mint)}
+.avCount,.avSceneCount{font:12px ui-monospace,monospace;color:var(--mint)}
 button#avSaveScene{background:var(--mint);color:#0d1712;border-color:var(--mint)}
 .avDirector{grid-template-columns:repeat(3,1fr)}
 .avDirector #auto{grid-column:span 2}
@@ -153,21 +153,35 @@ button#avSaveScene{background:var(--mint);color:#0d1712;border-color:var(--mint)
 #avScenes{color:#eef3ed;background:#101512;border:1px solid #344038;border-radius:19px;padding:0 20px 22px;width:min(720px,94vw);max-height:85vh;max-height:85dvh;overscroll-behavior:contain}
 #avScenes::backdrop{background:#030605cc;backdrop-filter:blur(6px)}
 body:has(#avScenes[open]){overflow:hidden}
-.avSceneHead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#101512;padding:10px 0 5px}
+.avSceneHead{position:sticky;top:0;z-index:1;display:flex;gap:10px;align-items:center;background:#101512;padding:6px 0 4px}
 .avSceneHead h2{font:500 15px system-ui;letter-spacing:.2em;margin:0}
+.avSceneCount{margin-right:auto}
+#avExitScenes{min-width:44px}
 #avScenes p{color:#a3b4aa;line-height:1.7;margin:5px 0;font-size:13px}
 #avScenes label{display:flex;gap:6px;align-items:center;min-height:44px;font-size:12px;color:#e5eee7}
-#avScenes input{accent-color:var(--mint);width:18px;height:18px;margin:0}
+#avScenes input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;margin:0}
+.avSceneField{font:16px system-ui;width:100%;min-width:0;height:44px;box-sizing:border-box;background:#18211d;color:#edf4ef;caret-color:var(--mint);border:1px solid #35463d;border-radius:10px;padding:0 10px}
+.avSceneField::placeholder{color:#a7b5ad;font-size:14px}
+.avSceneSearch{position:relative;margin-top:10px}
+.avSceneSearch svg{position:absolute;left:13px;top:13px;fill:none;stroke:#a7b5ad;stroke-width:1.7;stroke-linecap:round;width:18px;height:18px;pointer-events:none}
+.avSceneSearch input{padding-left:40px;color-scheme:dark}
+#avScenes :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 #avScenes p.avSceneError{color:#f6b29e}
+#avScenes .avSceneError:empty{display:none}
 .avSceneGrid{display:grid;gap:18px 12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
-.avSceneGrid article{min-width:0}
+.avSceneGrid article{min-width:0;scroll-margin-top:62px}
 #avScenes .avEmpty{grid-column:1/-1;text-align:center;padding:40px 16px;background:#18211b;border-radius:10px}
 .avSceneGrid button{background:none;min-height:44px;border:0;padding:0;font-size:12px}
-.avSceneGrid .avScene{width:100%;display:grid;gap:6px;text-align:left;letter-spacing:.05em}
+.avSceneGrid .avScene{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;text-align:left;letter-spacing:.05em}
 .avScene img{width:100%;aspect-ratio:1;object-fit:contain;background:black;border-radius:9px}
-.avScene strong{font-size:12px;font-weight:500;overflow-wrap:anywhere}
-.avSceneActions{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.avSceneActions button{color:var(--mint)}
+.avScene img.avWide{aspect-ratio:16/9}
+.avScene strong{font-size:14px;font-weight:550;margin-top:4px;overflow-wrap:anywhere}
+.avScene small{font-size:11px;letter-spacing:.02em;color:#a0b1a6;overflow-wrap:anywhere}
+.avSceneActions{border-bottom:1px solid var(--line)}
+.avSceneActions:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+.avSceneActions button{color:var(--mint);min-width:44px}
+.avSceneActions button:hover{background:#24312a}
+.avSceneEdit{margin:6px 0 0}
 .avSceneActions button:last-child{color:#abb5ae}
 .avSceneActions button[data-confirm=yes]{color:#f7ab91}
 #avLibrary:hover,#avTop .tools button:hover,.avScene img:hover{border-color:var(--mint)}
@@ -225,6 +239,14 @@ body:has(#avScenes[open]){overflow:hidden}
  #avStageCol #avPulseBar .avEnv{display:none}
  .avLamps{gap:8px}
  #avTop .tools #avJump{margin-left:auto}
+}
+@media(max-width:359px){
+ #avScenes{padding-inline:10px;width:97vw}
+ .avSceneGrid{column-gap:8px}
+ .avSceneActions button{font-size:11px}
+}
+@media(max-width:315px){
+ .avSceneGrid{grid-template-columns:1fr}
 }
 @media(max-width:365px){
  .av2 h1 svg{width:25px}
@@ -2037,11 +2059,33 @@ function linkCard(err){
  const dialog=el('dialog',''),grid=el('div','avSceneGrid'),err=el('p','avSceneError');
  dialog.id='avScenes';dialog.setAttribute('aria-labelledby','avSceneTitle');
  const heading=el('h2','','SCENES');heading.id='avSceneTitle';
+ const found=el('span','avSceneCount');found.setAttribute('role','status');
+ const search=el('input','avSceneField');search.type='search';search.autocomplete='off';
+ search.id='avSceneSearch';search.placeholder='シーン名・形で検索';search.setAttribute('aria-label',search.placeholder);
+ const searchBox=el('div','avSceneSearch',icon('M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0'),search);
+ const empty=el('p','avEmpty');
  const sync=el('input','');sync.type='checkbox';sync.checked=true;
- const intro=el('p','','このブラウザに保存したシーン。画像を押すと、今の音源と画面比率のまま呼び出します。');
+ const intro=el('p','','このブラウザに保存したシーンを、今の音源と画面比率のまま呼び出せます。');
  const exit=button('avExitScenes','×','シーンを閉じる',()=>dialog.close());
  err.setAttribute('role','status');
- dialog.append(el('div','avSceneHead',heading,exit),intro,el('label','',sync,' 拍が取れているときは次の小節で切り替え'),err,grid);
+ dialog.append(el('div','avSceneHead',heading,found,exit),intro,searchBox,el('label','',sync,' 拍が取れているときは次の小節で切り替え'),err,grid,empty);
+ const foldName=text=>text.normalize('NFKC').toLowerCase();
+ function filterScenes(){
+  // Keep the search box in place while the number of matching rows changes.
+  if(search.value&&!dialog.style.height)dialog.style.height=dialog.offsetHeight+'px';
+  if(!search.value)dialog.style.height='';
+  const words=foldName(search.value).trim().split(/\s+/);
+  let shown=0;
+  for(const card of grid.children){
+   card.hidden=!words.every(word=>card.dataset.search.includes(word));
+   if(!card.hidden)shown++
+  }
+  const total=grid.childElementCount;
+  found.textContent=(shown===total?total:shown+' / '+total)+'件';
+  empty.hidden=shown>0;
+  empty.textContent=total?'一致するシーンがありません。':'映像が気に入ったら SAVE を押してください。'
+ }
+ search.addEventListener('input',filterScenes);
  document.body.append(dialog);
  dialog.addEventListener('click',e=>{
   if(e.target!==dialog)return;
@@ -2089,8 +2133,46 @@ function linkCard(err){
   }catch(e){notify(e?.name==='QuotaExceededError'?'空き容量が不足しています':'保存できません。ブラウザの保存設定を確認してください',null,null,7000)}
   finally{save.disabled=false}
  }
+ // Keep the original bilingual form name searchable. Aliases only live in thumbnail
+ // metadata, so v1 scenes and exported WORLD files keep their original format.
+ function editName(id,meta,card,rename,refresh){
+  const form=el('form','avSceneEdit'),field=el('input','avSceneField');
+  field.type='text';field.maxLength=40;field.autocomplete='off';field.value=meta.alias||'';
+  field.placeholder=meta.name.split(' / ')[0];field.setAttribute('aria-label','シーン名（空欄で元の形名に戻す）');
+  const actions=rename.parentElement;
+  function close(){
+   form.remove();actions.hidden=false;
+   if(card.isConnected&&dialog.open)(card.hidden?search:rename).focus()
+  }
+  const submit=el('button','','保存'),cancel=button('','取消','名前の変更を取り消す',close);
+  submit.type='submit';
+  const problem=el('p','avSceneError');problem.setAttribute('role','alert');
+  form.append(field,el('div','avSceneActions',submit,cancel),problem);
+  form.onkeydown=e=>{
+   if(e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!submit.disabled)close()}
+  };
+  form.onsubmit=async e=>{
+   e.preventDefault();
+   if(submit.disabled)return;
+   const alias=field.value.trim();
+   field.readOnly=submit.disabled=cancel.disabled=true;
+   try{
+    const row=await access(true,(_,thumbs)=>{
+     const read=thumbs.get(id);
+     read.onsuccess=()=>{if(read.result)thumbs.put({...read.result,alias},id)};
+     return read
+    });
+    if(!row){problem.textContent='このシーンは削除されました。';return}
+    meta.alias=alias;refresh();filterScenes();close()
+   }catch(e){problem.textContent='名前を保存できませんでした。'}
+   finally{field.readOnly=submit.disabled=cancel.disabled=false}
+  };
+  actions.hidden=true;card.append(form);field.focus();field.select()
+ }
  async function openLibrary(){
   cancelCue();clearNote();err.textContent='';grid.replaceChildren();
+  if(!dialog.open){search.value='';dialog.style.height=''}
+  found.textContent='';empty.hidden=searchBox.hidden=true;
   if(!dialog.open)dialog.showModal();
   try{
    const rows=await access(false,(_,t)=>{
@@ -2099,13 +2181,28 @@ function linkCard(err){
     return result
    });
    grid.replaceChildren();badge.textContent=rows.length;
-   if(!rows.length)grid.append(el('p','avEmpty','映像が気に入ったら SAVE を押してください。'));
+   if(!rows.length)search.value='';
+   searchBox.hidden=!rows.length;
    for(const [id,meta] of rows){
-    const im=el('img','');im.src=meta.src;im.alt='';
-    const play=button('','',meta.name+' を呼び出す',()=>select(id));
+    const card=el('article',''),im=el('img',''),label=el('strong','');
+    im.onload=()=>im.classList.toggle('avWide',im.naturalWidth>im.naturalHeight);
+    im.src=meta.src;im.alt='';
+    const play=button('','','',()=>select(id));
     const date=new Date(meta.date).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    play.append(im,el('strong','',meta.name.split(' / ')[0]),el('small','',date+' · '+meta.backend.toUpperCase()));
+    const detail=el('small','');
+    play.append(im,label,detail);
     play.className='avScene';
+    const rename=button('','名前','名前を変更',()=>editName(id,meta,card,rename,refresh));
+    const [formName,formJa]=meta.name.split(' / ');
+    function refresh(){
+     label.textContent=meta.alias||formName;
+     detail.textContent=(meta.alias?(formJa||formName)+' · ':'')+date+' · '+meta.backend.toUpperCase();
+     const title=(meta.alias?meta.alias+' · ':'')+meta.name;
+     card.dataset.search=foldName(title);
+     play.title=title+' を呼び出す';play.setAttribute('aria-label',play.title);
+     rename.setAttribute('aria-label',label.textContent+' の名前を変更')
+    }
+    refresh();
     const del=button('','削除','シーンを削除',async()=>{
      if(del.dataset.confirm!=='yes'){
       del.dataset.confirm='yes';del.textContent='削除する';
@@ -2116,8 +2213,9 @@ function linkCard(err){
     const exportBtn=button('','書き出す','WORLD ファイルに書き出す',async()=>{
      try{saveJSON(await fetchScene(id),'axiom-scene-'+id+'.json')}catch(e){err.textContent='書き出せませんでした'}
     });
-    grid.append(el('article','',play,el('div','avSceneActions',exportBtn,del)))
+    card.append(play,el('div','avSceneActions',rename,exportBtn,del));grid.append(card)
    }
+   filterScenes()
   }catch(e){err.textContent='この環境ではシーンを読み込めません'}
  }
  async function fetchScene(id){
