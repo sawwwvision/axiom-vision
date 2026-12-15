@@ -51,11 +51,31 @@ const assert = require('node:assert/strict');
   await rename(' ');assert.equal(await title.innerText(),'QUASICRYSTAL');
   await search.fill('夕凪');
   await p.locator('#avScenes input[type=checkbox]').uncheck();
+  assert.match(await p.locator('.avTiming').textContent(),/すぐ/);
   await first.locator('.avScene').click();
   await p.locator('#avScenes').waitFor({state:'hidden'});
   assert.deepEqual(await p.evaluate(()=>[a,b,hold]),[6,6,true]);
   await open();assert.equal(await search.inputValue(),'');
   assert.equal(await rows.count(),2);
+  // A fixed beat clock makes the wait, cancel and downbeat deterministic.
+  await p.evaluate(()=>{
+    window.testBar=.8;
+    const original=axiomPulse.stats;
+    axiomPulse.stats=()=>({...original(),bpm:120,conf:.95,barPhase:window.testBar});
+    $('format').value='wide';$('format').dispatchEvent(new Event('change'));
+    document.querySelector('#avScenes input[type=checkbox]').click();
+  });
+  assert.match(await p.locator('.avTiming').textContent(),/次の小節/);
+  await rows.nth(1).locator('.avScene').click();
+  await p.waitForFunction(()=>$('avNotice').textContent.includes('次の小節'));
+  await p.evaluate(()=>$('avAction').click());
+  assert.deepEqual(await p.evaluate(()=>[a,b,hold]),[6,6,true]);
+  await open();
+  await rows.nth(1).locator('.avScene').click();
+  await p.waitForFunction(()=>$('avNotice').textContent.includes('次の小節'));
+  await p.evaluate(()=>{window.testBar=.02});
+  await p.waitForFunction(()=>hold&&a===2&&b===2);
+  assert.deepEqual(await p.evaluate(()=>[source,$('format').value]),['DEMO','wide']);
   assert.deepEqual(errors,[]);
   console.log('Rename, cancel, search by name and form, persisted plain text, reset and recall passed');
  } finally {await b.close()}

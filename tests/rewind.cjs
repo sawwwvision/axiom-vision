@@ -23,6 +23,12 @@ const {tmpdir}=require('node:os');
   await p.setInputFiles('#upload',wav);
   await p.waitForFunction(()=>document.querySelector('#player').currentTime>0);
   await arm.click();await p.waitForFunction(()=>!document.querySelector('#avSaveReplay').disabled);
+  await p.evaluate(()=>window.scrollTo(0,0));
+  assert(await p.evaluate(()=>{
+   const quick=document.querySelector('#avReplayQuick').getBoundingClientRect();
+   const player=document.querySelector('#player').getBoundingClientRect();
+   return quick.width>=44&&quick.height>=44&&quick.top>=player.bottom;
+  }),'REWIND must leave the FILE player accessible');
   await arm.click();assert(!await armed()&&await save.isDisabled(),'OFF clears media');
   await arm.click();await p.waitForFunction(()=>document.querySelector('#player').currentTime>14);
   await save.click();await p.waitForFunction(()=>!document.querySelector('#clipout').hidden);
