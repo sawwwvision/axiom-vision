@@ -13,6 +13,23 @@ python3 -m http.server 8799 --bind 127.0.0.1
 ```
 音源は上の **SAE / SSA / MIC / AUDIO FILE / DEMO** から選択。画面比率は 16:9 と 9:16。縦長のスマホでは、画面下に **HOLD / SAVE / NEXT / REC** が並びます。
 
+### 音に合わせて形を動かす
+
+AUDIO FILE、MIC、SAE、SSA で音を鳴らし、**HOLD** で好きな形に固定します。低音から高音へ音を変えると、OCEAN ではうねりの幅と細かな波、CYMATICS では節線の位置と重なり方が変わります。DEMO は従来の自動演奏です。
+
+上部の **反応 / AUDIO GAIN** で入力感度、**色と光 → 全体反応 / REACT** で映像全体への効き方を調整できます。打音だけを弱めたい場合は **PULSE → 衝撃** を下げます。
+
+**色と光 → 音による変形** を開くと、次の4項目を個別に調整できます。初期値はすべて100%です。
+
+| 項目 | 作用 |
+|---|---|
+| 変形量 | 音の強さや音色を形に反映する量。0%で今回の変形と前版の音量連動の歪みを止めます。既存の音への反応や AUTO MOD は独立して動きます。 |
+| 弾み | 急な立ち上がりや音が引いたときの跳ね返り。硬い輪郭を保つには下げます。 |
+| 流れ | 中低音による流れと、音が続く間の波の進み方。 |
+| 余韻 | 音が消えた後の波や、ゆっくり蓄積される形の変化。音声エフェクトや音量には影響しません。 |
+
+設定は SCENES と WORLD v1 に含まれます。4項目のない旧ファイルには標準値が適用されます。瞬間的な波や音声データはこの設定には含まれません。
+
 ### ライブで使う
 
 - **HOLD** で自動演出による構図・配色・音の割り当ての変更を止めます。音の強弱や手動操作は引き続き映像に反映されます。もう一度押すと解除。**NEXT** は HOLD を解除して次の形へ進みます。
@@ -31,6 +48,9 @@ AUTO QUALITY が ON の時は、負荷が高いと通常録画中も GPU の内�
 REEL の **REWIND OFF** を押して ON にすると、再生中の音源ファイルまたはマイクの音声と映像を最大10秒分、端末のメモリ内に保持します。「直前を保存」でその区間を動画にします。処理完了まで画面を表示してください。通常録画や音源・縦横の変更、画面を離れた時、OFF にした時には未保存分を破棄します。SAE・SSA・DEMO は対象外です。
 
 - HTTPS または localhost が必要です。非対応のブラウザではボタンが無効になります。
+- 対応端末では WebCodecs を使い、音声サンプルの位置に合わせて各画像に時刻を付けます。処理が遅れても書き出し時間は動画の尺に含まれません。保持時に取りこぼした動きは復元できません。
+- 配置時は `index.html` と一緒に `rewind-worker.mjs` と `vendor/` も更新してください。書き出し時だけ同じサイトから mp4-muxer 5.2.2 または webm-muxer 5.1.4 を読み込みます（各 MIT ライセンスを同梱）。WebCodecs や該当形式が使えない場合は従来の MediaRecorder に切り替わります。
+- 保存前に動画の長さを確認します。予定との差が0.5秒を超える場合や作成に失敗した場合は、同じ素材で再試行できます。タブを開いたまま負荷を下げて「再試行」を選んでください。作成をやめる場合は「破棄して終了」を押します。MediaRecorder で動画の長さを取得できない場合のみ、書き出しの所要時間を目安にします。
 - 720p、最大24fps。圧縮した画像の合計を24 MiBに制限しており、絵柄や端末負荷によって保存時間やフレーム数が減ります。保存形式はブラウザ依存の MP4 または WebM です。
 
 ### 検証
@@ -39,12 +59,20 @@ Playwright、Chromium、Python と NumPy、FFmpeg / ffprobe を使用します�
 
 ```sh
 python3 tests/make_fixture.py
+node tests/volume_response.cjs
+node tests/acoustic_response.cjs
+node tests/shape_controls.cjs
+node tests/response_engines.cjs
+AV_GPU=1 node tests/response_engines.cjs
 node tests/live_scenes.cjs
 node tests/scene_names.cjs
 node tests/world_performance.cjs
 AV_GPU=1 node tests/world_performance.cjs
 AV_REPORT=/tmp/record.json node tests/record_smoke.cjs
 node tests/rewind.cjs
+# WebCodecs 対応の Chromium で、書き出し開始時にメインスレッドを4.3秒止め、各画像の時刻を検査
+AV_STRESS=1 node tests/rewind.cjs
+node tests/link_windows.cjs
 node tests/record_plan.cjs
 # SAE と SSA の開発サーバーも起動して実行。既定のポートは順に 8765 と 8766。
 node tests/link_mix.cjs
