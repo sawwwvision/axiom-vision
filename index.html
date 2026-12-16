@@ -1837,6 +1837,7 @@ function linkCard(err){
   arm.disabled=true;status.textContent='REWIND 非対応です。Safari または Chrome で開き、通常録画をお試しください。';return;
  }
  let active=null,registered;
+ const saveLabel=save.textContent;
  function prepare(){
   if(!registered){
    const url=URL.createObjectURL(new Blob([`
@@ -1874,7 +1875,7 @@ function linkCard(err){
    h.frames.length=0;h.blocks.length=0;
   }
   arm.textContent='REWIND OFF';arm.classList.remove('on');arm.setAttribute('aria-pressed','false');
-  save.disabled=true;status.textContent=message;
+  save.disabled=true;save.textContent=saveLabel;delete save.dataset.retry;status.textContent=message;
  }
  function abort(){if(active)stop('REWIND を終了し、一時データを破棄しました。')}
  function valid(h){
@@ -1978,7 +1979,51 @@ function linkCard(err){
   $('recstatus').textContent='REWIND 完了 · '+(blob.size/1048576).toFixed(1)+' MB';
   stop('動画を作成しました。下のプレビューから保存・共有できます。');
  }
+ // MediaRecorder timestamps can follow wall time while the audio clock stalls.
+ // Check the saved container, not just the amount of PCM. Do not interrupt the
+ // live renderer or projector. Keep the same bounded history for another try.
+ function durationOf(blob){
+  return new Promise(resolve=>{
+   const probe=document.createElement('video'),url=URL.createObjectURL(blob);
+   const finish=seconds=>{
+    clearTimeout(timer);probe.onloadedmetadata=probe.onseeked=probe.onerror=null;
+    probe.removeAttribute('src');probe.load();URL.revokeObjectURL(url);
+    resolve(Number.isFinite(seconds)&&seconds>0?seconds:null);
+   };
+   const timer=setTimeout(()=>finish(probe.duration),1600);
+   probe.muted=true;probe.playsInline=true;probe.preload='metadata';
+   probe.onerror=()=>finish(null);
+   probe.onloadedmetadata=()=>{
+    const length=probe.duration;
+    // WebM from MediaRecorder may omit the duration field. A tail seek
+    // lets the browser derive it without playing or reading external media.
+    if(length===Infinity&&probe.seekable.length){
+     probe.onseeked=()=>finish(probe.duration);
+     try{probe.currentTime=1e7;return}catch{}
+    }
+    finish(length);
+   };
+   probe.src=url;
+  });
+ }
+ async function checkExport(h,blob,seconds,elapsed){
+  if(!valid(h))return;
+  if(h.audio){h.audio.onended=null;h.audio.disconnect();h.audio=null}
+  h.stream.getTracks().forEach(t=>t.stop());h.stream=null;h.encoder=null;
+  status.textContent='動画の長さを確認中…';
+  const duration=blob.size?await durationOf(blob):null;
+  if(!valid(h))return;
+  if(!blob.size||Math.abs((duration??elapsed)-seconds)>.5){
+   h.retry=true;arm.textContent='破棄して終了';save.textContent='同じ映像で再試行';
+   save.dataset.retry='1';save.disabled=false;
+   status.textContent=(duration?'映像が予定の'+seconds.toFixed(1)+'秒から'+duration.toFixed(1)+'秒に変わりました。':'録画時間にずれが生じた可能性があります。')+
+    'この画面のまま、ほかの処理が落ち着いてから再試行してください。';
+   return;
+  }
+  publish(h,blob);
+ }
  async function encode(h){
+  h.retry=false;delete save.dataset.retry;save.textContent=saveLabel;
   const {start,end,seconds}=bounds(h);
   h.exporting=true;disconnect(h);cancelAnimationFrame(h.raf);
   save.disabled=true;arm.textContent='作成を中止';status.textContent='動画を作成中…';
@@ -1986,7 +2031,7 @@ function linkCard(err){
   for(const [at,l,r] of h.blocks){
    for(const [ch,data] of [l,r].entries())buffer.copyToChannel(data.subarray(Math.max(0,start-at)),ch,Math.max(0,at-start));
   }
-  h.blocks.length=0;
+  // stop() releases this bounded PCM history after success or cancellation.
   const frames=h.frames.filter(f=>f.at<=end);let i=0;
   const paint=async at=>{
    while(i+1<frames.length&&frames[i+1].at<=at)i++;
@@ -2001,7 +2046,12 @@ function linkCard(err){
   const chunks=[];
   encoder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   encoder.onerror=e=>{if(active===h)stop(recFailure(e.error))};
-  encoder.onstop=()=>publish(h,new Blob(chunks,{type:encoder.mimeType||mime}));
+  const wallStart=performance.now();
+  encoder.onstop=()=>{
+   if(!valid(h))return;
+   const blob=new Blob(chunks,{type:encoder.mimeType||mime});
+   checkExport(h,blob,seconds,(performance.now()-wallStart)/1000).catch(()=>{if(active===h)stop('動画を確認できませんでした。')});
+  };
   audio.onended=()=>{cancelAnimationFrame(h.raf);if(encoder.state==='recording')encoder.stop()};
   encoder.start();h.stream.getVideoTracks()[0]?.requestFrame?.();
   const t0=ac.currentTime;audio.start(t0);
@@ -2016,7 +2066,7 @@ function linkCard(err){
   function failed(){if(active===h)stop('映像を復元できませんでした。')}
   await draw();
  }
- save.onclick=()=>{const h=active;if(h&&valid(h)&&!h.exporting&&!save.disabled)encode(h).catch(()=>{if(active===h)stop('動画を作成できませんでした。')})};
+ save.onclick=()=>{const h=active;if(h&&valid(h)&&(!h.exporting||h.retry)&&!save.disabled)encode(h).catch(()=>{if(active===h)stop('動画を作成できませんでした。')})};
  player.addEventListener('pause',()=>{
   const h=active;if(!h?.file||h.exporting)return;
   if(save.disabled){abort();return}
@@ -2197,15 +2247,16 @@ function linkCard(err){
   function updateReplay(){
    back.hidden=arm.getAttribute('aria-pressed')!=='true';
    back.disabled=render.disabled;
+   back.setAttribute('aria-label',render.dataset.retry?'長さを確認できません。同じ映像で再試行':'直前を動画にする');
    row.classList.toggle('rewinding',quick.matches&&!back.hidden);
    const seconds=(report.textContent.split(' · ')[1]||'').split(' / ')[0];
    if(quick.matches){
     if(back.parentNode!==row)recBtn.before(back);
-    const state=report.textContent.includes('作成中')?'作成中':back.disabled?'準備中':'直前を保存';
+    const state=render.dataset.retry?'再試行':report.textContent.includes('作成中')?'作成中':back.disabled?'準備中':'直前を保存';
     back.replaceChildren(state,el('small','',seconds.replace('残り ','')))
    }else{
     if(back.parentNode!==document.body)document.body.append(back);
-    back.textContent=back.disabled?report.textContent:'↶ 直前を保存 · '+seconds
+    back.textContent=render.dataset.retry?'同じ映像で再試行':back.disabled?report.textContent:'↶ 直前を保存 · '+seconds
    }
   }
   quick.addEventListener('change',updateReplay);
