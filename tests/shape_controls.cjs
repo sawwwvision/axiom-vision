@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');
   const set=vals=>fields.evaluateAll((nodes,v)=>nodes.forEach((n,i)=>{
    n.value=v[i];n.dispatchEvent(new Event('input',{bubbles:true}));
   }),vals);
-  const first=[153,89,0,200],second=[17,32,45,63],defaults=[100,100,100,100];
+  const first=[153,89,0,200,127],second=[17,32,45,63,14],defaults=[100,100,100,100,100];
   assert.deepEqual(await values(),defaults);
   assert.equal(await fields.first().isVisible(),false);
   await p.locator('#avDeform summary').click();
@@ -36,20 +36,24 @@ const assert=require('node:assert/strict');
   const result=await p.evaluate(()=>{
    const stored=localStorage.getItem('av.lumen');
    const world=JSON.parse(JSON.stringify(axiomWorld.snapshot()));
+   const prior=structuredClone(world);
+   delete prior.performance.params.look.depthMotion;
+   axiomWorld.restore(prior);
+   const priorValues=Array.from(document.querySelectorAll('#avDeform input'),n=>+n.value);
    const legacy=structuredClone(world);
-   for(const k of ['deform','elasticity','flow','memory'])delete legacy.performance.params.look[k];
+   for(const k of ['deform','elasticity','flow','memory','depthMotion'])delete legacy.performance.params.look[k];
    axiomWorld.restore(legacy);
    let accepted=0;
-   for(const [key,value] of [['deform',-1],['elasticity',null],['flow','1'],['memory',2.5]]){
+   for(const [key,value] of [['deform',-1],['elasticity',null],['flow','1'],['memory',2.5],['depthMotion',-1],['depthMotion',null]]){
     const bad=structuredClone(world);
     bad.performance.params.look[key]=value;
     try{axiomWorld.restore(bad);accepted++}catch{}
    }
    const controls=Array.from(document.querySelectorAll('#avDeform input'),n=>+n.value);
    axiomWorld.restore(world);
-   return {accepted,controls,same:localStorage.getItem('av.lumen')===stored};
+   return {accepted,controls,priorValues,same:localStorage.getItem('av.lumen')===stored};
   });
-  assert.deepEqual(result,{accepted:0,controls:defaults,same:true});
+  assert.deepEqual(result,{accepted:0,controls:defaults,priorValues:[...first.slice(0,4),100],same:true});
   assert.deepEqual(await values(),first);
   await p.reload();
   await p.waitForSelector('#avDeform summary');

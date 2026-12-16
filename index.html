@@ -51,6 +51,8 @@ body.av2 header{margin-bottom:10px}body.av2 h1{font-size:18px;letter-spacing:.32
 .avMacro label small{display:block;font-size:10px;color:#7f8e85;letter-spacing:.08em}
 .avMacro input[type=range]{margin:0;height:28px;order:2}.avMacro output{order:3;float:none;text-align:right;font:11px ui-monospace,monospace;color:#9fb0a5}
 #linkbar[hidden]{display:none!important}
+/* Credit changes must not push the live canvas up and down. */
+#linkcredit{min-width:0;line-height:1.45;block-size:2.9em;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
 html.axPreview,html.axPreview body{background:#000!important;overflow:hidden!important;margin:0}html.axPreview body *{visibility:hidden!important}html.axPreview #stage,html.axPreview #stage *,html.axPreview #axPrev,html.axPreview #axPrev *{visibility:visible!important}html.axPreview #stage{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;z-index:1}html.axPreview #linkcard,html.axPreview #safezone,html.axPreview #linkcard *{display:none!important;visibility:hidden!important}#axPrev{position:fixed;left:8px;top:8px;z-index:5;display:flex;gap:6px;align-items:center;font:11px/1.3 system-ui,sans-serif;color:#dfe8e1;background:rgba(0,0,0,.55);border-radius:6px;padding:4px 8px;letter-spacing:.04em;pointer-events:auto}#axPrev button{font:inherit;padding:2px 8px;border-radius:4px;border:1px solid #b4d3ba;background:#b4d3ba;color:#0b100d;cursor:pointer}
 #linkcard{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:20;width:min(92%,440px);background:rgba(10,14,12,.94);border:1px solid #5d6b62;border-radius:10px;padding:16px 18px;color:#dfe8e1;font-size:13px;line-height:1.55;letter-spacing:.02em;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:opacity .4s}
 #linkcard[hidden]{display:none!important}#linkcard.fade{opacity:0}#linkcard h3{margin:0 0 10px;font-size:14px;letter-spacing:.06em;font-weight:600}
@@ -353,7 +355,7 @@ body:has(#avScenes[open]){overflow:hidden}
  body.av2 #avStageCol #stage:not(:fullscreen){max-width:min(100%,calc((100svh - 126px - var(--edge))*16/9))}
  body.av2 #avStageCol #stage.portrait:not(:fullscreen){max-width:min(100%,calc((100svh - 126px - var(--edge))*9/16))}
 }
-</style><main><header><div><h1>AXIOM VISION</h1><small>FROM AXIOMS TO AESTHETICS · 公理から美へ · <span id="avVersion">2.4.0</span></small></div><small id="status">INITIALIZING</small></header><div id="stage"><canvas id="gl" width="960" height="540"></canvas><canvas id="scope" width="960" height="540"></canvas><div id="hud"></div><div id="safezone"></div><div id="linkcard" hidden role="dialog" aria-live="polite" aria-label="接続"></div></div><div id="meter"><div id="progress"></div></div><div class="bar"><button id="mic">MIC</button><button id="file">AUDIO FILE</button><input id="upload" type="file" accept="audio/*" hidden><button id="link" title="saww audio ecosystem / sound archeology の音で描く">SAE</button><button id="demo" class="on">DEMO</button><button id="auto" class="on">DIRECTOR ON</button><button id="next">NEXT</button><button id="hold">HOLD</button><button id="full">FULLSCREEN</button><button id="projector" title="操作画面と別の窓に映像だけを出す（プロジェクター・2 枚目の画面）">PROJECTOR / 投影</button><button id="hudbtn">HUD</button><button id="dimPreview" aria-pressed="true">DIM PREVIEW ON</button><button id="reset">RESET</button><button id="like">＋ FAVORITE</button></div><div id="linkbar" hidden role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 10px;font-size:11px;letter-spacing:.08em;color:#a9b6ad"><span id="linkstate" style="padding:4px 8px;border:1px solid #424c46;border-radius:4px">SAE</span><label style="display:flex;gap:6px;align-items:center">CHANNEL<select id="linkch" style="width:auto;margin:0;padding:4px 8px"><option value="65535">Master</option><option value="1">生き物 / Bio</option><option value="2">環境音 / Field</option><option value="3">音楽 / Music</option><option value="4">サンプラー / Sampler</option></select></label><span id="linkhelp"></span><button id="linkretry" hidden style="padding:4px 10px">接続 / RETRY</button><span id="linkcredit" style="flex-basis:100%;color:#8d9a95"></span></div><audio id="player" controls></audio><section id="reel"><h2>REEL STUDIO / 音響同期動画</h2><div class="controls"><label>画面 / FORMAT<select id="format"><option value="wide">16:9 / VJ</option><option value="portrait" selected>9:16 / REELS</option></select></label><label>出力解像度<select id="quality"><option value="1080">1080 / Full HD</option><option value="720" selected>720 / HD</option></select></label><label>FPS<select id="recfps"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label><label>尺<select id="length"><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">60秒</option><option value="90">90秒</option></select></label><label>音源の開始位置 (秒)<input id="startat" type="number" min="0" step="0.1" value="0"></label><label>演出<select id="reelstyle"><option value="1">短尺向け / Director</option><option value="0">通常 / VJ</option></select></label></div><div class="bar"><button id="guide">SAFE AREA</button><button id="rec">● RECORD CLIP</button><button id="stoprec" disabled>■ STOP</button></div><div class="bar"><button id="analyzeclips">ANALYZE / 3 CLIPS</button><button id="saveplan" disabled>EXPORT RENDER PLAN</button></div><div id="offlineinfo">音源から異なる3つの候補区間・演出を抽出。正確なフレーム書き出しは同梱のオフラインレンダラーでMP4に変換できます。</div><div id="candidates"></div><div id="recprogress"><div></div></div><div id="recstatus">音源ファイルまたはマイクを選択してください。画面内のHUD・ガイドは録画されません。</div><div id="clipout" hidden><video id="clipvideo" controls playsinline></video><a id="cliplink" download>動画を保存</a> <button id="shareclip">共有</button><p id="avShareStatus" role="status"></p> <button id="copycaption" hidden>投稿文をコピー</button><textarea id="captiontext" hidden readonly rows="7" style="display:block;width:100%;margin-top:8px;background:#141917;color:#dfe7e1;border:1px solid #39443d;border-radius:6px;padding:8px;font:12px/1.6 system-ui"></textarea></div></section><div class="controls"><label>ENGINE A<select id="a"></select></label><label>ENGINE B<select id="b"></select></label><label>MORPH <output></output><input id="mix" type="range" min="0" max="100" value="0"></label><label>STYLE<select id="style"><option value="0">Ambient</option><option value="1" selected>Evolution</option><option value="2">Psychedelic</option><option value="3">Experimental</option></select></label><label>PACE <output></output><input id="pace" type="range" min="0" max="100" value="60"></label><label>NOVELTY <output></output><input id="novel" type="range" min="0" max="100" value="70"></label><label>DETAIL <output></output><input id="detail" type="range" min="0" max="100" value="60"></label><label>AUDIO GAIN <output></output><input id="gain" type="range" min="0" max="200" value="100"></label><label>INTENSITY <output></output><input id="intensity" type="range" min="10" max="100" value="75"></label><label>SCOPE <output></output><input id="scopelevel" type="range" min="0" max="100" value="0"></label><label>SCOPE MODE<select id="scopemode"><option value="0">リサージュ</option><option value="1">ステレオ XY</option><option value="2">オシロ</option><option value="3">円形</option><option value="4">オシロ＋リサージュ</option></select></label><label>PALETTE<select id="palette"><option value="-1">Director</option><option value="0">Mineral / cyan</option><option value="1">Ember / amber</option><option value="2">Iridescent</option><option value="3">Ink / ivory</option><option value="4">Marine / violet</option></select></label></div><section id="cinema" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">CINEMATIC DIRECTOR / 空間・物質・時間</h2><div class="controls"><label>視点 / CAMERA<select id="camera"><option value="0">Original / 固定</option><option value="1" selected>Journey / 視点移動</option><option value="2">Macro / 微細構造</option><option value="3">Orbit / 周回</option></select></label><label>物質感 / MATERIAL <output></output><input id="materialDepth" type="range" min="0" max="100" value="78"></label><label>構成の時間軸<select id="longArc"><option value="0">Original</option><option value="1" selected>Live / 5分</option><option value="2">Deep / 60分</option></select></label></div><div class="controls"><label>音響物質力 / SONIC FORCE <output></output><input id="sonicForce" type="range" min="0" max="100" value="75"></label><label>多層光学 / OPTICAL DEPTH <output></output><input id="optics" type="range" min="0" max="100" value="80"></label><label>長期構成 / DIRECTOR MEMORY <output></output><input id="directorMemory" type="range" min="0" max="100" value="85"></label></div><div id="sonicstatus" style="font:12px monospace;color:#b4d3ba">SONIC MATTER</div><div id="cinemastatus" style="font:12px monospace;margin:8px 0;color:#c7d6cb">CINEMATIC WORLD</div><div class="bar"><button id="audition">AUDITION / 3 WORLDS</button><button id="applyBest" disabled>APPLY SELECTED</button><button id="exportAudition" disabled>EXPORT REPORT</button></div><div id="auditionResults" class="controls" style="background:none;padding:0;border:0"></div><small>評価値は構図・色彩・変化の代理指標。人間の美的評価とは異なる。候補生成中はライブを一時停止。</small></section><section id="grammar" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL GRAMMAR / 映像文法</h2><div class="controls"><label>構成方式<select id="grammarMode"><option value="0">Original / 従来</option><option value="1" selected>Motif / 変奏と回帰</option><option value="2">Contrast / 対比と解放</option></select></label><label>モチーフ<select id="motif"></select></label><label>回帰の強さ <output></output><input id="recall" type="range" min="0" max="100" value="70"></label></div><div id="grammarStatus" role="status" style="font:12px monospace;color:#b4d3ba">MOTIF · VARIATION · CONTRAST · RETURN</div><small>音響の緩急・経過時間・過去の場面から次の生成系を選択。学習済み美的評価ではありません。</small></section><section id="evolution" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">EVOLUTION ATLAS / 生成規則の進化</h2><div class="controls"><label>生態相互作用 <output></output><input id="ecology" type="range" min="0" max="100" value="0"></label><label>変異幅 <output></output><input id="mutation" type="range" min="0" max="100" value="45"></label></div><div class="bar"><button id="evolve">EVOLVE / 2 GENERATIONS</button><button id="adopt" disabled>ADOPT SELECTED</button><button id="exportGenome" disabled>EXPORT GENOME</button><button id="importGenome">IMPORT GENOME</button><input id="genomefile" type="file" accept=".json,application/json" hidden></div><div id="evolutionStatus" role="status">3系統 × 2世代。音源を停止して実行。</div><div class="bar"><button id="atlasSave">EXPORT ATLAS</button><button id="atlasLoad">IMPORT ATLAS</button><input id="atlasFile" type="file" accept=".json" hidden><button id="atlasClear">CLEAR ATLAS</button></div><label for="adaptive16">Adaptive director</label><select id="adaptive16"><option value="1">ON</option><option value="0">OFF</option></select><div id="timbre16" role="status"></div><div id="temporalStatus" role="status"></div><button id="temporalExport">EXPORT TEMPORAL METRICS</button><div id="atlasStatus" role="status"></div><div id="atlasGrid" class="controls"></div><div id="evolutionResults" class="controls" style="background:none;padding:0;border:0;margin-top:10px"></div><small>評価は画像統計・変化・選好の代理指標。</small></section><section id="intel" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><small>VISUAL / AUDIO INTELLIGENCE</small><div class="controls"><label>自己評価<select id="assess"><option value="1">ON / 構成補助</option><option value="0">OFF</option></select></label><label>物理相互作用 <output></output><input id="coupling" type="range" min="0" max="100" value="65"></label><label>拍による場面遷移<select id="beatlock"><option value="1">ON / 推定拍</option><option value="0">OFF</option></select></label></div><div id="intelmeter" style="font:12px monospace;line-height:1.8;color:#c7d6cb">分析中</div><small>数値は映像の構成指標であり、脳活動や美的価値の測定ではありません。</small></section><section id="dna" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL DNA / PERSONAL INSTRUMENT</h2><div class="controls"><label>WORLD SEED<input id="worldseed" type="number" min="1" max="4294967295" value="773" style="width:100%;padding:8px;background:#202722;color:#eee;border:1px solid #424c46"></label><label>作家性 / SIGNATURE <output></output><input id="signature" type="range" min="0" max="100" value="65"></label></div><div class="bar"><button id="applyseed">REBUILD WORLD</button><button id="rejectscene">− PASS</button><button id="savedna">EXPORT DNA</button><button id="loaddna">IMPORT DNA</button><input id="dnafile" type="file" accept="application/json,.json" hidden><button id="cleardna">CLEAR TASTE</button></div><p id="dnainfo" aria-live="polite">初期世界を指定し、FAVORITE / PASSで作家の選好を蓄積。DNAはローカル保存・JSON移行可能。</p><small>DNAは生成条件と選好。ライブ演奏や物理状態の完全なスナップショットではありません。</small></section><section id="worldlab" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">WORLD INSTRUMENT / 世界の継承と再演</h2><div class="controls"><label>世界間継承 <output></output><input id="inherit" type="range" min="0" max="100" value="50"></label><label>再演収録上限<select id="takeLimit"><option value="10">10秒</option><option value="30" selected>30秒</option><option value="60">60秒</option></select></label></div><div class="bar"><button id="worldsave">SAVE WORLD</button><button id="worldload">LOAD WORLD</button><input id="worldfile" type="file" accept=".json" hidden><button id="worldfreeze">FREEZE WORLD</button><button id="transplant">TRANSFER NOW</button></div><div class="bar"><button id="takeRecord">CAPTURE TAKE</button><button id="takeStop" disabled>STOP TAKE</button><button id="takePlay" disabled>REPLAY TAKE</button><button id="takeSave" disabled>EXPORT TAKE</button><button id="takeLoad">IMPORT TAKE</button><input id="takefile" type="file" accept=".json" hidden></div><p id="worldstatus" aria-live="polite">世界状態を保存・復元。TAKEは描画時刻と音響特徴、操作結果を収録（音声本体は含まない）。</p><h2 style="font:500 13px system-ui;letter-spacing:.18em">PERFORMANCE I/O</h2><div class="bar"><button id="midiConnect">MIDI CONNECT</button><button id="oscConnect">OSC BRIDGE</button><button id="ioOff">DISCONNECT</button></div><p id="iostatus">MIDI CC 1–8: morph / pace / detail / intensity / coupling / scope / novelty / inheritance。OSCは同梱ローカルブリッジから接続。</p></section><p id="history"></p><details><summary>仕様 / 操作</summary>DEMOは無音の疑似入力。MICはマイク権限を許可。AUDIO FILEはローカル音源を再生・解析。DIRECTOR OFFでA/B/MORPH手動操作。HOLDは自動での構図・配色・割り当て変更を止め、音への反応を保ちます。FAVORITEは現在のエンジンへのセッション内選択重みを増加。GPUはWebGL2と浮動小数点描画に対応する環境が必要。非対応の場合はCPU近似プレビュー（低解像度の反応拡散・顔料輸送を実行。3D質感は近似）に切り替わる。点滅を意図的に生成しないが光刺激に敏感な方は強度を下げて使用。</details></main><script>
+</style><main><header><div><h1>AXIOM VISION</h1><small>FROM AXIOMS TO AESTHETICS · 公理から美へ · <span id="avVersion">2.4.0</span></small></div><small id="status">INITIALIZING</small></header><div id="stage"><canvas id="gl" width="960" height="540"></canvas><canvas id="scope" width="960" height="540"></canvas><div id="hud"></div><div id="safezone"></div><div id="linkcard" hidden role="dialog" aria-live="polite" aria-label="接続"></div></div><div id="meter"><div id="progress"></div></div><div class="bar"><button id="mic">MIC</button><button id="file">AUDIO FILE</button><input id="upload" type="file" accept="audio/*" hidden><button id="link" title="saww audio ecosystem / sound archeology の音で描く">SAE</button><button id="demo" class="on">DEMO</button><button id="auto" class="on">DIRECTOR ON</button><button id="next">NEXT</button><button id="hold">HOLD</button><button id="full">FULLSCREEN</button><button id="projector" title="操作画面と別の窓に映像だけを出す（プロジェクター・2 枚目の画面）">PROJECTOR / 投影</button><button id="hudbtn">HUD</button><button id="dimPreview" aria-pressed="true">DIM PREVIEW ON</button><button id="reset">RESET</button><button id="like">＋ FAVORITE</button></div><div id="linkbar" hidden role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 10px;font-size:11px;letter-spacing:.08em;color:#a9b6ad"><span id="linkstate" style="padding:4px 8px;border:1px solid #424c46;border-radius:4px">SAE</span><label style="display:flex;gap:6px;align-items:center">CHANNEL<select id="linkch" style="width:auto;margin:0;padding:4px 8px"><option value="65535">Master</option><option value="1">生き物 / Bio</option><option value="2">環境音 / Field</option><option value="3">音楽 / Music</option><option value="4">サンプラー / Sampler</option></select></label><span id="linkhelp"></span><button id="linkretry" hidden style="padding:4px 10px">接続 / RETRY</button><span id="linkcredit" tabindex="0" aria-label="音源クレジット" style="flex-basis:100%;color:#8d9a95"></span></div><audio id="player" controls></audio><section id="reel"><h2>REEL STUDIO / 音響同期動画</h2><div class="controls"><label>画面 / FORMAT<select id="format"><option value="wide">16:9 / VJ</option><option value="portrait" selected>9:16 / REELS</option></select></label><label>出力解像度<select id="quality"><option value="1080">1080 / Full HD</option><option value="720" selected>720 / HD</option></select></label><label>FPS<select id="recfps"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label><label>尺<select id="length"><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">60秒</option><option value="90">90秒</option></select></label><label>音源の開始位置 (秒)<input id="startat" type="number" min="0" step="0.1" value="0"></label><label>演出<select id="reelstyle"><option value="1">短尺向け / Director</option><option value="0">通常 / VJ</option></select></label></div><div class="bar"><button id="guide">SAFE AREA</button><button id="rec">● RECORD CLIP</button><button id="stoprec" disabled>■ STOP</button></div><div class="bar"><button id="analyzeclips">ANALYZE / 3 CLIPS</button><button id="saveplan" disabled>EXPORT RENDER PLAN</button></div><div id="offlineinfo">音源から異なる3つの候補区間・演出を抽出。正確なフレーム書き出しは同梱のオフラインレンダラーでMP4に変換できます。</div><div id="candidates"></div><div id="recprogress"><div></div></div><div id="recstatus">音源ファイルまたはマイクを選択してください。画面内のHUD・ガイドは録画されません。</div><div id="clipout" hidden><video id="clipvideo" controls playsinline></video><a id="cliplink" download>動画を保存</a> <button id="shareclip">共有</button><p id="avShareStatus" role="status"></p> <button id="copycaption" hidden>投稿文をコピー</button><textarea id="captiontext" hidden readonly rows="7" style="display:block;width:100%;margin-top:8px;background:#141917;color:#dfe7e1;border:1px solid #39443d;border-radius:6px;padding:8px;font:12px/1.6 system-ui"></textarea></div></section><div class="controls"><label>ENGINE A<select id="a"></select></label><label>ENGINE B<select id="b"></select></label><label>MORPH <output></output><input id="mix" type="range" min="0" max="100" value="0"></label><label>STYLE<select id="style"><option value="0">Ambient</option><option value="1" selected>Evolution</option><option value="2">Psychedelic</option><option value="3">Experimental</option></select></label><label>PACE <output></output><input id="pace" type="range" min="0" max="100" value="60"></label><label>NOVELTY <output></output><input id="novel" type="range" min="0" max="100" value="70"></label><label>DETAIL <output></output><input id="detail" type="range" min="0" max="100" value="60"></label><label>AUDIO GAIN <output></output><input id="gain" type="range" min="0" max="200" value="100"></label><label>INTENSITY <output></output><input id="intensity" type="range" min="10" max="100" value="75"></label><label>SCOPE <output></output><input id="scopelevel" type="range" min="0" max="100" value="0"></label><label>SCOPE MODE<select id="scopemode"><option value="0">リサージュ</option><option value="1">ステレオ XY</option><option value="2">オシロ</option><option value="3">円形</option><option value="4">オシロ＋リサージュ</option></select></label><label>PALETTE<select id="palette"><option value="-1">Director</option><option value="0">Mineral / cyan</option><option value="1">Ember / amber</option><option value="2">Iridescent</option><option value="3">Ink / ivory</option><option value="4">Marine / violet</option></select></label></div><section id="cinema" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">CINEMATIC DIRECTOR / 空間・物質・時間</h2><div class="controls"><label>視点 / CAMERA<select id="camera"><option value="0" selected>Original / 固定</option><option value="1">Journey / 視点移動</option><option value="2">Macro / 微細構造</option><option value="3">Orbit / 周回</option></select></label><label>物質感 / MATERIAL <output></output><input id="materialDepth" type="range" min="0" max="100" value="78"></label><label>構成の時間軸<select id="longArc"><option value="0">Original</option><option value="1" selected>Live / 5分</option><option value="2">Deep / 60分</option></select></label></div><div class="controls"><label>音響物質力 / SONIC FORCE <output></output><input id="sonicForce" type="range" min="0" max="100" value="75"></label><label>多層光学 / OPTICAL DEPTH <output></output><input id="optics" type="range" min="0" max="100" value="80"></label><label>長期構成 / DIRECTOR MEMORY <output></output><input id="directorMemory" type="range" min="0" max="100" value="85"></label></div><div id="sonicstatus" style="font:12px monospace;color:#b4d3ba">SONIC MATTER</div><div id="cinemastatus" style="font:12px monospace;margin:8px 0;color:#c7d6cb">CINEMATIC WORLD</div><div class="bar"><button id="audition">AUDITION / 3 WORLDS</button><button id="applyBest" disabled>APPLY SELECTED</button><button id="exportAudition" disabled>EXPORT REPORT</button></div><div id="auditionResults" class="controls" style="background:none;padding:0;border:0"></div><small>評価値は構図・色彩・変化の代理指標。人間の美的評価とは異なる。候補生成中はライブを一時停止。</small></section><section id="grammar" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL GRAMMAR / 映像文法</h2><div class="controls"><label>構成方式<select id="grammarMode"><option value="0">Original / 従来</option><option value="1" selected>Motif / 変奏と回帰</option><option value="2">Contrast / 対比と解放</option></select></label><label>モチーフ<select id="motif"></select></label><label>回帰の強さ <output></output><input id="recall" type="range" min="0" max="100" value="70"></label></div><div id="grammarStatus" role="status" style="font:12px monospace;color:#b4d3ba">MOTIF · VARIATION · CONTRAST · RETURN</div><small>音響の緩急・経過時間・過去の場面から次の生成系を選択。学習済み美的評価ではありません。</small></section><section id="evolution" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">EVOLUTION ATLAS / 生成規則の進化</h2><div class="controls"><label>生態相互作用 <output></output><input id="ecology" type="range" min="0" max="100" value="0"></label><label>変異幅 <output></output><input id="mutation" type="range" min="0" max="100" value="45"></label></div><div class="bar"><button id="evolve">EVOLVE / 2 GENERATIONS</button><button id="adopt" disabled>ADOPT SELECTED</button><button id="exportGenome" disabled>EXPORT GENOME</button><button id="importGenome">IMPORT GENOME</button><input id="genomefile" type="file" accept=".json,application/json" hidden></div><div id="evolutionStatus" role="status">3系統 × 2世代。音源を停止して実行。</div><div class="bar"><button id="atlasSave">EXPORT ATLAS</button><button id="atlasLoad">IMPORT ATLAS</button><input id="atlasFile" type="file" accept=".json" hidden><button id="atlasClear">CLEAR ATLAS</button></div><label for="adaptive16">Adaptive director</label><select id="adaptive16"><option value="1">ON</option><option value="0">OFF</option></select><div id="timbre16" role="status"></div><div id="temporalStatus" role="status"></div><button id="temporalExport">EXPORT TEMPORAL METRICS</button><div id="atlasStatus" role="status"></div><div id="atlasGrid" class="controls"></div><div id="evolutionResults" class="controls" style="background:none;padding:0;border:0;margin-top:10px"></div><small>評価は画像統計・変化・選好の代理指標。</small></section><section id="intel" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><small>VISUAL / AUDIO INTELLIGENCE</small><div class="controls"><label>自己評価<select id="assess"><option value="1">ON / 構成補助</option><option value="0">OFF</option></select></label><label>物理相互作用 <output></output><input id="coupling" type="range" min="0" max="100" value="65"></label><label>拍による場面遷移<select id="beatlock"><option value="1">ON / 推定拍</option><option value="0">OFF</option></select></label></div><div id="intelmeter" style="font:12px monospace;line-height:1.8;color:#c7d6cb">分析中</div><small>数値は映像の構成指標であり、脳活動や美的価値の測定ではありません。</small></section><section id="dna" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">VISUAL DNA / PERSONAL INSTRUMENT</h2><div class="controls"><label>WORLD SEED<input id="worldseed" type="number" min="1" max="4294967295" value="773" style="width:100%;padding:8px;background:#202722;color:#eee;border:1px solid #424c46"></label><label>作家性 / SIGNATURE <output></output><input id="signature" type="range" min="0" max="100" value="65"></label></div><div class="bar"><button id="applyseed">REBUILD WORLD</button><button id="rejectscene">− PASS</button><button id="savedna">EXPORT DNA</button><button id="loaddna">IMPORT DNA</button><input id="dnafile" type="file" accept="application/json,.json" hidden><button id="cleardna">CLEAR TASTE</button></div><p id="dnainfo" aria-live="polite">初期世界を指定し、FAVORITE / PASSで作家の選好を蓄積。DNAはローカル保存・JSON移行可能。</p><small>DNAは生成条件と選好。ライブ演奏や物理状態の完全なスナップショットではありません。</small></section><section id="worldlab" style="margin:14px 0;padding:14px;border:1px solid #39463e;background:#151b18"><h2 style="font:500 13px system-ui;letter-spacing:.18em">WORLD INSTRUMENT / 世界の継承と再演</h2><div class="controls"><label>世界間継承 <output></output><input id="inherit" type="range" min="0" max="100" value="50"></label><label>再演収録上限<select id="takeLimit"><option value="10">10秒</option><option value="30" selected>30秒</option><option value="60">60秒</option></select></label></div><div class="bar"><button id="worldsave">SAVE WORLD</button><button id="worldload">LOAD WORLD</button><input id="worldfile" type="file" accept=".json" hidden><button id="worldfreeze">FREEZE WORLD</button><button id="transplant">TRANSFER NOW</button></div><div class="bar"><button id="takeRecord">CAPTURE TAKE</button><button id="takeStop" disabled>STOP TAKE</button><button id="takePlay" disabled>REPLAY TAKE</button><button id="takeSave" disabled>EXPORT TAKE</button><button id="takeLoad">IMPORT TAKE</button><input id="takefile" type="file" accept=".json" hidden></div><p id="worldstatus" aria-live="polite">世界状態を保存・復元。TAKEは描画時刻と音響特徴、操作結果を収録（音声本体は含まない）。</p><h2 style="font:500 13px system-ui;letter-spacing:.18em">PERFORMANCE I/O</h2><div class="bar"><button id="midiConnect">MIDI CONNECT</button><button id="oscConnect">OSC BRIDGE</button><button id="ioOff">DISCONNECT</button></div><p id="iostatus">MIDI CC 1–8: morph / pace / detail / intensity / coupling / scope / novelty / inheritance。OSCは同梱ローカルブリッジから接続。</p></section><p id="history"></p><details><summary>仕様 / 操作</summary>DEMOは無音の疑似入力。MICはマイク権限を許可。AUDIO FILEはローカル音源を再生・解析。DIRECTOR OFFでA/B/MORPH手動操作。HOLDは自動での構図・配色・割り当て変更を止め、音への反応を保ちます。FAVORITEは現在のエンジンへのセッション内選択重みを増加。GPUはWebGL2と浮動小数点描画に対応する環境が必要。非対応の場合はCPU近似プレビュー（低解像度の反応拡散・顔料輸送を実行。3D質感は近似）に切り替わる。点滅を意図的に生成しないが光刺激に敏感な方は強度を下げて使用。</details></main><script>
 'use strict';const PI=Math.PI;const $=id=>document.getElementById(id),c=$('gl'),s=$('scope'),ctx=s.getContext('2d');const g=c.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});const names=['VOID / 星間','CYMATICS / 音響節線','QUASICRYSTAL / 準周期','MORPHOGENESIS / 反応拡散','PIGMENT / 顔料輸送','HYPERBOLIC / 双曲','OCEAN / 波動','JULIA / 複素写像','MANDALA / 対称性','DUNES / 砂紋','CELLULAR / 細胞','INTERFERENCE / 干渉','LIQUID METAL / 液体金属','OPTICAL GLASS / 透明体','PHYLLOTAXIS / 葉序','EMERGENCE / 相互作用','WAVE ECOLOGY / 波動生態','HOPF MAP / 四次元投影','PHASE VORTEX / 位相特異点','ECOLOGY / 競合と再生','TESSERACT / 四次元超立方体','TORUS KNOT / 結び目','LIVING MEMBRANE / 生体膜','FIELD LINES / 磁力線','CAUSTICS / 水底の光','AURORA / オーロラ','DIATOM / 珪藻'];for(const id of ['a','b','motif'])names.forEach((x,i)=>$(id).add(new Option(x,i)));$('b').value=2;$('motif').value=1;
 const gpuReport21={webgl2:!!g,floatColor:false,framebuffer:null,shader:null,reason:null};
 function probe21(){if(!g){gpuReport21.reason='WebGL2 unavailable';return false;}let tex,fb;try{gpuReport21.floatColor=!!g.getExtension('EXT_color_buffer_float');if(!gpuReport21.floatColor)throw Error('EXT_color_buffer_float unavailable');tex=g.createTexture();fb=g.createFramebuffer();g.bindTexture(g.TEXTURE_2D,tex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,2,2,0,g.RGBA,g.FLOAT,null);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);gpuReport21.framebuffer=g.checkFramebufferStatus(g.FRAMEBUFFER);if(gpuReport21.framebuffer!==g.FRAMEBUFFER_COMPLETE)throw Error('Float framebuffer incomplete');return true;}catch(e){gpuReport21.reason=String(e);return false;}finally{g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindTexture(g.TEXTURE_2D,null);if(fb)g.deleteFramebuffer(fb);if(tex)g.deleteTexture(tex);}}
@@ -376,22 +378,38 @@ vec4 at(vec2 p){return texture(prev,fract(p));}
 void main(){vec2 uv=gl_FragCoord.xy/256.,e=vec2(1./256.,0);vec4 q=at(uv);vec2 lap=-q.rg+.2*(at(uv+e.xy).rg+at(uv-e.xy).rg+at(uv+e.yx).rg+at(uv-e.yx).rg)+.05*(at(uv+e.xx).rg+at(uv-e.xx).rg+at(uv+vec2(e.x,-e.x)).rg+at(uv+vec2(-e.x,e.x)).rg);float f=.031+.007*(.5+.5*sin(t*.043))+.008*coupling*q.b,k=.058+.004*mid+.003*coupling*q.a;f+=reactiveField.x+ecology*(.010*q.a-.006*q.g);k+=ecology*.014*q.b;float r=q.r*q.g*q.g;vec2 ab=clamp(q.rg+vec2(lap.x-r+f*(1.-q.r),.5*lap.y+r-(f+k)*q.g),0.,1.);vec2 p=uv*6.283;vec2 vel=vec2(sin(p.y*2.+t*.13)+.6*cos(p.y*3.-t*.11),cos(p.x*2.-t*.09)+.6*sin(p.x*3.+t*.15));vec2 grad=vec2(at(uv+e.xy).g-at(uv-e.xy).g,at(uv+e.yx).g-at(uv-e.yx).g);vel+=coupling*vec2(-grad.y,grad.x)*18.;vec2 mg=vec2(at(uv+e.xy).a-at(uv-e.xy).a,at(uv+e.yx).a-at(uv-e.yx).a);vel=vel*(1.-ecology*.65*q.g)-ecology*mg*22.;vec2 X=uv*2.*PI;vel+=coupling*.65*vec2(sin(X.x+t*.17)*cos(X.y-t*.11)+.5*sin(2.*X.x-t*.07)*cos(2.*X.y+t*.13),-cos(X.x+t*.17)*sin(X.y-t*.11)-.5*cos(2.*X.x-t*.07)*sin(2.*X.y+t*.13));vec2 sx=sonicAxis(sonicX0,sonicX1,uv.x),sy=sonicAxis(sonicY0,sonicY1,uv.y);vel+=sonicForce*vec2(sy.y,-sx.y)*5.;vel*=1.+reactiveField.y;float dep=sonicForce*pow(clamp((abs(sx.x+sy.x)-.12)*1.7,0.,1.),2.);ab=mix(ab,at(uv-vel*.0018).rg,.17*coupling);vec2 src=vec2(.5)+.28*vec2(cos(t*.21+seed),sin(t*.17+seed));float d=exp(-dot(uv-src,uv-src)*900.);float ink=at(uv-vel*.0018).b*.998;ink=mix(ink,max(ink,d*(.4+.6*low)),.18);ab.y=max(ab.y,d*(.29+.36*inject));ab.x=mix(ab.x,min(ab.x,.48),d*.16);ink=mix(ink,max(ink,q.g*.7),.014*coupling);float memory=mix(q.a,q.g,.006+reactiveField.z);frag=vec4(ab.x,clamp(ab.y+dep*.0025*(1.-ab.y),0.,1.),clamp(ink+dep*.012*(1.-ink),0.,1.),memory);}`;
 const fs=`#version 300 es
 ${common}
-uniform vec2 res;uniform sampler2D state;uniform float t,m,seed,detail,low,mid,high,intensity,palA,palB,arc,zoom,twist;uniform int a,b;uniform vec3 cameraPose;uniform float materialDepth,optics,hdrOut;uniform vec2 audioWarp,volumeBend;
+uniform vec2 res;uniform sampler2D state;uniform float t,m,seed,detail,low,mid,high,intensity,palA,palB,arc,zoom,twist;uniform int a,b;uniform vec3 cameraPose;uniform float materialDepth,optics,hdrOut;uniform vec2 audioWarp,volumeBend;uniform vec3 contour;uniform float seedSpacing,materialScale;
 // Sub / bass / low mids / mids, upper mids / presence / brilliance / brightness,
 // then sustained pressure / attack / spring displacement / residual motion.
 uniform vec4 avMass,avFine,avDrive;
 uniform float avPhase;
+uniform vec4 avWave; // pressure now and 140 / 320 / 560 ms ago
+uniform vec3 avTime; // sustained body, release, spectral change
+float depthAt(float z){
+ float f=clamp(z,0.,1.)*3.;
+ vec2 pair=f<1.?avWave.xy:(f<2.?avWave.yz:avWave.zw);
+ return mix(pair.x,pair.y,smoothstep(0.,1.,f<1.?f:(f<2.?f-1.:f-2.)));
+}
 uniform vec3 pool;uniform vec4 lshape;uniform float emerge,melt,lamt,lang,clar;out vec4 frag;
 vec3 palette(float v,float p){vec3 x;if(p<.5)x=vec3(.22,.54,.58)+vec3(.22,.45,.42)*cos(6.283*(v+vec3(.12,.21,.37)));else if(p<1.5)x=vec3(.57,.32,.18)+vec3(.42,.3,.16)*cos(6.283*(v+vec3(.02,.15,.32)));else if(p<2.5)x=.48+.48*cos(6.283*(v+vec3(.05,.36,.64)));else if(p<3.5)x=vec3(.85,.82,.74)*(.55+.45*cos(6.283*v));else x=vec3(.25,.27,.57)+vec3(.24,.26,.43)*cos(6.283*(v+vec3(.1,.35,.68)));return clamp(x,0.,1.);}
 vec2 fold(vec2 p){float rr=length(p);if(rr>.97)p*=.97/rr;for(int i=0;i<8;i++){p.y=abs(p.y);float angle=PI/7.;vec2 n=vec2(-sin(angle),cos(angle));p-=2.*max(0.,dot(p,n))*n;vec2 center=vec2(1.3,0);float r2=.69;vec2 q=p-center;if(dot(q,q)<r2)p=center+q*r2/max(dot(q,q),.001);}return p;}
-vec3 project4(int i){vec4 v=vec4(float(i%2),float((i/2)%2),float((i/4)%2),float((i/8)%2))*2.-1.;v.xw=rot(t*.19+seed*.1)*v.xw;v.yz=rot(t*.13+low*.3)*v.yz;v.zw=rot(t*.08)*v.zw;vec3 q=v.xyz/(3.4-v.w*(1.+.24*avDrive.x+.15*avDrive.z));q.xz=rot(t*.09)*q.xz;return q;}
-vec3 knot(float q){float r=.53+(.23+.075*avMass.y)*cos(3.*q+.45*avDrive.w);vec3 v=vec3(r*cos(2.*q),r*sin(2.*q),(.23+.09*avMass.w)*sin(3.*q));v.yz=rot(t*.12)*v.yz;v.xz=rot(t*.08+low*.2)*v.xz;return v*.79;}
+vec3 project4(int i){vec4 v=vec4(float(i%2),float((i/2)%2),float((i/4)%2),float((i/8)%2))*2.-1.;v.xw=rot(t*.19+seed*.1)*v.xw;v.yz=rot(t*.13+low*.3)*v.yz;v.zw=rot(t*.08)*v.zw;vec3 q=v.xyz/(3.4-v.w*(1.+.24*avDrive.x+.15*avDrive.z));q.xz=rot(t*.09)*q.xz;q.z*=1.+.34*avTime.x+.16*(avWave.x-avWave.z);return q;}
+vec3 knot(float q){float r=.53+(.23+.075*avMass.y)*cos(3.*q+.45*avDrive.w);vec3 v=vec3(r*cos(2.*q),r*sin(2.*q),(.23+.09*avMass.w+.14*avTime.x+.06*avWave.z)*sin(3.*q));v.yz=rot(t*.12)*v.yz;v.xz=rot(t*.08+low*.2)*v.xz;return v*.79;}
 vec2 proj3(vec3 v){return v.xy/(1.2-v.z*.45);}
 float segDist(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/max(dot(d,d),.00001),0.,1.));}
 float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 float sdf(vec3 p,int mode){p.xz=rot(t*.11)*p.xz;p.xy=rot(t*.07)*p.xy;float f=length(p)-.56;
-if(mode==12){f=length(p)-.36;for(int j=0;j<5;j++){float k=float(j)*1.2566;vec3 q=vec3(.54*cos(k+t*.21),.49*sin(k+t*.21),.20*sin(k*2.+t*.35));f=sm(f,length(p-q)-(.20+.08*low+.07*avDrive.x+.045*avDrive.z),.23);}return f+.025*sin(p.x*12.+t)*sin(p.y*12.)*sin(p.z*12.);}
-if(mode==13){vec2 q=vec2(length(p.xz)-.52+.045*avMass.w,p.y);return sm(length(q)-.22-.035*avDrive.w,length(p-vec3(.15,.24,0.))-.32,.13);}
+if(mode==12){f=length(p)-.36-.06*avTime.x;for(int j=0;j<5;j++){float k=float(j)*1.2566;vec3 q=vec3(.54*cos(k+t*.21),.49*sin(k+t*.21),.20*sin(k*2.+t*.35));float layer=.5-2.25*q.z;
+ float impulse=depthAt(layer);
+ q.z+=.18*impulse-.10*avTime.y+.08*avTime.x*cos(2.*k);
+ f=sm(f,length(p-q)-(.20+.064*impulse+.08*low+.07*avDrive.x+.045*avDrive.z),.23);}return f+.025*sin(p.x*12.+t)*sin(p.y*12.)*sin(p.z*12.);}
+if(mode==13){
+ // Bend the torus in depth. A delayed front lifts the back of the glass.
+ float wave=depthAt(.5-.68*p.z);
+ float saddle=(p.x*p.x-p.z*p.z)*(.33*avTime.x+.21*wave);
+ vec2 q=vec2(length(p.xz)-.52+.045*avMass.w,p.y-saddle);
+ return sm(length(q)-.22-.035*avDrive.w-.042*wave,
+  length(p-vec3(.15,.24+.13*avTime.x,.20*(avWave.x-avWave.z)))-.32,.13);}
 float r=length(p);return r-.62-.065*cos(10.*p.x)*cos(10.*p.y)*cos(10.*p.z)-.035*low;}
 vec3 environment(vec3 d,float pa){float e=pow(max(0.,dot(d,normalize(vec3(-.6,.8,.4)))),18.);float e2=pow(max(0.,dot(d,normalize(vec3(.8,-.3,-.2)))),8.);return vec3(.018,.023,.031)+palette(.28+d.y*.16,pa)*(.2+.75*e2)+vec3(1.,.93,.8)*e+vec3(.20,.34,.6)*exp(-abs(d.y+.25)*25.);}
 vec3 material(vec2 p,int mode,float pa){vec3 ro=vec3(0.,0.,2.9),rd=normalize(vec3(p*.82,-1.8));ro.xz=rot(cameraPose.z)*ro.xz;rd.xz=rot(cameraPose.z)*rd.xz;float dist=0.;bool hit=false;vec3 pos;for(int i=0;i<78;i++){pos=ro+rd*dist;float h=sdf(pos,mode);if(h<.0018){hit=true;break;}dist+=max(.001,h*.65);if(dist>5.)break;}if(!hit)return environment(rd,pa)*.20;vec2 e=vec2(.002,0);vec3 n=normalize(vec3(sdf(pos+e.xyy,mode)-sdf(pos-e.xyy,mode),sdf(pos+e.yxy,mode)-sdf(pos-e.yxy,mode),sdf(pos+e.yyx,mode)-sdf(pos-e.yyx,mode)));float nv=clamp(dot(n,-rd),0.,1.);float fres=.04+.96*pow(1.-nv,5.);vec3 reflected=environment(reflect(rd,n),pa);vec3 light=normalize(vec3(-.6,.8,.5));float grain=fb(pos.xy*14.+pos.z*3.);vec3 fine=vec3(sin(pos.y*99.+grain*7.),sin(pos.z*83.+grain*7.),sin(pos.x*91.+grain*7.));n=normalize(n+fine*.018*materialDepth);float diff=max(0.,dot(n,light));vec3 col;
@@ -399,13 +417,35 @@ if(mode==12){col=reflected*(.6+.55*fres)+palette(.16+pos.y*.1,pa)*diff*.13;}
 else if(mode==13){vec3 refr=vec3(environment(refract(rd,n,1./(1.49+.06*avFine.w)),pa).r,environment(refract(rd,n,1./(1.51+.07*avFine.w)),pa).g,environment(refract(rd,n,1./(1.54+.08*avFine.w)),pa).b);col=mix(refr*vec3(.65,.88,.95),reflected,fres)+vec3(.12,.16,.18)*pow(1.-nv,3.);}
 else{float thickness=1.4+.55*sin(pos.x*7.+pos.y*4.+t*.22)+.18*mid;vec3 film=.52+.48*cos(6.283*(thickness*nv*vec3(1.11,1.34,1.63)+vec3(.0,.13,.28)));col=film*(.18+.72*diff)+reflected*(.16+.45*fres);}
 // Layered clear coat, approximate absorption, and subsurface rim.
-float path=2.*max(.04,nv);vec3 absorption=exp(-path*vec3(.95,.28,.12));vec3 coat=environment(reflect(rd,n),pa);if(mode==13)col=mix(col,col*absorption+coat*fres*.35,optics*.8);float rough=clamp(.09+.34*grain*materialDepth,.06,.6);vec3 halfv=normalize(light-rd);float gloss=pow(max(0.,dot(n,halfv)),mix(100.,12.,rough));float rim=pow(1.-nv,2.5);float micro=sin(pos.x*135.+sin(pos.y*87.))*sin(pos.z*94.);col+=materialDepth*(gloss*vec3(.8,.72,.60)*.6+rim*palette(grain*.3+.3,pa)*.15+micro*.015);col*=1.-materialDepth*.18*smoothstep(.45,.8,grain);float broad=pow(max(0.,dot(n,halfv)),8.);float narrow=pow(max(0.,dot(n,halfv)),140.);col=col*(1.-optics*.16)+optics*(.15*broad*palette(.2+grain*.2,pa)+.32*narrow*vec3(1.,.96,.87)+.10*rim*absorption);return max(col,0.);}
+float path=2.*max(.04,nv)*(1.+.72*avTime.x+.36*avWave.z);
+ float etch=sin((pos.y+pos.z*.5)*37.+avPhase);
+ col+=vec3(.19,.38,.52)*pow(1.-nv,1.8)*(.72*avTime.y+avTime.z*(.6+.4*etch));vec3 absorption=exp(-path*vec3(.95,.28,.12));vec3 coat=environment(reflect(rd,n),pa);if(mode==13)col=mix(col,col*absorption+coat*fres*.35,optics*.8);float rough=clamp(.09+.34*grain*materialDepth,.06,.6);vec3 halfv=normalize(light-rd);float gloss=pow(max(0.,dot(n,halfv)),mix(100.,12.,rough));float rim=pow(1.-nv,2.5);float micro=sin(pos.x*135.+sin(pos.y*87.))*sin(pos.z*94.);col+=materialDepth*(gloss*vec3(.8,.72,.60)*.6+rim*palette(grain*.3+.3,pa)*.15+micro*.015);col*=1.-materialDepth*.18*smoothstep(.45,.8,grain);float broad=pow(max(0.,dot(n,halfv)),8.);float narrow=pow(max(0.,dot(n,halfv)),140.);col=col*(1.-optics*.16)+optics*(.15*broad*palette(.2+grain*.2,pa)+.32*narrow*vec3(1.,.96,.87)+.10*rim*absorption);return max(col,0.);}
 vec3 science(vec2 p,int mode,float pa){float r=length(p);
 if(mode==14){// 葉序（ひまわり・松かさ）：Vogel のモデル n 番目の種は 半径 c√n、角度 n×137.508°（黄金角）
- float c=(.075-.02*detail)*(1.+.06*avDrive.w),ga=2.39996323;vec2 q=rot(t*.025)*p*1.2*(1.-.06*low);float n0=dot(q,q)/(c*c),best=9.,bn=0.;
- for(int j=-60;j<=60;j++){float n=floor(n0)+float(j);if(n<1.)continue;float th=n*ga+.012*sqrt(n)*avMass.w;vec2 s=c*sqrt(n)*vec2(cos(th),sin(th));float d=length(q-s);if(d<best){best=d;bn=n;}}
- float sz=c*.5*(.9+.25*mid+.18*avDrive.y),disc=smoothstep(sz,sz*.45,best),rim=exp(-abs(best-sz*.85)*120.);
- return palette(fract(bn/34.)*.22+bn*.0004+t*.008,pa)*(.04+1.1*disc+.35*rim);}
+ // Select the nearest seed on a stable lattice, then shape it about its own centre.
+ float c=seedSpacing,ga=2.39996323;vec2 q=rot(t*.025)*p*1.2;
+ float n0=dot(q,q)/(c*c),best=9.,bn=0.;vec2 delta=vec2(0.);
+ for(int j=-60;j<=60;j++){float n=floor(n0)+float(j);if(n<1.)continue;
+  float th=n*ga;vec2 v=q-c*sqrt(n)*vec2(cos(th),sin(th));float d=dot(v,v);
+  if(d<best){best=d;bn=n;delta=v;}}
+ vec2 local=rot(bn*ga)*delta/c;
+ float g2=dot(local,local)+.001;
+ float axis=(local.x*local.x-local.y*local.y)/g2,diag=2.*local.x*local.y/g2;
+ float edge=1.-.86*contour.y*axis-.78*contour.z*diag-.13*avFine.w*(axis*axis-diag*diag);
+ float dist=sqrt(best)*edge;
+ float layer=clamp(sqrt(bn)*c*.75,0.,1.);
+ float pulse=depthAt(layer),wake=depthAt(layer+.3);
+ float sizeGain=1.+.36*pulse-.13*wake-.10*avTime.y;
+ float sz=c*sizeGain*(.39+.055*mid+.025*detail+.70*contour.x+.035*avDrive.w);
+ float disc=1.-smoothstep(sz*.45,sz,dist),rim=exp(-abs(dist-sz*.85)*120.);
+ // A seed has a convex cap. Its rear rim stays visible after the note lifts.
+ vec2 cap=local*(c/max(sz,.001));
+ vec3 norm=normalize(vec3(cap,sqrt(max(.015,1.-dot(cap,cap)))));
+ float shine=pow(max(0.,dot(norm,vec3(-.36,.46,.81))),14.);
+ float body=clamp(pulse+.85*avTime.x,0.,1.);
+ vec3 pigment=palette(fract(bn/34.)*.22+bn*.0004+t*.008,pa);
+ vec3 shell=pigment*(.04+disc*(1.1+body*(.50*norm.z-.34))+.35*rim);
+ return shell+disc*shine*body*vec3(.72,.88,1.)+rim*(.26*wake+.36*avTime.z+.20*avTime.y)*pigment.bgr;}
 if(mode==23){// 磁力線：動く 4 つの電荷。力線＝Σq·atan2 の等値線、等電位線＝Σq·log r の等値線（線幅は勾配で割って画面上で一定に）
  float psi=0.,phi=0.,near=9.;vec2 gpsi=vec2(0.),gphi=vec2(0.);
  for(int i=0;i<4;i++){float fi=float(i);vec2 ci=vec2(.85*sin(t*.06*(1.+fi*.31)+fi*1.7+seed),.55*sin(t*.045*(1.+fi*.23)+fi*2.9));ci+=vec2(avMass.z*.10,avDrive.y*.12)*cos(fi*2.1+avPhase);float qi=i==1?-1.:1.;
@@ -439,9 +479,9 @@ float lightField(vec2 sp){float r=length(sp),k=.7+pool.z*14.;
  float sc=0.;for(int i=0;i<4;i++){float fi=float(i);vec2 o=vec2(.95*sin(t*.071*(1.+fi*.37)+fi*2.1),.6*sin(t*.093*(1.+fi*.29)+fi*1.3))-pool.xy;vec2 d=sp-o;sc+=exp(-dot(d,d)*k*3.);}sc=min(sc,1.);
  float sh=lshape.x*cir+lshape.y*ring+lshape.z*band+lshape.w*sc+max(0.,1.-dot(lshape,vec4(1.)));
  return mix(1.,.06+.94*sh,lamt);}
-vec3 render(vec2 p,int mode,float pa){float r=length(p),ang=atan(p.y,p.x),v=0.,l=0.;float k=4.+floor(detail*7.);vec2 q=p;vec3 col;if(mode==12||mode==13)return material(p,mode,pa);if(mode==14||mode>=23)return science(p,mode,pa);
+vec3 render(vec2 p,int mode,float pa){float r=length(p),ang=atan(p.y,p.x),v=0.,l=0.;float k=4.+floor(detail*7.);vec2 q=p;vec3 col;if(mode==12||mode==13)return material(p*materialScale,mode,pa);if(mode==14||mode>=23)return science(p,mode,pa);
 if(mode==20||mode==21){float e=0.,glow=0.;vec3 color=vec3(0.);if(mode==20){for(int j=0;j<16;j++){for(int k=0;k<4;k++){int mask=1<<k;if((j&mask)!=0)continue;vec3 A=project4(j),B=project4(j+mask);float d=segDist(p,proj3(A),proj3(B));float l=exp(-d*d*18000.)+exp(-d*55.)*.24;glow=max(glow,l);color+=palette(float(k)*.19+(A.z+B.z)*.17,pa)*l;}}}else{for(int j=0;j<48;j++){float q=float(j)*2.*PI/48.;vec3 A=knot(q),B=knot(q+2.*PI/48.);float d=segDist(p,proj3(A),proj3(B));float l=exp(-d*d*(6500.-1800.*avDrive.y))+exp(-d*45.)*.25;glow=max(glow,l);color+=palette(q/(2.*PI)+A.z*.22,pa)*l;}}return color*.75+vec3(.16)*glow;}
-if(mode==22){vec2 uv=fract(p*.32+.5),e=vec2(1./256.,0.);vec4 q=texture(state,uv);float dx=texture(state,uv+e.xy).g-texture(state,uv-e.xy).g,dy=texture(state,uv+e.yx).g-texture(state,uv-e.yx).g;vec3 normal=normalize(vec3(-dx*12.,-dy*12.,1.));float lit=max(0.,dot(normal,normalize(vec3(-.5,.7,1.))));float ridge=exp(-abs(q.g-.18+.04*avDrive.z)*28.);float film=1.2+q.g*(4.+avFine.w)+q.a*2.;vec3 ir=.5+.5*cos(6.283*(film*normal.z*vec3(1.,1.23,1.52)+vec3(.02,.18,.31)));return mix(palette(q.b+q.a,pa),ir,materialDepth)*(.06+lit*.8)*(ridge*.7+q.g*1.5+q.b*.4)+pow(lit,22.)*ridge*.17;}
+if(mode==22){vec2 uv=fract(p*.32+.5),e=vec2(1./256.,0.);vec4 q=texture(state,uv);float dx=texture(state,uv+e.xy).g-texture(state,uv-e.xy).g,dy=texture(state,uv+e.yx).g-texture(state,uv-e.yx).g;vec3 normal=normalize(vec3(-dx*12.,-dy*12.,1.-.48*avTime.x));float lit=max(0.,dot(normal,normalize(vec3(-.5,.7,1.))));float ridge=exp(-abs(q.g-.18+.04*avDrive.z+.026*(avWave.z-avWave.x))*28.);float film=1.2+q.g*(4.+avFine.w)+q.a*2.+.32*avTime.y;vec3 ir=.5+.5*cos(6.283*(film*normal.z*vec3(1.,1.23,1.52)+vec3(.02,.18,.31)));return mix(palette(q.b+q.a,pa),ir,materialDepth)*(.06+lit*.8)*(ridge*.7+q.g*1.5+q.b*.4)+pow(lit,22.)*ridge*.17;}
 if(mode==17){vec3 X=vec3(p*1.65,.7*sin(t*.15)+low*.25+.4*avMass.z-.25*avFine.w);float den=1.+dot(X,X);vec4 z=vec4(2.*X,dot(X,X)-1.)/den;vec3 h=vec3(2.*(z.x*z.z+z.y*z.w),2.*(z.y*z.z-z.x*z.w),z.x*z.x+z.y*z.y-z.z*z.z-z.w*z.w);float az=atan(h.y,h.x);return palette(az/6.283+h.z*.22,pa)*(.09+.68*exp(-abs(sin(az*5.+h.z*5.))*14.)+.34*exp(-abs(sin(h.z*(13.+detail*14.)))*12.));} if(mode==18){vec2 z=vec2(0.);for(int j=0;j<5;j++){float th=6.283*float(j)/5.;float phi=dot(p,vec2(cos(th),sin(th)))*(10.+detail*13.)+sin(t*.21+float(j)*1.7+avDrive.w)*(1.+low+avDrive.x);z+=vec2(cos(phi),sin(phi));}float amp=length(z)/5.;float ph=atan(z.y,z.x);return palette(ph/6.283+amp*.22,pa)*(.05+.4*amp+.35*exp(-abs(sin(ph*4.))*12.)*amp)+vec3(.85,.9,1.)*exp(-amp*28.)*.8;} if(mode==19){vec4 st=texture(state,fract(p*.32+.5));float B=st.g,I=st.b,M=st.a;float relief=clamp(.08+1.5*B+.65*I+.8*exp(-abs(B-.19)*32.)+.23*exp(-abs(M-.10-.05*avDrive.w)*25.),0.,1.5);return mix(palette(.15+M*.9,pa),palette(.48+B*.8,pa),smoothstep(.04,.32,B))*relief;} if(mode==15||mode==16){vec2 uv=fract(p*.32+.5);vec4 st=texture(state,uv);float wave=sin(length(p-vec2(.35,0.))*(22.+low*9.+2.*avFine.x)-t*.6-2.*avDrive.y)+sin(length(p+vec2(.35,0.))*(25.-2.*avMass.y)+t*.41);float v=st.g+(.32+.16*avDrive.w)*st.b;float ridge=exp(-abs(v-.23)*24.);float fossil=exp(-abs(st.a-.14)*25.);float membrane=clamp(ridge*.8+fossil*.35,0.,1.);float waveedge=exp(-abs(wave+st.g*4.)*7.);if(mode==15)return palette(v*1.3+st.a*.8+wave*.045,pa)*(.035+membrane*.75+st.b*.45+waveedge*st.g*.5);return palette(.22+wave*.13+st.a,pa)*(.045+waveedge*(.12+st.b*.6)+membrane*.35);}
 
 if(mode==0){float stars=0.;for(int i=0;i<3;i++){vec2 z=q*(13.+float(i)*12.)+float(i)*vec2(.65*avMass.z,.45*avDrive.w);vec2 f=fract(z)-.5;float h=hash(floor(z));stars+=exp(-length(f)*(40.-9.*avFine.z))*pow(h,7.)*(.5+.5*sin(t*.3+h*20.));q=rot(.37)*q+.05;}return palette(.2+r*.15,pa)*(stars*2.5+.06*fb(p*3.));}
@@ -458,22 +498,39 @@ if(mode==4){vec4 st=texture(state,fract(p*.36+.5));v=st.b;float lines=exp(-abs(s
 if(mode==5){q=fold(p*(.70-.05*avMass.z));v=length(q-vec2(.42+.07*avDrive.w,.13+.05*avMass.w));float e=exp(-abs(v-.16)*65.);return palette(q.x*.65+q.y*.4,pa)*(e*.8+.13+.3*exp(-abs(q.y)*30.))*(1.-smoothstep(1.05,1.45,r));}
 if(mode==6){
  float swell=(2.+3.*avMass.y+2.*avMass.z)*sin(p.x*(4.+avMass.w)-t*.2-.95*(avDrive.x+avDrive.w)*sin(avPhase));
- v=sin(p.y*(21.-3.*avMass.x-2.*avMass.y)+p.x*3.+t*.45+swell)+.5*sin(p.y*13.-p.x*6.-t*.3)+.52*avFine.w*sin(p.y*33.-p.x*8.+avPhase);l=pow(.5+.5*sin(v*2.),8.);return palette(.25+v*.15,pa)*(.08+l*.55);}
+ v=sin(p.y*(21.-3.*avMass.x-2.*avMass.y)+p.x*3.+t*.45+swell)+.5*sin(p.y*13.-p.x*6.-t*.3)+.52*avFine.w*sin(p.y*33.-p.x*8.+avPhase);l=pow(.5+.5*sin(v*2.),8.);// The submerged crests lag behind the surface and disappear behind bright ridges.
+ float wake=avWave.z-avWave.w;
+ float under=p.y*13.-p.x*5.+t*.19+1.4*sin(p.x*3.+wake*2.)+avWave.w*2.2;
+ float foam=exp(-abs(sin(under))*(10.+9.*avTime.z));
+ float bed=(.46*avTime.x+.33*avWave.w+.26*avTime.y)*foam*(1.-l);
+ return palette(.25+v*.15,pa)*(.08+l*.55)+palette(.35+.1*sin(under),pa)*bed;}
 if(mode==7){q*=1.35;vec2 cc=vec2(-.745+.048*sin(t*.11+seed)+.025*avDrive.w,.17+.09*cos(t*.09)+.036*avMass.w-.027*avMass.y);float it=0.,trap=9.;for(int i=0;i<62;i++){q=vec2(q.x*q.x-q.y*q.y,2.*q.x*q.y)+cc;trap=min(trap,abs(length(q)-.7));if(dot(q,q)>16.)break;it+=1.;}return palette(it*.04+trap*.4,pa)*(.08+.82*exp(-trap*9.));}
 if(mode==8){float n=6.+floor(detail*7.)*2.;v=sin(r*(24.-3.*avDrive.x)+(3.+2.*avMass.w)*cos(ang*n+t*.2))+cos(ang*n*2.-r*(11.+3.*avFine.w))+avFine.w*sin(ang*n*3.);l=exp(-abs(v)*12.);return palette(r*.28+v*.15,pa)*(.09+.7*l)*(1.-smoothstep(.08,1.6,r));}
 if(mode==9){v=sin(p.y*(33.-2.*avMass.y)+8.*fb(p*3.+t*.035-.12*avDrive.w)+(2.+1.7*avMass.w)*sin(p.x*3.)+2.*avDrive.y*cos(p.x*6.-avPhase));l=pow(.5+.5*v,5.);return palette(.28+fb(p*2.)*.3,pa)*(.1+.7*l);}
 if(mode==10){q=p*(4.+detail*7.)*vec2(1.-.07*avDrive.y,1.+.07*avDrive.y);vec2 i=floor(q),f=fract(q);float d1=9.,d2=9.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 o=vec2(float(x),float(y));vec2 h=vec2(hash(i+o),hash(i+o+29.));vec2 d=o+.5+(.35+.075*avDrive.z)*sin(h*6.283+t*.2+1.2*avDrive.x+.55*avDrive.y)-f;float ds=dot(d,d);if(ds<d1){d2=d1;d1=ds;}else d2=min(d2,ds);}l=exp(-abs(d2-d1)*(22.-6.*avMass.x));return palette(d1*.65+fb(p*3.)*.25,pa)*(.05+.6*l+.25*exp(-d1*9.));}
 v=sin(length(p-vec2(.4+.1*avMass.z,.1))*(24.+k-2.*avMass.y)-t-3.*avDrive.y)+sin(length(p+vec2(.4,.1))*(24.+k+2.*avFine.x)+t*.7+1.5*avDrive.w);return palette(v*.15+r*.3,pa)*(.1+.7*exp(-abs(v)*9.));}
-vec3 relief(vec2 p,int mode,vec3 color){if(!(mode==3||mode==4||mode==15||mode==16||mode==19))return color;vec2 uv=fract(p*.32+.5),e=vec2(1./256.,0.);vec4 q=texture(state,uv);float dx=texture(state,uv+e.xy).g-texture(state,uv-e.xy).g,dy=texture(state,uv+e.yx).g-texture(state,uv-e.yx).g;vec3 n=normalize(vec3(-dx*17.,-dy*17.,1.));float lit=max(0.,dot(n,normalize(vec3(-.5,.7,1.))));float ridge=exp(-abs(q.g-.18)*21.);return mix(color,color*(.14+lit*.72)+ridge*pow(lit,26.)*.25+pow(1.-n.z,2.)*vec3(.24,.35,.48)+q.b*.16,optics);}
+vec3 relief(vec2 p,int mode,vec3 color){if(!(mode==3||mode==4||mode==15||mode==16||mode==19))return color;vec2 uv=fract(p*.32+.5),e=vec2(1./256.,0.);vec4 q=texture(state,uv);float dx=texture(state,uv+e.xy).g-texture(state,uv-e.xy).g,dy=texture(state,uv+e.yx).g-texture(state,uv-e.yx).g;vec3 n=normalize(vec3(-dx*17.,-dy*17.,1.-.42*avTime.x));float lit=max(0.,dot(n,normalize(vec3(-.5,.7,1.))));float ridge=exp(-abs(q.g-.18)*21.);return mix(color,color*(.14+lit*.72)+ridge*pow(lit,26.)*.25+pow(1.-n.z,2.)*vec3(.24,.35,.48)+q.b*.16,optics);}
 void main(){vec2 p=(gl_FragCoord.xy-res*.5)/res.y*2.;p=rot(twist)*p*zoom+cameraPose.xy;
- // Crossed waves bend the coordinates used to generate both forms.
- p.x+=volumeBend.x*sin(3.1*p.y+.55)+volumeBend.y*sin(5.2*p.y-.8);
- p.y+=volumeBend.x*sin(2.7*p.x-.4)-volumeBend.y*sin(4.3*p.x+.65);
- float rad=sqrt(dot(p,p)+.025);
- float front=(.085*avDrive.y+.055*avDrive.w+.062*avDrive.z)*sin(7.*rad-3.*avPhase)/rad;
- p.x+=front*p.x+.045*avMass.z*sin(4.*p.y-avPhase)+.017*avFine.y*sin(19.*p.y+avPhase);
- p.y+=front*p.y+.024*avFine.x*sin(12.*p.x-avPhase)+.011*avFine.z*sin(29.*p.x+avPhase);
- {vec2 q=p*1.3;vec2 wv=vec2(fb(q+vec2(t*.21,0.)),fb(q+vec2(5.2,-t*.17)))-.5;vec2 pc=p-pool.xy;float rr=length(pc);p+=wv*audioWarp.x+(rr>1e-4?pc/rr:vec2(0.))*audioWarp.y*sin(rr*7.-t*5.);}{float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt*(1.9-1.7*clar);}float mask=fb(p*2.5+seed);float blend=clamp(m+(mask-.5)*sin(m*PI)*1.05,0.,1.);blend=smoothstep(0.,1.,blend);vec3 col=mix(relief(p,a,render(p,a,palA))*presence(p,a),relief(p,b,render(p,b,palB))*presence(p,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=lightField(sp);col*=v*intensity*(.7+.3*arc);if(hdrOut>.5)col=max(col,0.);else col=pow(clamp(col,0.,1.),vec3(.85));frag=vec4(col,1);}`;
+ // Work around the form centre. The envelope fades before the outer field.
+ vec2 anchor=p;
+ float r2=dot(p,p),fall=1./(1.+2.8*r2*r2);
+ float axis=(p.x*p.x-p.y*p.y)/(.08+r2),diag=2.*p.x*p.y/(.08+r2);
+ float strain=contour.y*axis+contour.z*diag;
+ // A travelling compression crest with a shallow trough behind it.
+ float layer=sqrt(r2)*.87;
+ float crest=depthAt(layer)-depthAt(layer+.31);
+ float reliefWave=.062*crest*(axis*axis-diag*diag)+.025*avTime.x*diag*axis-.028*avTime.y*axis;
+ float ripple=reliefWave+(.05*avDrive.w+.08*volumeBend.y)*sin(9.*r2-2.*avPhase);
+ p*=1.-fall*(contour.x+strain+ripple);
+ p+=fall*(.085*volumeBend.x*sin(6.*anchor.yx)
+          +.06*volumeBend.y*sin(11.*anchor)
+          +vec2(.011*avFine.y*sin(19.*anchor.y),.012*avFine.x*sin(15.*anchor.x)+.006*avFine.z*sin(25.*anchor.x)));
+ p+=fall*(audioWarp.x*sin(4.*anchor.yx)*cos(3.*anchor)+audioWarp.y*anchor*sin(7.*r2-t*5.));
+ {float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt*(1.9-1.7*clar);}float mask=fb(p*2.5+seed);float blend=clamp(m+(mask-.5)*sin(m*PI)*1.05,0.,1.);blend=smoothstep(0.,1.,blend);vec2 qa=a==14?anchor:p,qb=b==14?anchor:p;
+ vec3 col=mix(relief(qa,a,render(qa,a,palA))*presence(qa,a),relief(qb,b,render(qb,b,palB))*presence(qb,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=lightField(sp);
+ // Directional light on the changing relief, without shifting the origin.
+ col*=1.+fall*(.32*crest*(anchor.y-anchor.x)+.14*avTime.z*diag);
+ col*=v*intensity*(.7+.3*arc);if(hdrOut>.5)col=max(col,0.);else col=pow(clamp(col,0.,1.),vec3(.85));frag=vec4(col,1);}`;
 function prog(f){const p=g.createProgram();for(const [type,src] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,f]]){const sh=g.createShader(type);g.shaderSource(sh,src);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh));g.attachShader(p,sh)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));return p}let S=null,P=null;if(gpu){try{S=prog(sim);P=prog(fs);gpuReport21.shader='linked';}catch(e){gpuReport21.shader=String(e);gpuReport21.reason='Shader initialization failed';gpu=false;setupCPU21();}}const buf=gpu?g.createBuffer():null;if(gpu){g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);}function use(p){g.useProgram(p);const a=g.getAttribLocation(p,'p');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0)}const cache=new Map();function loc(p,k){if(!cache.has(p))cache.set(p,new Map());const m=cache.get(p);if(!m.has(k))m.set(k,g.getUniformLocation(p,k));return m.get(k)}function u(p,k,v){g.uniform1f(loc(p,k),v)}function ii(p,k,v){g.uniform1i(loc(p,k),v)}function uv(p,k,x,y){g.uniform2f(loc(p,k),x,y)}function bind(t){g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,t)}
 const targets=[];let idx=0;const CS=96,CL=CS*CS;let caa=new Float32Array(CL),cbb=new Float32Array(CL),cii=new Float32Array(CL),cmm=new Float32Array(CL),cna=new Float32Array(CL),cnb=new Float32Array(CL),cni=new Float32Array(CL),cnm=new Float32Array(CL);function seedPhase(n){n=n>>>0;n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return ((n^(n>>>16))>>>0)/4294967296*6.283185307;}function cpuInit(){let ws=Number($('worldseed').value)>>>0;let ph=seedPhase(ws); caa.fill(1);cbb.fill(0);cii.fill(0);cmm.fill(0);for(let y=0;y<CS;y++)for(let x=0;x<CS;x++){let i=y*CS+x;if(Math.sin(x*.27+ph)*Math.cos(y*.31-ph*.618)>.83){caa[i]=.46;cbb[i]=.52;}}}function sonicCoefficients(L=w,R=r){let x=[],y=[];for(let k of [2,5,11,23]){let ar=0,ai=0,br=0,bi=0;for(let j=0;j<L.length;j+=4){let ph=2*PI*k*j/L.length,cs=Math.cos(ph),sn=Math.sin(ph);ar+=L[j]*cs;ai+=L[j]*sn;br+=R[j]*cs;bi+=R[j]*sn;}let q=8/L.length;x.push(clamp(ar*q,-1,1),clamp(ai*q,-1,1));y.push(clamp(br*q,-1,1),clamp(bi*q,-1,1));}return {x,y};}let sonicField=null;function axisForce(coef,t){let pressure=0,grad=0;for(let i=0;i<4;i++){let k=[2,5,11,23][i],a=2*PI*k*t,c=Math.cos(a),s=Math.sin(a);pressure+=(coef[2*i]*c+coef[2*i+1]*s)*.5;grad+=(-coef[2*i]*s+coef[2*i+1]*c)*k/23*.5;}return [pressure,grad];}function vortex17(x,y,t,amp){const k=2*Math.PI/CS,X=k*x,Y=k*y;return [amp*(Math.sin(X+t*.17)*Math.cos(Y-t*.11)+.5*Math.sin(2*X-t*.07)*Math.cos(2*Y+t*.13)), -amp*(Math.cos(X+t*.17)*Math.sin(Y-t*.11)+.5*Math.cos(2*X-t*.07)*Math.sin(2*Y+t*.13))];}function cpuSim(steps,feed,current,imprint){const C=val('coupling'),E=val('ecology'),S=val('sonicForce'),ax=S?Array.from({length:CS},(_,i)=>axisForce(sonicField.x,i/CS)):null,ay=S?Array.from({length:CS},(_,i)=>axisForce(sonicField.y,i/CS)):null,f=.034+.003*Math.sin(clock*.043)+feed,k=.058+.004*mi;for(let n=0;n<steps;n++){const sx=.5+.28*Math.cos(clock*.21+seed),sy=.5+.28*Math.sin(clock*.17+seed);for(let y=0;y<CS;y++)for(let x=0;x<CS;x++){let i=y*CS+x,L=y*CS+(x+CS-1)%CS,R=y*CS+(x+1)%CS,U=((y+CS-1)%CS)*CS+x,D=((y+1)%CS)*CS+x;let A=caa[i],B=cbb[i],I=cii[i],M=cmm[i],reaction=A*B*B;let vx=Math.sin(y/CS*12.566+clock*.13)-C*(cbb[D]-cbb[U])*8,vy=Math.cos(x/CS*12.566-clock*.09)+C*(cbb[R]-cbb[L])*8;vx=vx*(1-E*.65*B)-E*(cmm[R]-cmm[L])*10;vy=vy*(1-E*.65*B)-E*(cmm[D]-cmm[U])*10;let vv=vortex17(x,y,clock, C*.65);vx+=vv[0];vy+=vv[1];let dep=0;if(S){let [px,gx]=ax[x],[py,gy]=ay[y];vx+=S*gy*5;vy-=S*gx*5;dep=S*clamp((Math.abs(px+py)-.12)*1.7)**2;}vx*=1+current;vy*=1+current;let xx=((x-vx)%CS+CS)%CS,yy=((y-vy)%CS+CS)%CS,ix=Math.floor(xx),iy=Math.floor(yy),fx=xx-ix,fy=yy-iy,j=iy*CS+ix,jr=iy*CS+(ix+1)%CS,jd=((iy+1)%CS)*CS+ix,jdr=((iy+1)%CS)*CS+(ix+1)%CS;const adv=q=>lerp(lerp(q[j],q[jr],fx),lerp(q[jd],q[jdr],fx),fy);let d=Math.exp(-((x/CS-sx)**2+(y/CS-sy)**2)*900);let na=A+.2*(caa[L]+caa[R]+caa[U]+caa[D]-4*A)-reaction+(f+.008*C*I+E*(.010*M-.006*B))*(1-A);let nb=B+.1*(cbb[L]+cbb[R]+cbb[U]+cbb[D]-4*B)+reaction-(f+k+.003*C*M+E*.014*I)*B;cna[i]=clamp(na*(1-.1*C)+adv(caa)*.1*C);cnb[i]=clamp(Math.max(nb*(1-.1*C)+adv(cbb)*.1*C,d*(.34+onset*.28)));cni[i]=clamp(adv(cii)*.98+.014*C*B+d*(.015+.025*lo)+dep*.012*(1-I));cnb[i]=clamp(cnb[i]+dep*.0025*(1-B));cnm[i]=M+(B-M)*(.012+2*imprint);}[caa,cna]=[cna,caa];[cbb,cnb]=[cnb,cbb];[cii,cni]=[cni,cii];[cmm,cnm]=[cnm,cmm];}}function sampleWorld(x,y){let X=((x*.32+.5)%1+1)%1*CS,Y=((y*.32+.5)%1+1)%1*CS,xx=Math.floor(X),yy=Math.floor(Y),fx=X-xx,fy=Y-yy,i=yy*CS+xx,j=yy*CS+(xx+1)%CS,k=((yy+1)%CS)*CS+xx,l=((yy+1)%CS)*CS+(xx+1)%CS;return [cbb,cii,cmm].map(q=>lerp(lerp(q[i],q[j],fx),lerp(q[k],q[l],fx),fy))}function init(){cpuInit();if(!gpu)return;let ph=seedPhase(Number($('worldseed').value));let data=new Float32Array(256*256*4);for(let y=0;y<256;y++)for(let x=0;x<256;x++){let i=(y*256+x)*4,z=(Math.sin(x*.101+ph)*Math.cos(y*.116-ph*.618)>.83);data[i]=z?.46:1;data[i+1]=z?.52:0;data[i+2]=0;data[i+3]=0}for(let j=0;j<2;j++){let obj=targets[j]||{tex:g.createTexture(),fb:g.createFramebuffer()};targets[j]=obj;bind(obj.tex);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.REPEAT);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,256,256,0,g.RGBA,g.FLOAT,data);g.bindFramebuffer(g.FRAMEBUFFER,obj.fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,obj.tex,0);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer incomplete')}g.bindFramebuffer(g.FRAMEBUFFER,null);idx=0;}init();
 let chosenFile=null;let ac,src,stream,an,anR,fileNode,source='DEMO',url,sourceVersion=0;const N=2048,w=new Float32Array(N),r=new Float32Array(N),spec=new Uint8Array(N/2),prev=new Float32Array(N/2);let lo=0,mi=0,hi=0,onset=0,avgFlux=.005,energy=0,avgEnergy=.1,stereo=false;function audioCtx(){ac=ac||new AudioContext();return ac}function detach(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(src)try{src.disconnect()}catch(e){}if(window.axiomPulse)axiomPulse.detach();src=null;an=anR=null;stereo=false;$('player').pause();$('player').style.display='none';if(url){$('player').removeAttribute('src');URL.revokeObjectURL(url);url=null}prev.fill(0);for(let x of ['mic','file','demo','link','linkssa'])$(x)?.classList.remove('on');if(window.axiomLinkInput)window.axiomLinkInput.stop()}
@@ -505,21 +562,58 @@ function advance(){lastTransition=[a,b];const from=a;a=b;transferWorld(from,a);p
 function setAuto(on){auto=on;$('auto').classList.toggle('on',on);$('auto').textContent=on?'DIRECTOR ON':'DIRECTOR OFF';if(on){a=+$('a').value;b=+$('b').value;age=duration*(.56+.44*val('mix'))}}$('auto').onclick=()=>{selectedClip=null;setAuto(!auto)};for(const id of ['a','b','mix'])$(id).addEventListener('input',()=>{selectedClip=null;if(auto)setAuto(false);let nextA=+$('a').value;if(a!==nextA)transferWorld(a,nextA);a=nextA;b=+$('b').value});$('a').value=a;$('next').onclick=()=>{selectedClip=null;if(!auto)setAuto(true);setHold(false);force=true;age=Math.max(age,duration*.58)};$('hold').onclick=()=>setHold(!hold);$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('stage').requestFullscreen)$('stage').requestFullscreen().catch(()=>{});else $('status').textContent='Fullscreen unavailable'};$('hudbtn').onclick=()=>$('hud').classList.toggle('hide');$('like').onclick=()=>{vote(1);likes[val('mix')>.5?b:a]++;$('like').textContent='SAVED ✓';setTimeout(()=>$('like').textContent='＋ FAVORITE',700)};$('reset').onclick=()=>{if(take||replay)return;selectedClip=null;resetIntel();init();lastTransition=null;a=1;b=2;pa=0;pb=2;age=clock=0;duration=13;history=[a];visits.fill(0);likes.fill(0);$('a').value=a;$('b').value=b;$('mix').value=0;setAuto(true);age=0;setHold(false);resetViewTime()};
 function audio(dt){if(an){an.getFloatTimeDomainData(w);an.getByteFrequencyData(spec);if(anR)anR.getFloatTimeDomainData(r);else r.set(w)}else if(linkFill(dt)){}else if(source.startsWith('SAE')){w.fill(0);r.fill(0);spec.fill(0)}else{for(let i=0;i<N;i++){let x=i/N*PI*12;w[i]=.55*Math.sin(x)+.13*Math.sin(x*2.01+clock*.3);r[i]=.55*Math.sin(x*1.5+clock*.18)}for(let i=0;i<spec.length;i++)spec[i]=110*Math.exp(-i/100)*(.62+.34*Math.sin(clock*3-i*.08)**2)}let hz=an?ac.sampleRate/N:(linkLive?linkSR:48000)/N;function band(l,h){let a=Math.max(1,Math.floor(l/hz)),b=Math.min(spec.length,Math.max(a+1,Math.ceil(h/hz))),sum=0;for(let i=a;i<b;i++)sum+=spec[i]/255;return sum/(b-a)}let gain=val('gain');const ar=(o,v)=>lerp(o,v,1-Math.exp(-dt*(v>o?30:6)));lo=ar(lo,clamp(band(25,160)*gain));mi=ar(mi,clamp(band(160,2000)*gain));hi=ar(hi,clamp(band(2000,9000)*gain));let flux=0,rms=0;for(let i=0;i<spec.length;i++){let v=spec[i]/255;flux+=Math.max(0,v-prev[i]);prev[i]=v}for(let v of w)rms+=v*v;energy=clamp(Math.sqrt(rms/N)*gain);avgEnergy=lerp(avgEnergy,energy,dt*.25);flux/=spec.length;avgFlux=lerp(avgFlux,flux,dt*.6);onset=Math.max(onset*Math.exp(-dt*4),clamp((flux-avgFlux*2)*14));}
 function scope(){ctx.clearRect(0,0,s.width,s.height);if(window.axiomScope&&axiomScope.overlay(ctx,s))return;let alpha=val('scopelevel')*(.45+.55*(1-Math.sin(clock*.11)**2));if(alpha<.01)return;let mode=+$('scopemode').value,scale=s.height*.36*val('gain'),delay=28+Math.round(20*Math.sin(clock*.06));ctx.save();ctx.translate(s.width/2,s.height/2);ctx.strokeStyle=`rgba(190,225,215,${alpha})`;ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<N-delay;i+=2){let x,y;if(mode===2){x=(i/N-.5)*s.width*.86;y=w[i]*scale}else{x=w[i]*scale;y=(mode===1&&(stereo||(replay?replay.q.frames[replay.i]?.demo:!an))?r[i]:w[i+delay])*scale}if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}ctx.stroke();ctx.restore()}
+function depthAt(s,z){
+ const f=clamp(z)*3;
+ if(f<1)return lerp(s.front,s.middle,ease(f));
+ if(f<2)return lerp(s.middle,s.rear,ease(f-1));
+ return lerp(s.rear,s.deep,ease(f-2));
+}
 function cpuMaterial(x,y,n,T,colors,spheres,sound,depth,O){
- let z=-1,sx=x,sy=y;
- for(const [cx,cy,R] of spheres){let u=x-cx,v=y-cy,q=R*R-u*u-v*v;if(q>0&&Math.sqrt(q)/R>z){z=Math.sqrt(q)/R;sx=u/R;sy=v/R}}if(z<0)return [.012,.017,.023];if(n===13&&x*x+y*y<.15-.045*sound.voice)return [.015,.023,.035];let diffuse=clamp(-sx*.5+sy*.65+z*.55),edge=(1-z)**2,shine=clamp(-sx*.35+sy*.32+z*.88)**24,band=Math.exp(-Math.abs(sy+.23)*14);let grain=.5+.25*Math.sin(sx*53+sy*31)+.25*Math.sin(sy*87+z*33),stripe=Math.exp(-Math.abs(2*sy*z+.35+(n===13 ? .15*sound.tone : 0))*18),fres=.04+.96*(1-z)**5;let base;if(n===12)base=[(.12+diffuse*.4+shine*.65+band*.5),(.17+diffuse*.45+shine*.58+band*.35),(.23+diffuse*.5+shine*.45+band*.24)];else if(n===13)base=[.04+shine*.8+edge*.7+band*.17,.11+shine*.85+edge*.8+band*.4,.19+shine*.9+edge*.85+band*.5];else base=[0,1,2].map(i=>(.5+.5*Math.cos(6.283*((1.4+.5*Math.sin(x*7+y*4+T*.22))*z*(1.11+i*.25)+i*.16)))*(.2+.7*diffuse)+shine*.2);let broad=clamp(-sx*.35+sy*.32+z*.88)**8,narrow=clamp(-sx*.35+sy*.32+z*.88)**100;return base.map((v,i)=>{let a=n===13?Math.exp(-2*z*[.95,.28,.12][i]):1;return clamp((v*(1-depth*.24*grain)+depth*(stripe*[.35,.48,.59][i]+fres*colors[i]*.3+shine*.08))*(1-O*.16)*lerp(1,a,O*.8)+O*(.15*broad*colors[i]+.32*narrow*[1,.96,.87][i]+.1*edge*a));});}
-function spatialEdges(mode,T,sound){const rot2=(v,i,j,t)=>{let x=v[i],y=v[j];v[i]=x*Math.cos(t)-y*Math.sin(t);v[j]=x*Math.sin(t)+y*Math.cos(t)};const project=v=>[v[0]/(1.2-v[2]*.45),v[1]/(1.2-v[2]*.45),v[2]];let out=[];if(mode===20){let vs=Array.from({length:16},(_,i)=>{let v=Array.from({length:4},(_,k)=>(i>>k&1)*2-1);rot2(v,0,3,T*.19+seed*.1);rot2(v,1,2,T*.13+lo*.3);rot2(v,2,3,T*.08);let q=v.slice(0,3).map(x=>x/(3.4-v[3]*(1+.24*sound.body+.15*sound.bounce)));rot2(q,0,2,T*.09);return project(q)});for(let i=0;i<16;i++)for(let k=0;k<4;k++)if(!(i&(1<<k)))out.push([vs[i],vs[i+(1<<k)],k/4]);}else{let vs=Array.from({length:64},(_,i)=>{let q=i*PI*2/64,r=.53+(.23+.075*sound.bass)*Math.cos(3*q+.45*sound.tail),v=[r*Math.cos(2*q),r*Math.sin(2*q),(.23+.09*sound.voice)*Math.sin(3*q)];rot2(v,1,2,T*.12);rot2(v,0,2,T*.08+lo*.2);return project(v.map(x=>x*.79))});for(let i=0;i<64;i++)out.push([vs[i],vs[(i+1)%64],i/64]);}return out;}
-function cpuFrame(m,arc,sound,bend,attack){
+ // Approximate occlusion by the frontmost lobe. The glass bore exposes
+ // an inner wall and a second, recessed rim after the outer onset.
+ let z=-1,sx=x,sy=y,best=-1;
+ if(n===13){
+  const radius2=x*x+y*y,inner=.15-.045*sound.voice-.038*sound.middle+.02*sound.recede;
+  if(radius2<inner){
+   const f=radius2/inner;
+   const wall=sound.held*f*f*(.42+.58*clamp(.5-y));
+   const rim=Math.exp(-Math.abs(f-.54-.2*sound.rear)*17)*(.68*sound.rear+.4*sound.recede);
+   const core=Math.exp(-Math.abs(f-.24-.12*sound.deep)*25)*sound.deep*.5;
+   return [.015+.09*wall+.19*rim+.1*core,.023+.24*wall+.56*rim+.29*core,.035+.4*wall+.78*rim+.75*core];
+  }
+ }
+ for(const [cx,cy,R,offset] of spheres){
+  const u=x-cx,v=y-cy,q=R*R-u*u-v*v;
+  if(q<=0)continue;
+  const h=Math.sqrt(q)/R;
+  if(h+offset>best){best=h+offset;z=h;sx=u/R;sy=v/R}
+ }
+ if(z<0)return [.012,.017,.023];
+ let diffuse=clamp(-sx*.5+sy*.65+z*.55),edge=(1-z)**2,shine=clamp(-sx*.35+sy*.32+z*.88)**24,band=Math.exp(-Math.abs(sy+.23)*14);let grain=.5+.25*Math.sin(sx*53+sy*31)+.25*Math.sin(sy*87+z*33),stripe=Math.exp(-Math.abs(2*sy*z+.35+(n===13 ? .15*sound.tone : 0))*18),fres=.04+.96*(1-z)**5;let base;if(n===12)base=[(.12+diffuse*.4+shine*.65+band*.5),(.17+diffuse*.45+shine*.58+band*.35),(.23+diffuse*.5+shine*.45+band*.24)];else if(n===13)base=[.04+shine*.8+edge*.7+band*.17,.11+shine*.85+edge*.8+band*.4,.19+shine*.9+edge*.85+band*.5];else base=[0,1,2].map(i=>(.5+.5*Math.cos(6.283*((1.4+.5*Math.sin(x*7+y*4+T*.22))*z*(1.11+i*.25)+i*.16)))*(.2+.7*diffuse)+shine*.2);let broad=clamp(-sx*.35+sy*.32+z*.88)**8,narrow=clamp(-sx*.35+sy*.32+z*.88)**100;return base.map((v,i)=>{let a=n===13?Math.exp(-2*z*(1+.72*sound.held+.36*sound.rear)*[.95,.28,.12][i]):1;return clamp((v*(1-depth*.24*grain)+depth*(stripe*[.35,.48,.59][i]+fres*colors[i]*.3+shine*.08))*(1-O*.16)*lerp(1,a,O*.8)+O*(.15*broad*colors[i]+.32*narrow*[1,.96,.87][i]+.1*edge*a)+edge*(.34*sound.recede+sound.texture*(.3+.2*Math.sin(37*y+sound.phase)))*[.19,.38,.52][i]);});}
+function spatialEdges(mode,T,sound){const rot2=(v,i,j,t)=>{let x=v[i],y=v[j];v[i]=x*Math.cos(t)-y*Math.sin(t);v[j]=x*Math.sin(t)+y*Math.cos(t)};const project=v=>[v[0]/(1.2-v[2]*.45),v[1]/(1.2-v[2]*.45),v[2]];let out=[];if(mode===20){let vs=Array.from({length:16},(_,i)=>{let v=Array.from({length:4},(_,k)=>(i>>k&1)*2-1);rot2(v,0,3,T*.19+seed*.1);rot2(v,1,2,T*.13+lo*.3);rot2(v,2,3,T*.08);let q=v.slice(0,3).map(x=>x/(3.4-v[3]*(1+.24*sound.body+.15*sound.bounce)));rot2(q,0,2,T*.09);q[2]*=1+.34*sound.held+.16*(sound.front-sound.rear);return project(q)});for(let i=0;i<16;i++)for(let k=0;k<4;k++)if(!(i&(1<<k)))out.push([vs[i],vs[i+(1<<k)],k/4]);}else{let vs=Array.from({length:64},(_,i)=>{let q=i*PI*2/64,r=.53+(.23+.075*sound.bass)*Math.cos(3*q+.45*sound.tail),v=[r*Math.cos(2*q),r*Math.sin(2*q),(.23+.09*sound.voice+.14*sound.held+.06*sound.rear)*Math.sin(3*q)];rot2(v,1,2,T*.12);rot2(v,0,2,T*.08+lo*.2);return project(v.map(x=>x*.79))});for(let i=0;i<64;i++)out.push([vs[i],vs[(i+1)%64],i/64]);}return out;}
+// Leave space for the outline to expand in portrait. This scale never follows audio.
+function materialScale(width,height){
+ return +$('camera').value===0 ? Math.max(1,.96*height/width) : 1;
+}
+function cpuFrame(m,arc,sound,bend,attack,contour){
+ const fit=materialScale(cpu.width,cpu.height);
  const {body,hit,bounce,tail,sub,bass,flow,voice,edge:treble,grain,air,tone,phase:wavePhase}=sound;
+ const {pressure,oval,diagonal}=contour;
  const T=clock,D=val('detail'),I=val('intensity'),cam=cameraAt(T),z=cam.zoom,angle=cam.twist,ca=Math.cos(angle),sa=Math.sin(angle),k=4+Math.floor(D*7);const fixed=+$('palette').value;const colors=[[.12,.4,.65],[.7,.28,.1],[.5,.4,.7],[.8,.78,.7],[.25,.25,.65]];const edges={};for(let mode of [a,b])if(mode===20||mode===21)edges[mode]=spatialEdges(mode,T,sound);
- const metal=(a===12||b===12)?Array.from({length:5},(_,i)=>[.32*Math.cos(i*1.2566+T*.21),.32*Math.sin(i*1.2566+T*.21),.31+.035*lo+.04*body+.028*bounce]):null;
- const glass=[[0,0,.65+.032*tail]],depth=val('materialDepth');
+ const {front,middle,rear,deep,held,recede,texture}=sound;
+ const activeDepth=front||middle||rear||deep||held||recede||texture;
+ const metal=(a===12||b===12)?Array.from({length:5},(_,i)=>{
+  const k=i*1.2566,pulse=depthAt(sound,.5-.45*Math.sin(k*2+T*.35));
+  return [.32*Math.cos(k+T*.21),.32*Math.sin(k+T*.21),.31+.035*lo+.04*body+.028*bounce+.055*pulse,
+          .19*pulse+.09*held*Math.cos(k*2)];
+ }):null;
+ const glass=[[0,0,.65+.032*tail,0]],depth=val('materialDepth');
  const charges=(a===23||b===23)?Array.from({length:4},(_,i)=>{
   const displacement=Math.cos(i*2.1+wavePhase);
   return [.85*Math.sin(T*.06*(1+i*.31)+i*1.7+seed)+.10*flow*displacement,
           .55*Math.sin(T*.045*(1+i*.23)+i*2.9)+.12*hit*displacement,i===1?-1:1];
  }):null;
- function spatialColor(x,y,n,base){let rgb=[0,0,0];for(let [A,B,h] of edges[n]){let dx=B[0]-A[0],dy=B[1]-A[1],u=clamp(((x-A[0])*dx+(y-A[1])*dy)/Math.max(1e-8,dx*dx+dy*dy)),d=Math.hypot(x-A[0]-u*dx,y-A[1]-u*dy);if(d>.095)continue;let l=Math.exp(-d*d*(n===20?18000:6500-1800*hit))+.24*Math.exp(-d*55),z=lerp(A[2],B[2],u);for(let k=0;k<3;k++)rgb[k]+=l*(.4*base[k]+.48*(.5+.5*Math.cos(2*PI*(h+z*.17+k/3))));}return rgb;}function livingColor(x,y,base){let [B,I,M]=sampleWorld(x,y),dx=sampleWorld(x+.014,y)[0]-sampleWorld(x-.014,y)[0],dy=sampleWorld(x,y+.014)[0]-sampleWorld(x,y-.014)[0],nz=1/Math.hypot(dx*12,dy*12,1),lit=clamp((dx*6-dy*8+1)*nz/1.32),ridge=Math.exp(-Math.abs(B-.18+.04*bounce)*28),film=1.2+B*(4+tone)+M*2;return base.map((v,k)=>lerp(v,.5+.5*Math.cos(2*PI*(film*nz*[1,1.23,1.52][k]+k*.15)),depth)*(.06+lit*.8)*(ridge*.7+B*1.5+I*.4)+lit**22*ridge*.17);}const optical=val('optics');function reliefColor(x,y,n,base){let [B,I,M]=sampleWorld(x,y),dx=sampleWorld(x+.018,y)[0]-sampleWorld(x-.018,y)[0],dy=sampleWorld(x,y+.018)[0]-sampleWorld(x,y-.018)[0],norm=1/Math.hypot(dx*17,dy*17,1),light=clamp((dx*7-dy*11+1)*norm/1.38),rim=(1-norm)**2,gloss=light**26,ridge=Math.exp(-Math.abs(B-.18)*21),d=field(x,y,n);return base.map((v,i)=>lerp(v*d,(v*(.14+light*.72)*d+ridge*gloss*.25+rim*[.24,.35,.48][i]+I*.16),optical));} const nodeMode=k+1.55*tone-.74*bass+.4*bounce,pair=nodeMode+2+.55*voice+Math.min(1,1.65*bass*body)*Math.sin(2.4*wavePhase);
+ function spatialColor(x,y,n,base){let rgb=[0,0,0];for(let [A,B,h] of edges[n]){let dx=B[0]-A[0],dy=B[1]-A[1],u=clamp(((x-A[0])*dx+(y-A[1])*dy)/Math.max(1e-8,dx*dx+dy*dy)),d=Math.hypot(x-A[0]-u*dx,y-A[1]-u*dy);if(d>.095)continue;let l=Math.exp(-d*d*(n===20?18000:6500-1800*hit))+.24*Math.exp(-d*55),z=lerp(A[2],B[2],u);for(let k=0;k<3;k++)rgb[k]+=l*(.4*base[k]+.48*(.5+.5*Math.cos(2*PI*(h+z*.17+k/3))));}return rgb;}function livingColor(x,y,base){let [B,I,M]=sampleWorld(x,y),dx=sampleWorld(x+.014,y)[0]-sampleWorld(x-.014,y)[0],dy=sampleWorld(x,y+.014)[0]-sampleWorld(x,y-.014)[0],height=1-.48*held,nz=height/Math.hypot(dx*12,dy*12,height),lit=clamp(((dx*6-dy*8)/height+1)*nz/1.32),ridge=Math.exp(-Math.abs(B-.18+.04*bounce)*28),film=1.2+B*(4+tone)+M*2+.32*recede;return base.map((v,k)=>lerp(v,.5+.5*Math.cos(2*PI*(film*nz*[1,1.23,1.52][k]+k*.15)),depth)*(.06+lit*.8)*(ridge*.7+B*1.5+I*.4)+lit**22*ridge*.17);}const optical=val('optics');function reliefColor(x,y,n,base){let [B,I,M]=sampleWorld(x,y),dx=sampleWorld(x+.018,y)[0]-sampleWorld(x-.018,y)[0],dy=sampleWorld(x,y+.018)[0]-sampleWorld(x,y-.018)[0],height=1-.42*held,norm=height/Math.hypot(dx*17,dy*17,height),light=clamp(((dx*7-dy*11)/height+1)*norm/1.38),rim=(1-norm)**2,gloss=light**26,ridge=Math.exp(-Math.abs(B-.18)*21),d=field(x,y,n);return base.map((v,i)=>lerp(v*d,(v*(.14+light*.72)*d+ridge*gloss*.25+rim*[.24,.35,.48][i]+I*.16),optical));} const nodeMode=k+1.55*tone-.74*bass+.4*bounce,pair=nodeMode+2+.55*voice+Math.min(1,1.65*bass*body)*Math.sin(2.4*wavePhase);
  const harmonic=body*(.75*bass+.4*voice)*Math.sin(2*wavePhase);
  function field(x,y,n){
  // Low-resolution CPU counterparts of the science shaders.
@@ -567,19 +661,25 @@ function cpuFrame(m,arc,sound,bend,attack){
  if(n===22)return livingColor(x,y,base);
  if(edges[n])return spatialColor(x,y,n,base);
  if(n>=12&&n<=14){
+  if(n!==14){x*=fit;y*=fit}
   const col=cpuMaterial(x,y,n,T,base,n===12?metal:glass,sound,depth,optical);
   if(n===14){
    // A golden-angle seed pattern across the original iridescent surface.
    const r2=x*x+y*y;
    if(r2<.42){
-    const count=r2/(.004*(1+.12*tail)),angle=Math.atan2(y,x);
+    const count=r2/.004,angle=Math.atan2(y,x);
     let d=1;
     for(let i=-8;i<=8;i++){
      const j=Math.floor(count)+i;if(j<1)continue;
-     const a=j*2.39996323+.012*Math.sqrt(j)*voice;
-     d=Math.min(d,(count-j)**2*.0006+2*r2*(1-Math.cos(angle-a)));
+     const a=j*2.39996323,radial=(count-j)*.024,side=Math.sqrt(r2)*Math.sin(angle-a);
+     if(Math.cos(angle-a)<0)continue;
+     const u=radial*(1-oval)-side*diagonal,v=side*(1+oval)-radial*diagonal;
+     d=Math.min(d,u*u+v*v);
     }
-    const seedLight=Math.exp(-d/(.0012+.0006*hit));
+    const pulse=depthAt(sound,Math.sqrt(r2)*1.45);
+    const seedLight=Math.exp(-d/(.0012*(1+2*pressure+.2*tail+.86*pulse)));
+    const rim=Math.exp(-Math.abs(d-.0016)*2300)*(.25*texture+.23*recede);
+    col[1]+=.15*pulse*seedLight+.58*rim;col[2]+=.32*pulse*seedLight+rim;
     for(let k=0;k<3;k++)col[k]*=.8+.85*seedLight;
    }
   }
@@ -587,19 +687,32 @@ function cpuFrame(m,arc,sound,bend,attack){
  }
  if(optical&&(n===3||n===4||n===15||n===16||n===19))return reliefColor(x,y,n,base);
  const d=field(x,y,n);
+ if(n===6&&activeDepth){
+  const under=y*13-x*5+T*.19+1.4*Math.sin(x*3+2*(rear-deep))+2.2*deep;
+  const bed=(.46*held+.33*deep+.26*recede)*Math.exp(-Math.abs(Math.sin(under))*(10+9*texture))*(1-clamp(d));
+  return [base[0]*d+.10*bed,base[1]*d+.42*bed,base[2]*d+.72*bed];
+ }
  return [base[0]*d,base[1]*d,base[2]*d];
 }
 let A=colors[fixed<0?pa:fixed],B=colors[fixed<0?pb:fixed];for(let y=0;y<small.height;y++)for(let x=0;x<small.width;x++){let u=(x-small.width/2)/(small.height/2),v=(y-small.height/2)/(small.height/2),X=z*(u*ca-v*sa)+cam.x,Y=z*(u*sa+v*ca)+cam.y;
- if(bend||attack||tail){
-  X+=bend*Math.sin(3.1*Y+.55)+attack*Math.sin(5.2*Y-.8);
-  Y+=bend*Math.sin(2.7*X-.4)-attack*Math.sin(4.3*X+.65);
-  const rr=Math.sqrt(X*X+Y*Y+.025);
-  const front=(.085*hit+.055*tail+.062*bounce)*Math.sin(7*rr-3*wavePhase)/rr;
-  X+=front*X+.045*flow*Math.sin(4*Y-wavePhase)+.017*grain*Math.sin(19*Y+wavePhase);
-  Y+=front*Y+.024*treble*Math.sin(12*X-wavePhase)+.011*air*Math.sin(29*X+wavePhase);
-
+ const ax=X,ay=Y;
+ let shading=1;
+ if(bend||attack||tail||pressure||oval||diagonal||activeDepth){
+  const r2=ax*ax+ay*ay,fall=1/(1+2.8*r2*r2);
+  const strain=(oval*(ax*ax-ay*ay)+diagonal*2*ax*ay)/(.08+r2);
+  let reliefWave=0;
+  if(activeDepth){
+   const layer=Math.sqrt(r2)*.87,crest=depthAt(sound,layer)-depthAt(sound,layer+.31);
+   const axis=(ax*ax-ay*ay)/(.08+r2),diag=2*ax*ay/(.08+r2);
+   reliefWave=.062*crest*(axis*axis-diag*diag)+.025*held*diag*axis-.028*recede*axis;
+   shading+=fall*(.32*crest*(ay-ax)+.14*texture*diag);
+  }
+  const ripple=reliefWave+(.05*tail+.08*attack)*Math.sin(9*r2-2*wavePhase);
+  const scale=1-fall*(pressure+strain+ripple);
+  X=ax*scale+fall*(.085*bend*Math.sin(6*ay)+.06*attack*Math.sin(11*ax)+.011*grain*Math.sin(19*ay));
+  Y=ay*scale+fall*(.085*bend*Math.sin(6*ax)+.06*attack*Math.sin(11*ay)+.012*treble*Math.sin(15*ax)+.006*air*Math.sin(25*ax));
  }
- let ma=ease(clamp(m+.35*Math.sin(X*3+Math.sin(Y*4))*Math.sin(m*Math.PI))),fa=shade(X,Y,a,A),fb=ma===0||(a===b&&A===B)?fa:shade(X,Y,b,B),light=I*(.7+.3*arc)*Math.exp(-.13*(X*X+Y*Y)),j=(y*small.width+x)*4;for(let k=0;k<3;k++)im.data[j+k]=255*clamp((fa[k]*(1-ma)+fb[k]*ma)*light*1.5);im.data[j+3]=255}sc.putImageData(im,0,0);cc.drawImage(small,0,0,cpu.width,cpu.height)}
+ let ma=ease(clamp(m+.35*Math.sin(X*3+Math.sin(Y*4))*Math.sin(m*Math.PI))),fa=a===14?shade(ax,ay,a,A):shade(X,Y,a,A),fb=ma===0||(a===b&&A===B)?fa:b===14?shade(ax,ay,b,B):shade(X,Y,b,B),light=shading*I*(.7+.3*arc)*Math.exp(-.13*(X*X+Y*Y)),j=(y*small.width+x)*4;for(let k=0;k<3;k++)im.data[j+k]=255*clamp((fa[k]*(1-ma)+fb[k]*ma)*light*1.5);im.data[j+3]=255}sc.putImageData(im,0,0);cc.drawImage(small,0,0,cpu.width,cpu.height)}
 
 // Use the same duration and audio permissions in the live dock and encoder.
 function recordingPlan(){
@@ -827,35 +940,54 @@ let artistic21=false;const art21=document.createElement('button');art21.textCont
 const diag21=document.createElement('button');diag21.textContent='GPU REPORT';art21.after(diag21);diag21.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...gpuReport21,active:gpu},null,2)],{type:'application/json'}));a.download='axiom-vision-gpu-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 function artisticPose21(T){let p=phraseAt(T).index;let u=.5-.5*Math.cos(2*Math.PI*(T%24)/24);return {zoom:Math.exp([.08,-.12,.24,-.18,.30,0][p]*u),twist:[0,.12,-.18,.22,0,.04][p]*u};}
 window.matter21={diagnostics:()=>({...gpuReport21,active:gpu}),pose:artisticPose21};
-function cameraAt(T){T=viewTime(T);let pose=artistic21&&!take&&!replay&&!offline?artisticPose21(T):{zoom:1,twist:0};let mode=+$('camera').value,base=Math.exp(.24*Math.sin(T*.043)+.16*Math.sin(T*.113)+.06*lo),turn=.26*Math.sin(T*.029)+pose.twist;base*=pose.zoom;if(!mode)return {zoom:base,twist:turn,x:0,y:0,orbit:0};let phase=.5+.5*Math.sin(T*.031+seed*.015),scale=mode===2?Math.exp(-1.3-.65*phase):mode===1?Math.exp(-1.8*phase**3+.45*Math.sin(T*.013)):1;return {zoom:base*scale,twist:turn+(mode===3?T*.045:.13*Math.sin(T*.071)),x:.35*Math.sin(T*.037+seed*.07),y:.25*Math.sin(T*.053+seed*.05),orbit:(mode===3?.5:.22)*Math.sin(T*.051)};}
+function cameraAt(T){T=viewTime(T);let pose=artistic21&&!take&&!replay&&!offline?artisticPose21(T):{zoom:1,twist:0};let mode=+$('camera').value,base=Math.exp(.24*Math.sin(T*.043)+.16*Math.sin(T*.113)),turn=.26*Math.sin(T*.029)+pose.twist;base*=pose.zoom;if(!mode)return {zoom:1,twist:0,x:0,y:0,orbit:0};let phase=.5+.5*Math.sin(T*.031+seed*.015),scale=mode===2?Math.exp(-1.3-.65*phase):mode===1?Math.exp(-1.8*phase**3+.45*Math.sin(T*.013)):1;return {zoom:base*scale,twist:turn+(mode===3?T*.045:.13*Math.sin(T*.071)),x:.35*Math.sin(T*.037+seed*.07),y:.25*Math.sin(T*.053+seed*.05),orbit:(mode===3?.5:.22)*Math.sin(T*.051)};}
 function longForm(T){let mode=+$('longArc').value;if(!mode)return {target:.5,phase:0,name:'ORIGINAL'};let period=mode===2?3600:300,f=((T%period)+period)%period/period,stages=['EXPOSITION','EXPLORATION','TENSION','EMERGENCE','RELEASE','RETURN'];let i=Math.min(5,Math.floor(f*6));let targets=[.30,.48,.72,.85,.23,.43],local=f*6-i;return {target:lerp(targets[i],targets[(i+1)%6],ease(local)),phase:f,name:stages[i]};}
+// Both backends use these bounded coefficients. Stored zoom/twist routes now
+// change radial pressure and diagonal strain instead of moving the viewpoint.
+function contourGain(L){
+ return L.on?Math.min(1.5,L.react*L.deform)*(comfortOn17||flashGuard.engaged ? .4 : 1):0;
+}
+function contourDrive(sound){
+ const fx=axiomPulse.fx,mod=axiomMod.out,L=axiomLumen.params;
+ const k=contourGain(L);
+ const swell=fx.swell*k, pinch=fx.pinch*k;
+ const pressure=clamp(.17*sound.body+.105*sound.hit+.08*sound.bounce+.075*swell+.36*mod.zoom*k,-.12,.32);
+ const oval=clamp(.36*sound.bend+.13*sound.bass+.045*pinch,-.08,.34);
+ const diagonal=clamp(.50*sound.attack+.15*sound.voice+.08*pinch+.24*mod.twist*k,-.18,.28);
+ return {pressure,oval,diagonal};
+}
 function renderScene(m,arc,steps){
  if(!restoringPerformance&&window.pulseTick)pulseTick();
  const sound=axiomPulse.form();
- // Preserve silhouettes and readable edges. Blend coefficients along with the two forms.
- const flex=n=>n===20||n===21 ? .24 : n===12||n===13||n===14 ? .46 :
-  n===1 ? .35+.65*Math.min(1,sound.body*sound.body) : 1;
+ const contour=contourDrive(sound);
+ // Material shells and wireframes get most of their response in the shape itself.
+ const flex=n=>n===20||n===21 ? .28 : n===12||n===13 ? .55 : 1;
  const weight=lerp(flex(a),flex(b),m);
- const bend=sound.bend*weight,attack=sound.attack*weight;
+ const bend=Math.min(.52,sound.bend)*weight,attack=Math.min(.32,sound.attack)*weight;
  // Keep the reaction and advection rates within the stable range of each solver.
  const feed=.003*sound.body+.001*sound.hit;
  const current=Math.min(.65,.35*sound.flow+.32*sound.bass+.20*sound.hit);
  const imprint=.002*Math.min(1.5,sound.tail);
  sonicField=sonicCoefficients();let cam=cameraAt(clock);if(gpu){use(S);g.uniform3f(loc(S,'reactiveField'),feed,current,imprint);u(S,'sonicForce',val('sonicForce'));for(let [key,arr] of [['sonicX0',sonicField.x.slice(0,4)],['sonicX1',sonicField.x.slice(4)],['sonicY0',sonicField.y.slice(0,4)],['sonicY1',sonicField.y.slice(4)]])g.uniform4fv(loc(S,key),arr);g.viewport(0,0,256,256);for(let j=0;j<steps;j++){g.bindFramebuffer(g.FRAMEBUFFER,targets[1-idx].fb);bind(targets[idx].tex);ii(S,'prev',0);for(let [k,v] of Object.entries({t:clock,low:lo,mid:mi,seed,inject:.15+onset*.65,coupling:val('coupling'),ecology:val('ecology')}))u(S,k,v);g.drawArrays(g.TRIANGLES,0,3);idx=1-idx}if(window.pulsePost)window.pulsePost.begin();else g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);use(P);bind(targets[idx].tex);ii(P,'state',0);ii(P,'a',a);ii(P,'b',b);uv(P,'res',c.width,c.height);g.uniform3f(loc(P,'cameraPose'),cam.x,cam.y,cam.orbit);u(P,'materialDepth',val('materialDepth'));u(P,'optics',val('optics'));u(P,'hdrOut',window.lumenPost&&window.lumenPost.hdrFrame()?1:0);{const aw=window.lumenWarp?lumenWarp():[0,0];g.uniform2f(loc(P,'audioWarp'),aw[0],aw[1]);g.uniform2f(loc(P,'volumeBend'),bend,attack);
+ g.uniform3f(loc(P,'contour'),contour.pressure,contour.oval,contour.diagonal);
+ u(P,'materialScale',materialScale(c.width,c.height));
+ u(P,'seedSpacing',.075-.02*(+$('detail').value/100));
  g.uniform4f(loc(P,'avMass'),sound.sub,sound.bass,sound.flow,sound.voice);
  g.uniform4f(loc(P,'avFine'),sound.edge,sound.grain,sound.air,sound.tone);
  g.uniform4f(loc(P,'avDrive'),sound.body,sound.hit,sound.bounce,sound.tail);
+ g.uniform4f(loc(P,'avWave'),sound.front,sound.middle,sound.rear,sound.deep);
+ g.uniform3f(loc(P,'avTime'),sound.held,sound.recede,sound.texture);
  u(P,'avPhase',sound.phase);
- }{const d=window.axiomDream?axiomDream.frame():{pool:[0,0,.13],emerge:1,melt:0,shape:[1,0,0,0],lamt:0,lang:0,clarity:.5};g.uniform3f(loc(P,'pool'),d.pool[0],d.pool[1],d.pool[2]);u(P,'emerge',d.emerge);u(P,'melt',d.melt);g.uniform4f(loc(P,'lshape'),d.shape[0],d.shape[1],d.shape[2],d.shape[3]);u(P,'lamt',d.lamt);u(P,'lang',d.lang);u(P,'clar',d.clarity);}let fixed=+$('palette').value;for(let [k,v] of Object.entries({t:clock,m,seed,detail:val('detail'),low:lo,mid:mi,high:hi,intensity:val('intensity'),palA:fixed<0?pa:fixed,palB:fixed<0?pb:fixed,arc,zoom:cam.zoom,twist:cam.twist}))u(P,k,v);g.drawArrays(g.TRIANGLES,0,3);if(window.pulsePost)window.pulsePost.end();}else{cpuSim(Math.max(0,Math.round(steps/2)),feed,current,imprint);cpuFrame(m,arc,sound,bend,attack);}scope();}
+ }{const d=window.axiomDream?axiomDream.frame():{pool:[0,0,.13],emerge:1,melt:0,shape:[1,0,0,0],lamt:0,lang:0,clarity:.5};g.uniform3f(loc(P,'pool'),d.pool[0],d.pool[1],d.pool[2]);u(P,'emerge',d.emerge);u(P,'melt',d.melt);g.uniform4f(loc(P,'lshape'),d.shape[0],d.shape[1],d.shape[2],d.shape[3]);u(P,'lamt',d.lamt);u(P,'lang',d.lang);u(P,'clar',d.clarity);}let fixed=+$('palette').value;for(let [k,v] of Object.entries({t:clock,m,seed,detail:val('detail'),low:lo,mid:mi,high:hi,intensity:val('intensity'),palA:fixed<0?pa:fixed,palB:fixed<0?pb:fixed,arc,zoom:cam.zoom,twist:cam.twist}))u(P,k,v);g.drawArrays(g.TRIANGLES,0,3);if(window.pulsePost)window.pulsePost.end();}else{cpuSim(Math.max(0,Math.round(steps/2)),feed,current,imprint);cpuFrame(m,arc,sound,bend,attack,contour);}scope();}
 
 let clipPlans=[];let analysisBusy=false;let selectedClip=null;
 const presets=[{name:'MATTER / 物質',engines:[12,22,13,24,4,12],palette:2},{name:'GEOMETRY / 秩序',engines:[1,20,17,21,18,1],palette:0},{name:'LIFE / 創発',engines:[3,22,19,16,4,3],palette:4}];
 function clipSeed(buf,world,i){let h=(2166136261^world^i)>>>0;let ch=buf.getChannelData(0),step=Math.max(1,Math.floor(ch.length/4096));for(let j=0;j<ch.length;j+=step){h=Math.imul(h^Math.round(ch[j]*32767),16777619)>>>0;}return h||1;}function candidatePlans(buf,length){const sr=buf.sampleRate,channels=Array.from({length:buf.numberOfChannels},(_,i)=>buf.getChannelData(i));const hop=Math.max(1,Math.floor(sr*.25)),rms=[],flux=[];let prev=0;for(let i=0;i<buf.length;i+=hop){let sum=0,n=0;for(let j=i;j<Math.min(i+hop,buf.length);j+=8){let e=0;for(let ch of channels)e+=ch[j]*ch[j];sum+=e/channels.length;n++}let x=Math.sqrt(sum/Math.max(1,n));rms.push(x);flux.push(Math.max(0,x-prev));prev=x}let dur=Math.min(length,buf.duration),w=Math.max(1,Math.round(dur*4)),maxStart=Math.max(0,buf.duration-dur),maxR=rms.reduce((a,b)=>Math.max(a,b),.00001),candidates=[];for(let i=0;i<=Math.floor(maxStart*4);i+=4){let a=rms.slice(i,i+w),f=flux.slice(i,i+w);let mean=a.reduce((x,y)=>x+y,0)/Math.max(1,a.length),rise=f.reduce((x,y)=>x+y,0)/Math.max(1,f.length),variance=a.reduce((x,y)=>x+(y-mean)**2,0)/Math.max(1,a.length),early=f.slice(0,8).reduce((x,y)=>x+y,0)/8;let quiet=a.filter(x=>x<maxR*.08).length/Math.max(1,a.length);candidates.push({start:i/4,score:(mean*.5+rise*1.3+Math.sqrt(variance)*.45+early*.8)/maxR-quiet*.4});}candidates.sort((a,b)=>b.score-a.score);let picked=[];for(let c of candidates){if(picked.every(p=>Math.abs(c.start-p.start)>=dur*.55)){picked.push(c);if(picked.length===3)break}}while(picked.length<3)picked.push(candidates.find(c=>!picked.includes(c))||picked[0]||{start:0,score:0});return (activeGenome?[{name:"SIGNATURE / 進化系統",engines:[...activeGenome.engines],palette:activeGenome.palette},...presets.slice(1)]:presets).map((p,i)=>({name:p.name,engines:activeGenome&&i===0?p.engines.slice():p.engines.slice().sort((a,b)=>taste.likes[b]-taste.likes[a]),palette:p.palette,start:picked[i].start,duration:dur,score:+picked[i].score.toFixed(3),seed:activeGenome&&i===0?activeGenome.seed:clipSeed(buf,seedValue(),i),detail:val('detail'),intensity:val('intensity'),scope:val('scopelevel'),gain:val('gain'),coupling:val('coupling'),ecology:val('ecology'),inherit:val('inherit'),camera:+$('camera').value,materialDepth:val('materialDepth'),sonicForce:val('sonicForce'),optics:val('optics'),directorMemory:val('directorMemory'),longArc:+$('longArc').value}));}
-function showPlans(){let root=$('candidates');root.replaceChildren();clipPlans.forEach((p,i)=>{let el=document.createElement('div');el.className='candidate';let h=document.createElement('strong');h.textContent=`0${i+1} / ${p.name}`;let d=document.createElement('small');d.textContent=`${p.start.toFixed(1)} – ${(p.start+p.duration).toFixed(1)} 秒 · 音響スコア ${p.score}`;let btn=document.createElement('button');btn.textContent='PREVIEW / 選択';btn.onclick=async()=>{if(rec||offline||take||replay)return;$('worldseed').value=p.seed;rebuildWorld(false);selectedClip=p;$('startat').value=p.start;$('palette').value=p.palette;$('detail').value=(p.detail??.6)*100;$('coupling').value=(p.coupling??.65)*100;$('intensity').value=(p.intensity??.75)*100;$('inherit').value=(p.inherit??.5)*100;$('gain').value=(p.gain??1)*100;$('scopelevel').value=(p.scope??.22)*100;$('camera').value=p.camera??1;$('materialDepth').value=(p.materialDepth??.78)*100;$('sonicForce').value=(p.sonicForce??.75)*100;$('optics').value=(p.optics??.80)*100;$('directorMemory').value=(p.directorMemory??.85)*100;$('ecology').value=(p.ecology??0)*100;$('longArc').value=p.longArc??1;setAuto(true);a=p.engines[0];b=p.engines[1];$('a').value=a;$('b').value=b;age=0;duration=5;history=[a];if(source==='FILE'){try{await seekTo($('player'),p.start);await $('player').play()}catch(e){$('offlineinfo').textContent=e.message}}};el.append(h,d,btn);root.append(el)});$('saveplan').disabled=!clipPlans.length;}
+function showPlans(){let root=$('candidates');root.replaceChildren();clipPlans.forEach((p,i)=>{let el=document.createElement('div');el.className='candidate';let h=document.createElement('strong');h.textContent=`0${i+1} / ${p.name}`;let d=document.createElement('small');d.textContent=`${p.start.toFixed(1)} – ${(p.start+p.duration).toFixed(1)} 秒 · 音響スコア ${p.score}`;let btn=document.createElement('button');btn.textContent='PREVIEW / 選択';btn.onclick=async()=>{if(rec||offline||take||replay)return;$('worldseed').value=p.seed;rebuildWorld(false);selectedClip=p;$('startat').value=p.start;$('palette').value=p.palette;$('detail').value=(p.detail??.6)*100;$('coupling').value=(p.coupling??.65)*100;$('intensity').value=(p.intensity??.75)*100;$('inherit').value=(p.inherit??.5)*100;$('gain').value=(p.gain??1)*100;$('scopelevel').value=(p.scope??.22)*100;$('camera').value=p.camera??0;$('materialDepth').value=(p.materialDepth??.78)*100;$('sonicForce').value=(p.sonicForce??.75)*100;$('optics').value=(p.optics??.80)*100;$('directorMemory').value=(p.directorMemory??.85)*100;$('ecology').value=(p.ecology??0)*100;$('longArc').value=p.longArc??1;setAuto(true);a=p.engines[0];b=p.engines[1];$('a').value=a;$('b').value=b;age=0;duration=5;history=[a];if(source==='FILE'){try{await seekTo($('player'),p.start);await $('player').play()}catch(e){$('offlineinfo').textContent=e.message}}};el.append(h,d,btn);root.append(el)});$('saveplan').disabled=!clipPlans.length;}
 $('analyzeclips').onclick=async()=>{if(take||replay)return;if(!chosenFile||analysisBusy||rec){$('offlineinfo').textContent='先に音源ファイルを選択してください。';return}analysisBusy=true;$('analyzeclips').disabled=true;let f=chosenFile;try{$('offlineinfo').textContent='音源をデコード・区間解析中';let buf=await audioCtx().decodeAudioData(await f.arrayBuffer());if(f!==chosenFile)return;clipPlans=candidatePlans(buf,+$('length').value);showPlans();$('offlineinfo').textContent='候補3件を作成。短い音源は同区間を異なる演出で生成します。JSONを保存してオフラインレンダラーに渡せます。'}catch(e){$('offlineinfo').textContent='音源解析に失敗: '+e.message}finally{analysisBusy=false;$('analyzeclips').disabled=false}};
 $('saveplan').onclick=()=>{if(!clipPlans.length)return;const p={version:'1.3',dna:dnaObject(),audio:chosenFile?.name,format:$('format').value,height:+$('quality').value,fps:+$('recfps').value,clips:clipPlans};let u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),el=document.createElement('a');el.href=u;el.download='axiom-render-plan.json';el.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 let priorWorldSeed=null;let offlinePlan=null,offlineFrame=-1,offlineFps=30,offlineCanvas=null;
-window.axiomOffline={init(p,width,height,fps){if(rec||recPending||take||replay)throw Error('Stop recording or take');worldFrozen=false;priorWorldSeed=$('worldseed').value;offline=true;selectedClip=null;$('player').pause();offlinePlan=p;offlineFrame=-1;offlineFps=fps;randomState=(p.seed||1)>>>0;$('worldseed').value=randomState||1;seed=seedPhase(randomState);clock=age=lo=mi=hi=onset=energy=0;resetIntel();$('coupling').value=(p.coupling??.65)*100;$('ecology').value=(p.ecology??0)*100;$('inherit').value=(p.inherit??.5)*100;init();a=p.engines[0];b=p.engines[1];pa=pb=p.palette;history=[a];visits.fill(0);likes.fill(0);$('palette').value=p.palette;$('detail').value=(p.detail??.6)*100;$('intensity').value=(p.intensity??.75)*100;$('scopelevel').value=(p.scope??.22)*100;$('gain').value=(p.gain??1)*100;$('camera').value=p.camera??1;$('materialDepth').value=(p.materialDepth??.78)*100;$('sonicForce').value=(p.sonicForce??.75)*100;$('optics').value=(p.optics??.80)*100;$('directorMemory').value=(p.directorMemory??.85)*100;$('longArc').value=p.longArc??1;for(let canvas of [gpu?c:cpu,s]){canvas.width=width;canvas.height=height}if(!gpu){small.width=width<height?180:320;small.height=width<height?320:180;im=sc.createImageData(small.width,small.height)}offlineCanvas=document.createElement('canvas');offlineCanvas.width=width;offlineCanvas.height=height;return {gpu,width,height,fps}},step(i,f){if(!offline||i!==offlineFrame+1)throw Error('Non-sequential frame');offlineFrame=i;clock=i/offlineFps;let k=1-Math.exp(-5/offlineFps),gain=val('gain');lo=lerp(lo,clamp(f.low*gain),k);mi=lerp(mi,clamp(f.mid*gain),k);hi=lerp(hi,clamp(f.high*gain),k);onset=clamp(f.onset);energy=clamp(f.energy);w.set(f.wave);r.set(f.right);stereo=true;musicIntel(1/offlineFps,f);let total=offlinePlan.duration,segment=Math.min(offlinePlan.engines.length-2,Math.floor(clock/total*(offlinePlan.engines.length-1))),local=clock/total*(offlinePlan.engines.length-1)-segment;let nextA=offlinePlan.engines[segment];if(a!==nextA)transferWorld(a,nextA);a=nextA;b=offlinePlan.engines[segment+1];let m=ease(clamp((local-.30)/.70)),arc=.55+.45*Math.sin(Math.PI*clock/total)**2;renderScene(m,arc,Math.max(1,Math.round(180/offlineFps)));evaluateVisual();const q=offlineCanvas.getContext('2d');q.drawImage(gpu?c:cpu,0,0);q.drawImage(s,0,0);return offlineCanvas.toDataURL('image/png').split(',')[1]},stop(){offline=false;last=0;if(priorWorldSeed!==null){$('worldseed').value=priorWorldSeed;priorWorldSeed=null;rebuildWorld()}setFormat();}};
+window.axiomOffline={init(p,width,height,fps){if(rec||recPending||take||replay)throw Error('Stop recording or take');worldFrozen=false;priorWorldSeed=$('worldseed').value;offline=true;selectedClip=null;$('player').pause();offlinePlan=p;offlineFrame=-1;offlineFps=fps;randomState=(p.seed||1)>>>0;$('worldseed').value=randomState||1;seed=seedPhase(randomState);clock=age=lo=mi=hi=onset=energy=0;resetIntel();$('coupling').value=(p.coupling??.65)*100;$('ecology').value=(p.ecology??0)*100;$('inherit').value=(p.inherit??.5)*100;init();a=p.engines[0];b=p.engines[1];pa=pb=p.palette;history=[a];visits.fill(0);likes.fill(0);$('palette').value=p.palette;$('detail').value=(p.detail??.6)*100;$('intensity').value=(p.intensity??.75)*100;$('scopelevel').value=(p.scope??.22)*100;$('gain').value=(p.gain??1)*100;$('camera').value=p.camera??0;$('materialDepth').value=(p.materialDepth??.78)*100;$('sonicForce').value=(p.sonicForce??.75)*100;$('optics').value=(p.optics??.80)*100;$('directorMemory').value=(p.directorMemory??.85)*100;$('longArc').value=p.longArc??1;for(let canvas of [gpu?c:cpu,s]){canvas.width=width;canvas.height=height}if(!gpu){small.width=width<height?180:320;small.height=width<height?320:180;im=sc.createImageData(small.width,small.height)}offlineCanvas=document.createElement('canvas');offlineCanvas.width=width;offlineCanvas.height=height;return {gpu,width,height,fps}},step(i,f){if(!offline||i!==offlineFrame+1)throw Error('Non-sequential frame');offlineFrame=i;clock=i/offlineFps;let k=1-Math.exp(-5/offlineFps),gain=val('gain');lo=lerp(lo,clamp(f.low*gain),k);mi=lerp(mi,clamp(f.mid*gain),k);hi=lerp(hi,clamp(f.high*gain),k);onset=clamp(f.onset);energy=clamp(f.energy);w.set(f.wave);r.set(f.right);stereo=true;musicIntel(1/offlineFps,f);let total=offlinePlan.duration,segment=Math.min(offlinePlan.engines.length-2,Math.floor(clock/total*(offlinePlan.engines.length-1))),local=clock/total*(offlinePlan.engines.length-1)-segment;let nextA=offlinePlan.engines[segment];if(a!==nextA)transferWorld(a,nextA);a=nextA;b=offlinePlan.engines[segment+1];let m=ease(clamp((local-.30)/.70)),arc=.55+.45*Math.sin(Math.PI*clock/total)**2;renderScene(m,arc,Math.max(1,Math.round(180/offlineFps)));evaluateVisual();const q=offlineCanvas.getContext('2d');q.drawImage(gpu?c:cpu,0,0);q.drawImage(s,0,0);return offlineCanvas.toDataURL('image/png').split(',')[1]},stop(){offline=false;last=0;if(priorWorldSeed!==null){$('worldseed').value=priorWorldSeed;priorWorldSeed=null;rebuildWorld()}setFormat();}};
 
 $('applyseed').onclick=()=>{if(!rec&&!offline&&!take&&!replay)rebuildWorld()};$('rejectscene').onclick=()=>vote(-1);$('savedna').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(dnaObject(),null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='axiom-visual-dna.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('loaddna').onclick=()=>$('dnafile').click();$('dnafile').onchange=async()=>{let file=$('dnafile').files[0];if(!file||rec||offline||take||replay)return;try{if(file.size>100000)throw Error('DNA too large');applyDNA(JSON.parse(await file.text()));dnaStatus('DNA IMPORTED')}catch(e){dnaStatus(e.message)}$('dnafile').value=''};$('cleardna').onclick=()=>{if(rec||offline)return;taste={likes:Array(names.length).fill(0),pairs:{},votes:0};likes.fill(0);saveTaste();dnaStatus('TASTE CLEARED')};for(let id of dnaControls)$(id).addEventListener('change',saveTaste);try{let old=localStorage.getItem(dnaKey);if(old)applyDNA(JSON.parse(old));else rebuildWorld()}catch(e){dnaStatus('LOCAL STORAGE UNAVAILABLE')};window.axiomDNA={get:()=>dnaObject(),apply:applyDNA};window.axiom={getState:()=>({intel:{...intel},world:{mean: cbb.reduce((a,b)=>a+b,0)/CL,ink:cii.reduce((a,b)=>a+b,0)/CL},a,b,age,auto,hold,source,history:[...history],likes:[...likes],fps,gpu,recording:!!rec,format:$('format').value,recordedBytes:recBlob?.size||0,glError:gpu?g.getError():null}),next:advance};// WORLD INSTRUMENT — backend-native checkpoint and frame-event takes.
 let worldFrozen=false,take=null,completedTake=null,replay=null,pendingTransfers=[],midiAccess=null,oscTimer=null,oscGeneration=0;
@@ -1101,7 +1233,7 @@ window.axiomProjector={stats:()=>({open:!!(projWin&&!projWin.closed),frames:proj
 /* ===== /PROJECTOR ===== */
 
 /* ===== PULSE (m10) ===== */
-// 音の打撃（キック / スネア / ハット）を低遅延で検出し、ビート位相を予測して、映像の「衝撃」（ズームパンチ・揺れ・衝撃波・RGB ずれ・残像）を作る。
+// 音の打撃（キック / スネア / ハット）を低遅延で検出し、ビート位相を予測して、映像の「衝撃」（輪郭の膨張・変形・衝撃波・RGB ずれ・残像）を作る。
 // 解析：帯域フィルタ（Biquad）→ 時間領域の AnalyserNode。前回の解析以降の全サンプルの RMS を使う（スペクトルの平滑・窓の遅れが無い）。
 // 入力：ローカル音（ファイル・マイク）＝上記の解析、SAE / sound archeology ＝ AXIOM LINK の FEATURE（帯域・onset・bpm・beatPhase）、
 // それ以外（DEMO・リプレイ・オフライン書き出し）＝既存の lo/mi/hi/onset から同じ演出を決定的に作る。
@@ -1123,10 +1255,10 @@ const axiomPulse=(()=>{
  const OSR=100,OL=600,ons=new Float32Array(OL);let ow=0,oacc=0,tempoT=0,period=.5,phase=0,conf=0,beatN=0,lastIdx=0,downAcc=new Float32Array(4),linkBeat=false;
  const B={beatPulse:0,beatPhase:0,barPhase:0,bpm:0,conf:0};
  // 演出の状態
- const F={zoomMul:1,shakeX:0,shakeY:0,roll:0,flash:0,rgb:0,shockR:0,shockA:0,glitch:0,trails:0,fbZoom:1,fbRot:0,grain:.012};
+ const F={swell:0,pinch:0,zoomMul:1,shakeX:0,shakeY:0,roll:0,flash:0,rgb:0,shockR:0,shockA:0,glitch:0,trails:0,fbZoom:1,fbRot:0,grain:.012};
  let spx=0,spv=0,punch=0,trauma=0,flashEnv=0,lastFlash=-9,shockAge=9,shockAmp=0,glitchEnv=0,slowE=0,quietT=0,lastDrop=-99;
- const hist=[];let lastOut=null,drive={kick:0,snare:0,hat:0,kickEnv:0,energyEnv:0,lowEnv:0,midEnv:0,highEnv:0,beatPulse:0};
- const hash=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)},noise=(t,s)=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return (hash(i+s*17.3)*(1-u)+hash(i+1+s*17.3)*u)*2-1};
+ const hist=[],silentDrive={motion:null,space:null,level:0,rise:0,kick:0,snare:0,hat:0,kickEnv:0,energyEnv:0,lowEnv:0,midEnv:0,highEnv:0,beatPulse:0};
+ let lastOut=null,drive={...silentDrive};
  function mode(){if(offline||replay)return 'fallback';if(an&&nodes)return 'live';if(typeof linkLive!=='undefined'&&linkLive&&linkIn&&!linkIn.autonomous)return 'link';return an?'fallback':'demo'}
  function measureLive(dt){const sr=ac.sampleRate,n=Math.max(128,Math.min(2048,Math.max(512,Math.round((ac.currentTime-nodes.last)*sr)||Math.round(dt*sr))));nodes.last=ac.currentTime;const out={};
   for(const k of [...BANDS,'all']){nodes.A[k].getFloatTimeDomainData(buf);let s=0;for(let i=2048-n;i<2048;i++)s+=buf[i]*buf[i];out[k]=Math.sqrt(s/n)}return out}
@@ -1170,8 +1302,9 @@ const axiomPulse=(()=>{
   const fg=window.axiomMod?axiomMod.flashGate():1;if(kh>.6&&T-lastFlash>.34&&fg>0){lastFlash=T;flashEnv=.28*kh*Math.min(1.4,I)*fg}
   if(kh){shockAge=0;shockAmp=kh*Math.min(1.5,I)}if(d.snareHit>.75&&I>.5&&fg>.5)glitchEnv=Math.max(glitchEnv,d.snareHit*Math.min(1.2,I)*fg);
   const guard=typeof flashGuard!=='undefined'&&flashGuard.engaged;
-  Object.assign(F,{zoomMul:Math.exp(-(.13*punch+.3*spx)*I),shakeX:sh*.07*noise(T*22,1),shakeY:sh*.07*noise(T*22,2),roll:sh*.06*noise(T*17,3),flash:guard?0:flashEnv,rgb:Math.min(.02,.0045*I*(d.snare+.6*d.kick+.35*d.hat)+.0015*I*d.highEnv),
-   shockR:.1+shockAge*2.2,shockA:shockAmp*Math.exp(-shockAge*5),glitch:guard?0:glitchEnv,trails:P.on?Math.max(0,Math.min(.95,P.trails*(.85+.2*d.energyEnv)+(window.axiomMod?axiomMod.out.trails+.2*axiomMod.soft():0))):0,fbZoom:1.003+.022*d.kickEnv*I,fbRot:.0035*I*(d.midEnv-.35),grain:.005});}
+  // Keep legacy camera telemetry neutral. Route attack and snare energy into the silhouette.
+  Object.assign(F,{swell:clamp((punch+.9*spx)*I,0,1.25),pinch:sh,flash:guard?0:flashEnv,rgb:Math.min(.02,.0045*I*(d.snare+.6*d.kick+.35*d.hat)+.0015*I*d.highEnv),
+   shockR:.1+shockAge*2.2,shockA:shockAmp*Math.exp(-shockAge*5),glitch:guard?0:glitchEnv,trails:P.on?Math.max(0,Math.min(.95,P.trails*(.85+.2*d.energyEnv)+(window.axiomMod?axiomMod.out.trails+.2*axiomMod.soft():0))):0,fbZoom:1,fbRot:0,grain:.005});}
  // The seven power fractions only distribute force. The magnitude stays tied
  // to absolute RMS, so a quiet note cannot become a full-scale hit.
  const power=new Float64Array(7),bands=new Float64Array(7);
@@ -1222,7 +1355,47 @@ const axiomPulse=(()=>{
  }
  let level=0,baseline=0,rise=0,mean=0,quiet=0,sustain=0,trace=0,longTrace=0;
  let previous=0,spring=0,velocity=0,wavePhase=0,volumeSource='';
+ // A short history of pressure, not PCM or rendered frames. Interpolate in
+ // seconds so a dropped frame cannot stretch the travel time of a wave.
+ const depthTime=new Float64Array(256),depthValue=new Float32Array(256);
+ let depthCount=0,pressure=0,held=0,recede=0,texture=0,brightness=0;
+ function delayedPressure(age){
+  const target=T-age,oldest=Math.max(0,depthCount-depthTime.length);
+  for(let n=depthCount-2;n>=oldest;n--){
+   const i=n%256,j=(n+1)%256;
+   if(depthTime[i]<=target){
+    // After a stall, don't smear a new attack backwards through the gap.
+    const span=Math.min(.1,depthTime[j]-depthTime[i]);
+    const f=1-(depthTime[j]-target)/span;
+    return lerp(depthValue[i],depthValue[j],clamp(f));
+   }
+  }
+  return 0;
+ }
+ function depthStep(dt,src){
+  const demo=src==='demo';
+  const amp=demo?clamp(.55*energy+.25*lo):level;
+  const bass=demo?lo:clamp(bands[0]+bands[1]+.45*bands[2]);
+  const top=demo?hi:clamp(.42*bands[4]+.76*bands[5]+bands[6]);
+  const impact=P.on?Math.min(1.5,P.impact):0;
+  const attack=impact*(demo?D.kick.v:rise);
+  const follow=(a,b,tau)=>lerp(a,b,1-Math.exp(-dt/tau));
+  // Low notes press into the surface. Spectral changes raise fine ridges
+  // even when the RMS stays constant. A sustained note opens the interior.
+  const shift=Math.abs(top-brightness);
+  brightness=follow(brightness,top,.21);
+  const force=clamp(amp*(.38+.46*bass)+attack*(.54+.28*bass));
+  pressure=follow(pressure,force,force>pressure ? .024 : .13);
+  texture=follow(texture,clamp(amp*(.76*top+.94*shift)),.072);
+  held=follow(held,amp*(1-.46*clamp(attack)),amp>held ? .68 : .38);
+  recede=follow(recede,clamp(2.3*(held-amp)),.105);
+  const i=depthCount++%256;
+  depthTime[i]=T;depthValue[i]=pressure;
+  return {front:pressure,middle:delayedPressure(.14),rear:delayedPressure(.32),
+          deep:delayedPressure(.56),held,recede,texture};
+ }
  function clearVolume(){
+  depthCount=pressure=held=recede=texture=brightness=0;
   level=baseline=rise=mean=quiet=sustain=trace=longTrace=previous=spring=velocity=wavePhase=note=0;
   bands.fill(0);hist.length=0;lastOut=null;
  }
@@ -1270,10 +1443,16 @@ const axiomPulse=(()=>{
   wavePhase+=dt*(1.3*level+2.8*rise+.85*sustain+.55*trace*L.memory)*L.flow;
   return {bands:Array.from(bands),wavePhase,trace,longTrace,note,rebound:clamp(spring-level,-.45,.45)};
  }
- const emptyForm={sub:0,bass:0,flow:0,voice:0,edge:0,grain:0,air:0,tone:0,body:0,hit:0,bounce:0,tail:0,phase:0,bend:0,attack:0};
+ const emptyForm={sub:0,bass:0,flow:0,voice:0,edge:0,grain:0,air:0,tone:0,body:0,hit:0,bounce:0,tail:0,phase:0,bend:0,attack:0,front:0,middle:0,rear:0,deep:0,held:0,recede:0,texture:0};
  function form(){
   const L=window.axiomLumen?.params,m=drive.motion;
-  if(!m||!L?.on||!L.react||!L.deform||mode()==='demo')return emptyForm;
+  if(!L?.on||!L.react||!L.deform||!drive.space)return emptyForm;
+  const h=drive.space,k=contourGain(L)*L.depthMotion;
+  const late=Math.min(1.5,L.memory);
+  const layers={front:clamp(k*h.front),middle:clamp(k*h.middle*late),
+   rear:clamp(k*h.rear*late),deep:clamp(k*h.deep*late),held:clamp(k*h.held*late),
+   recede:clamp(k*h.recede*late),texture:clamp(k*h.texture)};
+  if(!m||mode()==='demo')return {...emptyForm,...layers};
   const strength=Math.min(1.65,L.react*L.deform)*((comfortOn17||flashGuard.engaged) ? .4 : 1);
   const [sub,bass,flow,voice,edge,grain,air]=m.bands;
   const low=clamp(sub+bass+.55*flow),fine=clamp(edge+grain+air);
@@ -1286,43 +1465,47 @@ const axiomPulse=(()=>{
    sub:force*sub,bass:force*bass,flow:force*flow*L.flow,voice:force*voice,
    edge:force*edge,grain:force*grain,air:force*air,
    tone:force*clamp(.16*flow+.42*voice+.62*edge+.81*grain+air+.32*m.note),
-   body,hit,bounce,tail,phase:m.wavePhase,
+   ...layers,body,hit,bounce,tail,phase:m.wavePhase,
    bend:(.47+.16*low-.27*fine)*body+.09*bounce,
    attack:(.23+.06*low-.12*fine)*hit
   };
  }
  function bend(){const f=form();return [f.bend,f.attack]}
- function step(dt){dt=Math.max(0,Math.min(.1,dt||0));if(!dt)return F;T+=dt;trig.kick=trig.snare=trig.hat=0;const src=mode();
+ function step(elapsed){
+  if(!(elapsed>0)||!Number.isFinite(elapsed))return F;
+  // Keep the dynamics bounded but let the audio envelope and delay lines
+  // follow the real source clock at frame rates below 10 Hz.
+  if(elapsed>1)clearVolume();
+  const dt=Math.min(.1,elapsed),audioDt=Math.min(1,elapsed);
+  T+=audioDt;trig.kick=trig.snare=trig.hat=0;const src=mode();
   let m=src==='live'?measureLive(dt):src==='link'?measureLink():measureFallback();if(!m)m=measureFallback();analyse(m,dt,src);tempo(dt,m);
   for(const d of Object.values(D))d.v*=Math.exp(-dt*d.decay);
-  const motion=volumeStep(E.all.rms,dt,src);
-  const now={T,motion,level,rise,kick:D.kick.v,snare:D.snare.v,hat:D.hat.v,kickHit:trig.kick,snareHit:trig.snare,hatHit:trig.hat,kickEnv:E.low.env,lowEnv:E.low.env,midEnv:E.mid.env,highEnv:E.high.env,energyEnv:E.all.env,beatPulse:B.beatPulse,beatHit:B.fired?B.beatPulse:0};
+  const motion=volumeStep(E.all.rms,audioDt,src);
+  const now={T,motion,space:depthStep(audioDt,src),level,rise,kick:D.kick.v,snare:D.snare.v,hat:D.hat.v,kickHit:trig.kick,snareHit:trig.snare,hatHit:trig.hat,kickEnv:E.low.env,lowEnv:E.low.env,midEnv:E.mid.env,highEnv:E.high.env,energyEnv:E.all.env,beatPulse:B.beatPulse,beatHit:B.fired?B.beatPulse:0};
   hist.push(now);const delay=src==='live'&&!offline?Math.max(0,P.offsetMs/1000+(monitor?Math.max(0,(ac.outputLatency||0)+(ac.baseLatency||0)-.034):0)):Math.max(0,P.offsetMs/1000);
   // 同期補正の遅延線：時刻が来た分を取り出し、その間の打撃はまとめて渡す（取りこぼし防止）
   const hits={kickHit:0,snareHit:0,hatHit:0,beatHit:0};let cur=null;while(hist.length&&hist[0].T<=T-delay+1e-9){cur=hist.shift();for(const k in hits)hits[k]=Math.max(hits[k],cur[k])}if(hist.length>240)hist.splice(0,hist.length-240);
-  if(cur)lastOut=cur;drive={...(lastOut||now),...hits};
+  if(cur)lastOut=cur;drive={...(lastOut||silentDrive),...hits};
   // 盛り上がり（静かな後の急な上昇）で演出を切り替える
   slowE+=(E.all.env-slowE)*(1-Math.exp(-dt/3));quietT=E.all.env<.35?quietT+dt:Math.max(0,quietT-dt*.5);
   if(src!=='fallback'&&src!=='demo'&&quietT>2&&E.all.env>.8&&drive.kickHit&&T-lastDrop>8){lastDrop=T;quietT=0;drive.drop=1;if(auto&&!hold&&!selectedClip&&!rec){force=true}spv+=4*P.impact}
   effects(drive,dt);
   if(src==='live'||src==='link'){onset=Math.max(onset,drive.kick*.9,drive.snare*.7);if(conf>intel.confidence&&B.bpm){intel.bpm=B.bpm;intel.confidence=conf}}
   return F}
- function reset(){clearVolume();drive.motion=null;drive.level=drive.rise=0;T=0;spx=spv=punch=trauma=flashEnv=glitchEnv=shockAmp=0;shockAge=9;lastFlash=-9;ow=0;oacc=0;phase=0;lastIdx=0;beatN=0;conf=0;period=.5;downAcc.fill(0);for(const e of Object.values(E))Object.assign(e,{rms:0,db:-100,ref:-100,lin:0,inc:0,peak:1e-4,env:0,rise:0,dev:1.5});for(const d of Object.values(D)){d.v=0;d.last=-9}demoNext=0;demoN=0;Object.assign(B,{beatPulse:0,beatPhase:0,barPhase:0,bpm:0,conf:0})}
+ function reset(){clearVolume();drive={...silentDrive};T=0;F.swell=F.pinch=spx=spv=punch=trauma=flashEnv=glitchEnv=shockAmp=0;shockAge=9;lastFlash=-9;ow=0;oacc=0;phase=0;lastIdx=0;beatN=0;conf=0;period=.5;downAcc.fill(0);for(const e of Object.values(E))Object.assign(e,{rms:0,db:-100,ref:-100,lin:0,inc:0,peak:1e-4,env:0,rise:0,dev:1.5});for(const d of Object.values(D)){d.v=0;d.last=-9}demoNext=0;demoN=0;Object.assign(B,{beatPulse:0,beatPhase:0,barPhase:0,bpm:0,conf:0})}
  function manualHit(s=1){D.kick.v=Math.max(D.kick.v,s);punch=Math.max(punch,s);spv+=3*s;trauma=Math.min(1,trauma+.35*s);shockAge=0;shockAmp=s;if(T-lastFlash>.34){lastFlash=T;flashEnv=.25*s}}
  return {step,reset,bend,form,attach:attachNodes,detach:detachNodes,fx:F,beat:B,params:P,save,set(k,v){P[k]=v;save()},hit:manualHit,mode,
   probe:()=>({kick:drive.kick,snare:drive.snare,hat:drive.hat,kickEnv:drive.kickEnv,energyEnv:drive.energyEnv,beatPulse:drive.beatPulse}),
   stats:()=>({mode:mode(),bend:bend(),bpm:B.bpm,conf:B.conf,beatPhase:B.beatPhase,barPhase:B.barPhase,period,linkBeat,kick:drive.kick,snare:drive.snare,hat:drive.hat,env:{low:E.low.env,mid:E.mid.env,high:E.high.env,all:E.all.env},fx:{...F},params:{...P}})};
 })();
 window.axiomPulse=axiomPulse;
-// カメラに衝撃（ズームパンチ・揺れ・回転）を足す（GPU と CPU の両方に効く）
-cameraAt=(base=>T=>{const c=base(T),f=axiomPulse.fx;return {...c,zoom:c.zoom*f.zoomMul,twist:c.twist+f.roll,x:c.x+f.shakeX,y:c.y+f.shakeY}})(cameraAt);
 // 後処理パス（GPU）：RGB ずれ・衝撃波・スライスのグリッチ・露光・残像フィードバック
 const pulsePost=(()=>{if(!gpu)return {begin(){g&&g.bindFramebuffer(g.FRAMEBUFFER,null)},end(){}};
  const pfs=`#version 300 es
 precision highp float;uniform sampler2D scene,fb;uniform vec2 res;uniform float t,rgb,flash,shockR,shockA,glitch,trails,fbZoom,fbRot,grain;out vec4 frag;
 float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
-void main(){vec2 uv=gl_FragCoord.xy/res;float asp=res.x/res.y;float row=floor(uv.y*28.),tk=floor(t*24.);float gs=glitch*step(.62,h1(row+tk*7.1));uv.x+=(h1(row*3.7+tk)-.5)*.16*gs;
-vec2 c=(uv-.5)*vec2(asp,1.);float r=length(c);vec2 dir=r>1e-4?c/r:vec2(0.);float ring=shockA*exp(-pow((r-shockR)*12.,2.));vec2 q=uv-dir*ring*.03/vec2(asp,1.);
+void main(){vec2 uv=gl_FragCoord.xy/res;float asp=res.x/res.y;float row=floor(uv.y*28.),tk=floor(t*24.);float gs=glitch*step(.62,h1(row+tk*7.1));uv.x+=(h1(row*3.7+tk)-.5)*.003*gs;
+vec2 c=(uv-.5)*vec2(asp,1.);float r=length(c);vec2 dir=r>1e-4?c/r:vec2(0.);float ring=shockA*exp(-pow((r-shockR)*12.,2.));vec2 q=uv-dir*ring*.004/vec2(asp,1.);
 vec2 off=c*rgb/vec2(asp,1.);vec3 col=vec3(texture(scene,q+off).r,texture(scene,q).g,texture(scene,q-off).b);col+=col*ring*.5;
 vec2 fc=(uv-.5)*vec2(asp,1.);float cs=cos(fbRot),sn=sin(fbRot);fc=mat2(cs,-sn,sn,cs)*fc/fbZoom/vec2(asp,1.);vec3 pv=texture(fb,fc+.5).rgb;
 col=max(col,pv*trails);col*=1.+flash;col+=(h1(dot(gl_FragCoord.xy,vec2(.1031,.3713))+fract(t*7.))-.5)*grain;frag=vec4(clamp(col,0.,1.),1.);}`;
@@ -1347,7 +1530,7 @@ window.pulsePost=pulsePost;window.pulseTick=pulseTick;
 // 光と色・画面全体の音反応・小節で切る編集。
 // GPU：場面を浮動小数（RGBA16F）に描き、自動露出（画面の平均の明るさを GPU 上で追う）→ 多段の発光（ブルーム）→ ACES トーンマップ →
 // 場面の配色（影と光の色）→ 打撃の演出（RGB ずれ・衝撃波・グリッチ・露光・残像）。全体反応：音で画面全体の座標を歪め、明るさと発光を脈打たせる。
-const deformationDefaults={deform:1,elasticity:1,flow:1,memory:1};
+const deformationDefaults={deform:1,elasticity:1,flow:1,memory:1,depthMotion:1};
 const validDeformation=v=>Number.isFinite(v)&&v>=0&&v<=2;
 const axiomLumen=(()=>{
  const LOOKS=[
@@ -1390,7 +1573,7 @@ const axiomLumen=(()=>{
   lookT=Math.min(1,lookT+dt/4);const k=1-Math.exp(-dt/1.6),S=SHOTS[shot.i];shot.z+=(S[0]-shot.z)*k;shot.r+=(S[1]-shot.r)*k;shot.x+=(S[2]-shot.x)*k;shot.y+=(S[3]-shot.y)*k;
   if(offline||replay||!P.cut)return;const s=axiomPulse.stats();if(!(s.bpm>0&&s.conf>.45)){E.lastPhase=s.barPhase;return}
   if(s.barPhase+.5<E.lastPhase){E.bars++;
-   if(E.bars%4===0&&auto&&!hold&&!selectedClip){let n;do n=Math.floor(rng()*SHOTS.length);while(n===shot.i);shot.i=n}
+   if(E.bars%4===0&&+$('camera').value!==0&&auto&&!hold&&!selectedClip){let n;do n=Math.floor(rng()*SHOTS.length);while(n===shot.i);shot.i=n}
    if(E.bars%8===0){nextAutoLook();E.cuts++}}
   E.lastPhase=s.barPhase}
  function snapshot(){
@@ -1408,7 +1591,7 @@ const axiomLumen=(()=>{
  return {snapshot,prepare,LOOKS,params:P,save,set(k,v){P[k]=v;if(k==='look')setLook(v);save()},look:lookNow,lookName:()=>lookTo.name,step:editStep,shot,edit:E,nextLook:nextAutoLook,setSoft,soft:()=>autoSoft,resetAuto(){autoSoft=false;autoLook=0;if(P.look==='auto')setLook('auto');lookFrom=lookTo;lookT=1}};
 })();
 window.axiomLumen=axiomLumen;
-cameraAt=(base=>T=>{const c=base(T),s=axiomLumen.shot;return {...c,zoom:c.zoom*s.z,twist:c.twist+s.r,x:c.x+s.x,y:c.y+s.y}})(cameraAt);
+cameraAt=(base=>T=>{const c=base(T);if(+$('camera').value===0)return c;const s=axiomLumen.shot;return {...c,zoom:c.zoom*s.z,twist:c.twist+s.r,x:c.x+s.x,y:c.y+s.y}})(cameraAt);
 const lumenPost=(()=>{const off={begin(){g&&g.bindFramebuffer(g.FRAMEBUFFER,null)},end(){},stats:()=>({active:false})};if(!gpu)return off;
  const half=!!g.getExtension('EXT_color_buffer_float');
  const H=`#version 300 es
@@ -1428,8 +1611,8 @@ c+=2.*(texture(src,uv+texel*vec2(-1,-1)).rgb+texture(src,uv+texel*vec2(1,-1)).rg
 float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(1.87));}
-void main(){vec2 uv=gl_FragCoord.xy/res;float asp=res.x/res.y;float row=floor(uv.y*28.),tk=floor(t*24.);float gs=glitch*step(.62,h1(row+tk*7.1));uv.x+=(h1(row*3.7+tk)-.5)*.16*gs;
-vec2 c=(uv-.5)*vec2(asp,1.)-ctr;float r=length(c),rv=length((uv-.5)*vec2(asp,1.));vec2 dir=r>1e-4?c/r:vec2(0.);float ring=shockA*exp(-pow((r-shockR)*12.,2.));vec2 q=uv-dir*ring*.03/vec2(asp,1.);
+void main(){vec2 uv=gl_FragCoord.xy/res;float asp=res.x/res.y;float row=floor(uv.y*28.),tk=floor(t*24.);float gs=glitch*step(.62,h1(row+tk*7.1));uv.x+=(h1(row*3.7+tk)-.5)*.003*gs;
+vec2 c=(uv-.5)*vec2(asp,1.)-ctr;float r=length(c),rv=length((uv-.5)*vec2(asp,1.));vec2 dir=r>1e-4?c/r:vec2(0.);float ring=shockA*exp(-pow((r-shockR)*12.,2.));vec2 q=uv-dir*ring*.004/vec2(asp,1.);
 vec2 off=c*rgb/vec2(asp,1.);vec3 s=vec3(texture(scene,q+off).r,texture(scene,q).g,texture(scene,q-off).b);vec3 col;
 if(hdr>.5){float exv=clamp(.13/max(texture(lum,vec2(.5)).r,1e-4),.45,6.)*ev*(1.+react*(.45*kick+.3*energy));vec3 x=lin(s)*exv;x+=texture(bloom,uv).rgb*bloomAmt*(1.+react*.8*kick);x*=1.+ring*.6;
  col=aces(x*1.1);col=pow(col,vec3(1./2.2));col=mix(col,col*col*(3.-2.*col),.4);}else{col=s*(1.+ring*.5);}
@@ -1472,7 +1655,11 @@ window.pulsePost=lumenPost;window.lumenPost=lumenPost;
 {const t0=window.pulseTick;window.pulseTick=function(){const before=clock-(axiomLumen._c??clock);axiomLumen._c=clock;t0();axiomLumen.step(Math.max(0,Math.min(.1,before)))}}
 {const s0=window.axiomOffline.init;window.axiomOffline.init=function(){axiomLumen.shot.i=0;Object.assign(axiomLumen.shot,{z:1,r:0,x:0,y:0});axiomLumen.edit.bars=0;return s0.apply(this,arguments)}}
 // 画面全体の音反応：シェーダーへ渡す座標の歪み（低音でうねり、キックで波紋）
-function lumenWarp(){const L=axiomLumen.params,s=axiomPulse.stats(),R=L.on?L.react:0;return [R*(.1*s.env.low+.28*Math.min(1,s.kick)),R*.045*Math.min(1,s.kick+.4*s.snare)]}
+function lumenWarp(){
+ const L=axiomLumen.params,s=axiomPulse.stats();
+ const R=contourGain(L);
+ return [R*(.019*s.env.low+.012*Math.min(1,s.kick)),R*.026*Math.min(1,s.kick+.4*s.snare)];
+}
 /* ===== /LUMEN ===== */
 
 /* ===== LINES (m14) ===== */
@@ -1555,11 +1742,11 @@ window.axiomScope=axiomScope;
 axiomOffline.init=(base=>function(...a){axiomScope.reset();return base.apply(this,a)})(axiomOffline.init);
 
 /* ===== AUTO MOD (m15) ===== */
-// 音で動かす：作ってあるパラメーター（細かさ・強さ・物質感・光学・音の力・相互作用・寄り・回転・発光・彩度・色相・露出・うねり・残像）を
+// 音で動かす：作ってあるパラメーター（細かさ・強さ・物質感・光学・音の力・相互作用・膨らみ・輪郭のひずみ・発光・彩度・色相・露出・うねり・残像）を
 // 音の特徴（低音・中音・高音・音量・キック・スネア・ハット・明るさ・うねり・小節）で自動に動かす。
 // 割り当ては 8 小節ごと（拍が無い時は 12 秒ごと）に入れ替わるので、同じ揺れだけにならない。
 // 音の性格：打撃が少なく立ち上がりがなだらかな音（自然音・柔らかい音）ほど「やわらか」。やわらかい時は淡い配色、
-// 揺れ・露光・グリッチ・衝撃波を抑え、ゆっくりした源（うねり・小節・高音の平均）でゆっくり動かす。
+// 膨張・露光・グリッチ・衝撃波を抑え、ゆっくりした源（うねり・小節・高音の平均）でゆっくり動かす。
 const axiomMod=(()=>{
  const P={on:true,amount:1,character:'auto',lock:false};
  try{Object.assign(P,JSON.parse(localStorage.getItem('av.mod')||'{}'))}catch(e){}
@@ -1569,7 +1756,7 @@ const axiomMod=(()=>{
   {id:'detail',name:'細かさ',kind:'val',depth:.28},{id:'intensity',name:'強さ',kind:'val',depth:.22},
   {id:'materialDepth',name:'物質感',kind:'val',depth:.35},{id:'optics',name:'光学',kind:'val',depth:.35},
   {id:'sonicForce',name:'音の力',kind:'val',depth:.35},{id:'coupling',name:'相互作用',kind:'val',depth:.3},
-  {id:'zoom',name:'寄り',depth:.16},{id:'twist',name:'回転',depth:.35},{id:'bloom',name:'発光',depth:.9},
+  {id:'zoom',name:'膨らみ',depth:.16},{id:'twist',name:'輪郭のひずみ',depth:.35},{id:'bloom',name:'発光',depth:.9},
   {id:'sat',name:'彩度',depth:.35},{id:'hue',name:'色相',depth:.22},{id:'ev',name:'露出',depth:.6},
   {id:'warp',name:'うねり',depth:.12},{id:'trails',name:'残像',depth:.35},
   // m17：各カードのつまみ（SHAPE・LINES・PULSE）と光の残響・中央の光・抽象↔具体
@@ -1589,8 +1776,8 @@ const axiomMod=(()=>{
  // Live scores use the same crossfade and saved route format as AUTO.
  const scores={
   tide:{label:'波',note:'低音でうねり、中音で奥行き、高音で水面の光。',pairs:[['low','warp'],['mid','materialDepth'],['high','bloom'],['energy','reverb']]},
-  prism:{label:'光',note:'低音で寄り、中音で色づき、高音で細部が浮かぶ。',pairs:[['low','zoom'],['mid','sat'],['high','detail'],['high','light']]},
-  beat:{label:'拍',note:'キックで寄り、スネアで残像、ハットで発光。',pairs:[['kick','zoom'],['snare','trails'],['hat','bloom'],['energy','intensity']]}
+  prism:{label:'光',note:'低音で膨らみ、中音で色づき、高音で細部が浮かぶ。',pairs:[['low','zoom'],['mid','sat'],['high','detail'],['high','light']]},
+  beat:{label:'拍',note:'キックで膨らみ、スネアで残像、ハットで発光。',pairs:[['kick','zoom'],['snare','trails'],['hat','bloom'],['energy','intensity']]}
  };
  function scoreName(){
   if(!P.lock)return 'auto';
@@ -1643,7 +1830,7 @@ const axiomMod=(()=>{
   // 出力はもう一段なめらかに（はっきり 0.12 秒、やわらか 0.5 秒）。打撃の源は速いまま通す
   const k=1-Math.exp(-dt/(.12+.38*soft));for(const id of new Set([...Object.keys(rawOff),...Object.keys(off)]))off[id]=(off[id]||0)+((rawOff[id]||0)-(off[id]||0))*k;
   for(const id in out)out[id]+=((rawOut[id]||0)-out[id])*k}
- // 打撃の演出（揺れ・露光・グリッチ・衝撃波）の倍率：やわらかいほど小さく
+ // 打撃の演出（膨張・露光・グリッチ・衝撃波）の倍率：やわらかいほど小さく
  function reset(){for(const k in off)off[k]=0;for(const k in out)out[k]=0;fading=[];for(const k in S)S[k]=k==='bright'?.5:0;for(const k in norm)delete norm[k];soft=softRaw=.5;onsetRate=jag=prevE=slowE=0;pk=ps=0;isSoft=false;lastBar=-1;bars=since=0;if(window.axiomLumen&&axiomLumen.resetAuto)axiomLumen.resetAuto();const score=scores[scoreName()];routes=[];pickRoutes(score?.pairs);fading=[]}
  const punchScale=()=>Math.max(0,(1-.85*soft)*(1+out.impact));
  // 点滅（露光）とグリッチは「はっきり」と分かってから（最初は中間 0.5 から始まるので、判定がつくまで点滅しない）
@@ -1680,10 +1867,9 @@ const axiomMod=(()=>{
   stats:()=>({soft:+soft.toFixed(3),softRaw:+softRaw.toFixed(3),isSoft,onsetRate:+onsetRate.toFixed(2),jag:+jag.toFixed(2),changes,routes:routes.map(r=>`${r.s.id}>${r.t.id}`),fading:fading.length,off:{...off},out:{...out}})};
 })();
 window.axiomMod=axiomMod;
-// 描画への接続：PULSE の打撃演出・うねり・残像・カメラ
+// 描画への接続：PULSE の打撃演出・うねり・残像・輪郭
 pulseTick=(base=>function(){base();const dt=offline?1/offlineFps:Math.max(0,Math.min(.1,clock-(pulseTick.lastC??clock)));pulseTick.lastC=clock;axiomMod.step(dt||1/60)})(pulseTick);
-lumenWarp=(base=>()=>{const w=base(),s=axiomMod.soft(),k=axiomMod.params.on?1:0;return [w[0]*(1-.45*s)*.75+k*Math.max(0,axiomMod.out.warp),w[1]*(1-.9*s)]})(lumenWarp);
-cameraAt=(base=>T=>{const c=base(T),o=axiomMod.out;return {...c,zoom:c.zoom*(1+o.zoom),twist:c.twist+o.twist}})(cameraAt);
+lumenWarp=(base=>()=>{const w=base(),s=axiomMod.soft(),k=axiomMod.params.on?1:0;return [w[0]*(1-.45*s)*.75+k*.2*Math.max(0,axiomMod.out.warp),w[1]*(1-.9*s)]})(lumenWarp);
 axiomOffline.init=(base=>function(...a){const r=base.apply(this,a);axiomMod.reset();return r})(axiomOffline.init);
 
 /* ===== DREAM (m16, m17) ===== */
@@ -1879,7 +2065,7 @@ if(/[?&]mode=reel\b/.test(location.search)){const F=$('format');F.value='portrai
 (()=>{const mk=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))e.setAttribute(n,v);e.append(...k);return e};
 const panel=$('avPanel'),stage=$('stage'),P=axiomPulse;if(!panel)return;
 // 反応のカード：打撃ランプ・ビート・BPM・つまみ
-const card=mk('div',{class:'avCard',id:'avPulse'}),h=mk('h3',{},'PULSE / 音の反応'),tog=mk('button',{type:'button',class:'avMini',title:'音の衝撃の演出（ズーム・揺れ・残像）'});
+const card=mk('div',{class:'avCard',id:'avPulse'}),h=mk('h3',{},'PULSE / 音の反応'),tog=mk('button',{type:'button',class:'avMini',title:'音の衝撃の演出（膨張・変形・残像）'});
 h.append(tog);card.append(h);
 const lamps=mk('div',{class:'avLamps','aria-hidden':'true'}),L={};for(const[k,t]of [['kick','KICK'],['snare','SNARE'],['hat','HAT']]){L[k]=mk('span',{class:'avLamp'},mk('i'),t);lamps.append(L[k])}
 const beats=mk('span',{class:'avBeats'});for(let i=0;i<4;i++)beats.append(mk('i'));const bpm=mk('span',{class:'avBpm'},'— BPM');lamps.append(beats,bpm);
@@ -1932,10 +2118,10 @@ function knob(label,sub,key,min,max,scale,fmt,group=macro){const r=mk('input',{t
 knob('全体反応','REACT','react',0,200,100,v=>v+'%');knob('露出','EXPOSURE','ev',-200,300,100,v=>(v>=0?'+':'')+(v/100).toFixed(1)+' EV');knob('発光','BLOOM','bloom',0,200,100,v=>v+'%');knob('彩度','SATURATION','sat',0,200,100,v=>v+'%');
 const shape=mk('div',{class:'avMacro'});
 card.append(mk('details',{id:'avDeform'},mk('summary',{},'音による変形'),
- mk('p',{class:'avNote'},'音が鳴るときの形の変化と、音が消えた後の戻り方を調整します。'),shape));
-for(const [label,sub,key] of [['変形量','DEFORM','deform'],['弾み','ELASTICITY','elasticity'],['流れ','FLOW','flow'],['余韻','MEMORY','memory']])
+ mk('p',{class:'avNote'},'奥行きで音が手前から奥に伝わる強さを、余韻で音が消えた後の残り方を調整します。'),shape));
+for(const [label,sub,key] of [['変形量','DEFORM','deform'],['弾み','ELASTICITY','elasticity'],['流れ','FLOW','flow'],['余韻','MEMORY','memory'],['奥行き','DEPTH','depthMotion']])
  knob(label,sub,key,0,200,100,v=>v+'%',shape);
-const row=mk('div',{class:'avDir',style:'margin-top:10px'}),cut=mk('button',{type:'button',title:'拍が取れている時、4 小節でカメラがゆっくり動き、8 小節で配色が移ろう'});row.append(cut);card.append(row);
+const row=mk('div',{class:'avDir',style:'margin-top:10px'}),cut=mk('button',{type:'button',title:'固定以外では4小節で視点を変え、8 小節で配色が移ろう'});row.append(cut);card.append(row);
 const note=mk('p',{class:'avNote'});card.append(note);
 function sync(){chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===Lm.params.look));tog.textContent=Lm.params.on?'ON':'OFF';tog.classList.toggle('on',Lm.params.on);card.classList.toggle('off',!Lm.params.on);cut.textContent=Lm.params.cut?'〜 小節で移ろう ON':'〜 小節で移ろう OFF';cut.classList.toggle('on',Lm.params.cut)}
 tog.onclick=()=>{Lm.set('on',!Lm.params.on);sync()};cut.onclick=()=>{Lm.set('cut',!Lm.params.cut);sync()};sync();window.addEventListener('axiom:world-restored',sync);
@@ -1982,7 +2168,7 @@ const panel=$('avPanel'),M=axiomMod;if(!panel)return;
 const card=mk('div',{class:'avCard',id:'avMod'}),tog=mk('button',{type:'button',class:'avMini',title:'作ったパラメーターを音で自動に動かす'});card.append(mk('h3',{},'AUTO MOD / 音で動かす',tog));
 // 音の性格
 const seg=mk('div',{class:'avModSeg',role:'group','aria-label':'音の性格'});
-for(const[id,label,tip]of [['auto','AUTO','音から自動で判定'],['soft','やわらか','自然音・柔らかい音：淡い色、揺れ・点滅を抑える'],['hard','はっきり','打撃のある音楽：強い打撃の演出']]){const b=mk('button',{type:'button','data-id':id,title:tip},label);b.onclick=()=>{M.set('character',id);sync()};seg.append(b)}
+for(const[id,label,tip]of [['auto','AUTO','音から自動で判定'],['soft','やわらか','自然音・柔らかい音：淡い色、衝撃・点滅を抑える'],['hard','はっきり','打撃のある音楽：強い打撃の演出']]){const b=mk('button',{type:'button','data-id':id,title:tip},label);b.onclick=()=>{M.set('character',id);sync()};seg.append(b)}
 const meter=mk('div',{class:'avModChar'},mk('span',{},'やわらか'),mk('div',{class:'avModTrack'},mk('i',{})),mk('span',{},'はっきり'));card.append(seg,meter);
 // 量
 const macro=mk('div',{class:'avMacro'});card.append(macro);
@@ -2014,7 +2200,7 @@ function draw(force){const R=M.routes(),k=R.map(x=>x.s.id+x.t.id+x.sign).join();
  for(const[x,bar]of rows){const v=Math.max(-1,Math.min(1,x.v/(x.t.depth*Math.max(.01,M.params.amount))));bar.style.left=v<0?(50+50*v)+'%':'50%';bar.style.width=Math.abs(50*v)+'%'}
  meter.querySelector('i').style.left=((1-M.soft())*100).toFixed(1)+'%'}
 function sync(){syncScores();tog.textContent=M.params.on?'ON':'OFF';tog.classList.toggle('on',M.params.on);card.classList.toggle('off',!M.params.on);seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===M.params.character));lock.textContent=M.params.lock?'🔒 固定中':'🔓 自動入れ替え';lock.classList.toggle('on',M.params.lock)}
-setInterval(()=>{draw(false);const st=M.stats();note.textContent=`${st.isSoft?'やわらか：淡い色・揺れと点滅を抑える':'はっきり：打撃の演出'} · 入れ替え ${st.changes} 回`},120);
+setInterval(()=>{draw(false);const st=M.stats();note.textContent=`${st.isSoft?'やわらか：淡い色・衝撃と点滅を抑える':'はっきり：打撃の演出'} · 入れ替え ${st.changes} 回`},120);
 window.addEventListener('axiom:world-restored',()=>{r.value=Math.round(M.params.amount*100);upd();sync();draw(true)});
 sync();draw(true);const lines=$('avLines');if(lines)lines.before(card);else panel.append(card);
 })();
