@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>AXIOM VISION</title><rect width="128" height="128" rx="25"/><circle cx="64" cy="64" r="5" fill="white"/><g transform="translate(64 64)" fill="none" stroke="white" stroke-width="2.8">
+<ellipse rx="51" ry="20" transform="rotate(0)"/>
+<ellipse rx="51" ry="20" transform="rotate(22.5)"/>
+<ellipse rx="51" ry="20" transform="rotate(45)"/>
+<ellipse rx="51" ry="20" transform="rotate(67.5)"/>
+<ellipse rx="51" ry="20" transform="rotate(90)"/>
+<ellipse rx="51" ry="20" transform="rotate(112.5)"/>
+<ellipse rx="51" ry="20" transform="rotate(135)"/>
+<ellipse rx="51" ry="20" transform="rotate(157.5)"/>
+</g></svg>
