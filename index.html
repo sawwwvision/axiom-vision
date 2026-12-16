@@ -383,6 +383,22 @@ uniform vec2 res;uniform sampler2D state;uniform float t,m,seed,detail,low,mid,h
 // then sustained pressure / attack / spring displacement / residual motion.
 uniform vec4 avMass,avFine,avDrive;
 uniform float avPhase;
+uniform vec4 avFlex; // two pairs of circular harmonics
+uniform vec4 lobeDrive;
+uniform float fifthLobe;
+// Complex powers of a softened unit vector. This avoids a seam at ±pi.
+// The inner wall lags behind the outer wall and the distant field stays still.
+float undulate(vec2 p){
+ float rr=dot(p,p);
+ vec2 v=p*inversesqrt(rr+.012);
+ vec2 v2=vec2(v.x*v.x-v.y*v.y,2.*v.x*v.y);
+ mat2 sq=mat2(v2,vec2(-v2.y,v2.x));
+ vec2 v3=sq*v,v5=sq*v3;
+ float lag=.75-1.55*min(rr,1.);
+ float bend=dot(v3+lag*vec2(-v3.y,v3.x),avFlex.xy);
+ float fold=dot(v5-lag*vec2(-v5.y,v5.x),avFlex.zw);
+ return (bend+fold)/(1.+1.55*rr*rr);
+}
 uniform vec4 avWave; // pressure now and 140 / 320 / 560 ms ago
 uniform vec3 avTime; // sustained body, release, spectral change
 float depthAt(float z){
@@ -401,18 +417,31 @@ float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(
 float sdf(vec3 p,int mode){p.xz=rot(t*.11)*p.xz;p.xy=rot(t*.07)*p.xy;float f=length(p)-.56;
 if(mode==12){f=length(p)-.36-.06*avTime.x;for(int j=0;j<5;j++){float k=float(j)*1.2566;vec3 q=vec3(.54*cos(k+t*.21),.49*sin(k+t*.21),.20*sin(k*2.+t*.35));float layer=.5-2.25*q.z;
  float impulse=depthAt(layer);
+ float stretch=j<4?lobeDrive[min(j,3)]:fifthLobe;
+ q.xy*=1.+stretch;
+ q.z+=.26*stretch;
  q.z+=.18*impulse-.10*avTime.y+.08*avTime.x*cos(2.*k);
- f=sm(f,length(p-q)-(.20+.064*impulse+.08*low+.07*avDrive.x+.045*avDrive.z),.23);}return f+.025*sin(p.x*12.+t)*sin(p.y*12.)*sin(p.z*12.);}
+ f=sm(f,length(p-q)-(.20-.12*stretch+.064*impulse+.08*low+.07*avDrive.x+.045*avDrive.z),.23);}return f+.025*sin(p.x*12.+t)*sin(p.y*12.)*sin(p.z*12.);}
 if(mode==13){
  // Bend the torus in depth. A delayed front lifts the back of the glass.
  float wave=depthAt(.5-.68*p.z);
  float saddle=(p.x*p.x-p.z*p.z)*(.33*avTime.x+.21*wave);
- vec2 q=vec2(length(p.xz)-.52+.045*avMass.w,p.y-saddle);
+ // Deform the centreline of the glass itself so its normals follow the bend.
+ vec2 d=p.xz*inversesqrt(dot(p.xz,p.xz)+.04);
+ vec2 tri=d*vec2(4.*d.x*d.x-3.*dot(d,d),3.*dot(d,d)-4.*d.y*d.y);
+ float arch=dot(tri,avFlex.xy),neck=dot(tri,avFlex.zw);
+ vec2 q=vec2(length(p.xz)-.52+.045*avMass.w-.32*arch,p.y-saddle-.52*arch-.34*neck);
  return sm(length(q)-.22-.035*avDrive.w-.042*wave,
-  length(p-vec3(.15,.24+.13*avTime.x,.20*(avWave.x-avWave.z)))-.32,.13);}
+  length(p-vec3(.15+.28*avFlex.x,.24+.13*avTime.x+.30*avFlex.y,.20*(avWave.x-avWave.z)))-.32,.13);}
 float r=length(p);return r-.62-.065*cos(10.*p.x)*cos(10.*p.y)*cos(10.*p.z)-.035*low;}
 vec3 environment(vec3 d,float pa){float e=pow(max(0.,dot(d,normalize(vec3(-.6,.8,.4)))),18.);float e2=pow(max(0.,dot(d,normalize(vec3(.8,-.3,-.2)))),8.);return vec3(.018,.023,.031)+palette(.28+d.y*.16,pa)*(.2+.75*e2)+vec3(1.,.93,.8)*e+vec3(.20,.34,.6)*exp(-abs(d.y+.25)*25.);}
-vec3 material(vec2 p,int mode,float pa){vec3 ro=vec3(0.,0.,2.9),rd=normalize(vec3(p*.82,-1.8));ro.xz=rot(cameraPose.z)*ro.xz;rd.xz=rot(cameraPose.z)*rd.xz;float dist=0.;bool hit=false;vec3 pos;for(int i=0;i<78;i++){pos=ro+rd*dist;float h=sdf(pos,mode);if(h<.0018){hit=true;break;}dist+=max(.001,h*.65);if(dist>5.)break;}if(!hit)return environment(rd,pa)*.20;vec2 e=vec2(.002,0);vec3 n=normalize(vec3(sdf(pos+e.xyy,mode)-sdf(pos-e.xyy,mode),sdf(pos+e.yxy,mode)-sdf(pos-e.yxy,mode),sdf(pos+e.yyx,mode)-sdf(pos-e.yyx,mode)));float nv=clamp(dot(n,-rd),0.,1.);float fres=.04+.96*pow(1.-nv,5.);vec3 reflected=environment(reflect(rd,n),pa);vec3 light=normalize(vec3(-.6,.8,.5));float grain=fb(pos.xy*14.+pos.z*3.);vec3 fine=vec3(sin(pos.y*99.+grain*7.),sin(pos.z*83.+grain*7.),sin(pos.x*91.+grain*7.));n=normalize(n+fine*.018*materialDepth);float diff=max(0.,dot(n,light));vec3 col;
+vec3 material(vec2 p,vec2 backdrop,int mode,float pa){vec3 ro=vec3(0.,0.,2.9),rd=normalize(vec3(p*.82,-1.8));ro.xz=rot(cameraPose.z)*ro.xz;rd.xz=rot(cameraPose.z)*rd.xz;float dist=0.;bool hit=false;vec3 pos;for(int i=0;i<78;i++){pos=ro+rd*dist;float h=sdf(pos,mode);if(h<.0018){hit=true;break;}dist+=max(.001,h*.65);if(dist>5.)break;}if(!hit){
+ // Keep the horizon out of the deformation. Reflections still follow the object.
+ vec3 bg=normalize(vec3(backdrop*.82,-1.8));
+ bg.xz=rot(cameraPose.z)*bg.xz;
+ return environment(bg,pa)*.20;
+}
+vec2 e=vec2(.002,0);vec3 n=normalize(vec3(sdf(pos+e.xyy,mode)-sdf(pos-e.xyy,mode),sdf(pos+e.yxy,mode)-sdf(pos-e.yxy,mode),sdf(pos+e.yyx,mode)-sdf(pos-e.yyx,mode)));float nv=clamp(dot(n,-rd),0.,1.);float fres=.04+.96*pow(1.-nv,5.);vec3 reflected=environment(reflect(rd,n),pa);vec3 light=normalize(vec3(-.6,.8,.5));float grain=fb(pos.xy*14.+pos.z*3.);vec3 fine=vec3(sin(pos.y*99.+grain*7.),sin(pos.z*83.+grain*7.),sin(pos.x*91.+grain*7.));n=normalize(n+fine*.018*materialDepth);float diff=max(0.,dot(n,light));vec3 col;
 if(mode==12){col=reflected*(.6+.55*fres)+palette(.16+pos.y*.1,pa)*diff*.13;}
 else if(mode==13){vec3 refr=vec3(environment(refract(rd,n,1./(1.49+.06*avFine.w)),pa).r,environment(refract(rd,n,1./(1.51+.07*avFine.w)),pa).g,environment(refract(rd,n,1./(1.54+.08*avFine.w)),pa).b);col=mix(refr*vec3(.65,.88,.95),reflected,fres)+vec3(.12,.16,.18)*pow(1.-nv,3.);}
 else{float thickness=1.4+.55*sin(pos.x*7.+pos.y*4.+t*.22)+.18*mid;vec3 film=.52+.48*cos(6.283*(thickness*nv*vec3(1.11,1.34,1.63)+vec3(.0,.13,.28)));col=film*(.18+.72*diff)+reflected*(.16+.45*fres);}
@@ -479,7 +508,7 @@ float lightField(vec2 sp){float r=length(sp),k=.7+pool.z*14.;
  float sc=0.;for(int i=0;i<4;i++){float fi=float(i);vec2 o=vec2(.95*sin(t*.071*(1.+fi*.37)+fi*2.1),.6*sin(t*.093*(1.+fi*.29)+fi*1.3))-pool.xy;vec2 d=sp-o;sc+=exp(-dot(d,d)*k*3.);}sc=min(sc,1.);
  float sh=lshape.x*cir+lshape.y*ring+lshape.z*band+lshape.w*sc+max(0.,1.-dot(lshape,vec4(1.)));
  return mix(1.,.06+.94*sh,lamt);}
-vec3 render(vec2 p,int mode,float pa){float r=length(p),ang=atan(p.y,p.x),v=0.,l=0.;float k=4.+floor(detail*7.);vec2 q=p;vec3 col;if(mode==12||mode==13)return material(p*materialScale,mode,pa);if(mode==14||mode>=23)return science(p,mode,pa);
+vec3 render(vec2 p,vec2 backdrop,int mode,float pa){float r=length(p),ang=atan(p.y,p.x),v=0.,l=0.;float k=4.+floor(detail*7.);vec2 q=p;vec3 col;if(mode==12||mode==13)return material(p*materialScale,backdrop*materialScale,mode,pa);if(mode==14||mode>=23)return science(p,mode,pa);
 if(mode==20||mode==21){float e=0.,glow=0.;vec3 color=vec3(0.);if(mode==20){for(int j=0;j<16;j++){for(int k=0;k<4;k++){int mask=1<<k;if((j&mask)!=0)continue;vec3 A=project4(j),B=project4(j+mask);float d=segDist(p,proj3(A),proj3(B));float l=exp(-d*d*18000.)+exp(-d*55.)*.24;glow=max(glow,l);color+=palette(float(k)*.19+(A.z+B.z)*.17,pa)*l;}}}else{for(int j=0;j<48;j++){float q=float(j)*2.*PI/48.;vec3 A=knot(q),B=knot(q+2.*PI/48.);float d=segDist(p,proj3(A),proj3(B));float l=exp(-d*d*(6500.-1800.*avDrive.y))+exp(-d*45.)*.25;glow=max(glow,l);color+=palette(q/(2.*PI)+A.z*.22,pa)*l;}}return color*.75+vec3(.16)*glow;}
 if(mode==22){vec2 uv=fract(p*.32+.5),e=vec2(1./256.,0.);vec4 q=texture(state,uv);float dx=texture(state,uv+e.xy).g-texture(state,uv-e.xy).g,dy=texture(state,uv+e.yx).g-texture(state,uv-e.yx).g;vec3 normal=normalize(vec3(-dx*12.,-dy*12.,1.-.48*avTime.x));float lit=max(0.,dot(normal,normalize(vec3(-.5,.7,1.))));float ridge=exp(-abs(q.g-.18+.04*avDrive.z+.026*(avWave.z-avWave.x))*28.);float film=1.2+q.g*(4.+avFine.w)+q.a*2.+.32*avTime.y;vec3 ir=.5+.5*cos(6.283*(film*normal.z*vec3(1.,1.23,1.52)+vec3(.02,.18,.31)));return mix(palette(q.b+q.a,pa),ir,materialDepth)*(.06+lit*.8)*(ridge*.7+q.g*1.5+q.b*.4)+pow(lit,22.)*ridge*.17;}
 if(mode==17){vec3 X=vec3(p*1.65,.7*sin(t*.15)+low*.25+.4*avMass.z-.25*avFine.w);float den=1.+dot(X,X);vec4 z=vec4(2.*X,dot(X,X)-1.)/den;vec3 h=vec3(2.*(z.x*z.z+z.y*z.w),2.*(z.y*z.z-z.x*z.w),z.x*z.x+z.y*z.y-z.z*z.z-z.w*z.w);float az=atan(h.y,h.x);return palette(az/6.283+h.z*.22,pa)*(.09+.68*exp(-abs(sin(az*5.+h.z*5.))*14.)+.34*exp(-abs(sin(h.z*(13.+detail*14.)))*12.));} if(mode==18){vec2 z=vec2(0.);for(int j=0;j<5;j++){float th=6.283*float(j)/5.;float phi=dot(p,vec2(cos(th),sin(th)))*(10.+detail*13.)+sin(t*.21+float(j)*1.7+avDrive.w)*(1.+low+avDrive.x);z+=vec2(cos(phi),sin(phi));}float amp=length(z)/5.;float ph=atan(z.y,z.x);return palette(ph/6.283+amp*.22,pa)*(.05+.4*amp+.35*exp(-abs(sin(ph*4.))*12.)*amp)+vec3(.85,.9,1.)*exp(-amp*28.)*.8;} if(mode==19){vec4 st=texture(state,fract(p*.32+.5));float B=st.g,I=st.b,M=st.a;float relief=clamp(.08+1.5*B+.65*I+.8*exp(-abs(B-.19)*32.)+.23*exp(-abs(M-.10-.05*avDrive.w)*25.),0.,1.5);return mix(palette(.15+M*.9,pa),palette(.48+B*.8,pa),smoothstep(.04,.32,B))*relief;} if(mode==15||mode==16){vec2 uv=fract(p*.32+.5);vec4 st=texture(state,uv);float wave=sin(length(p-vec2(.35,0.))*(22.+low*9.+2.*avFine.x)-t*.6-2.*avDrive.y)+sin(length(p+vec2(.35,0.))*(25.-2.*avMass.y)+t*.41);float v=st.g+(.32+.16*avDrive.w)*st.b;float ridge=exp(-abs(v-.23)*24.);float fossil=exp(-abs(st.a-.14)*25.);float membrane=clamp(ridge*.8+fossil*.35,0.,1.);float waveedge=exp(-abs(wave+st.g*4.)*7.);if(mode==15)return palette(v*1.3+st.a*.8+wave*.045,pa)*(.035+membrane*.75+st.b*.45+waveedge*st.g*.5);return palette(.22+wave*.13+st.a,pa)*(.045+waveedge*(.12+st.b*.6)+membrane*.35);}
@@ -516,6 +545,7 @@ void main(){vec2 p=(gl_FragCoord.xy-res*.5)/res.y*2.;p=rot(twist)*p*zoom+cameraP
  float r2=dot(p,p),fall=1./(1.+2.8*r2*r2);
  float axis=(p.x*p.x-p.y*p.y)/(.08+r2),diag=2.*p.x*p.y/(.08+r2);
  float strain=contour.y*axis+contour.z*diag;
+ float bend=undulate(anchor);
  // A travelling compression crest with a shallow trough behind it.
  float layer=sqrt(r2)*.87;
  float crest=depthAt(layer)-depthAt(layer+.31);
@@ -526,8 +556,12 @@ void main(){vec2 p=(gl_FragCoord.xy-res*.5)/res.y*2.;p=rot(twist)*p*zoom+cameraP
           +.06*volumeBend.y*sin(11.*anchor)
           +vec2(.011*avFine.y*sin(19.*anchor.y),.012*avFine.x*sin(15.*anchor.x)+.006*avFine.z*sin(25.*anchor.x)));
  p+=fall*(audioWarp.x*sin(4.*anchor.yx)*cos(3.*anchor)+audioWarp.y*anchor*sin(7.*r2-t*5.));
- {float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt*(1.9-1.7*clar);}float mask=fb(p*2.5+seed);float blend=clamp(m+(mask-.5)*sin(m*PI)*1.05,0.,1.);blend=smoothstep(0.,1.,blend);vec2 qa=a==14?anchor:p,qb=b==14?anchor:p;
- vec3 col=mix(relief(qa,a,render(qa,a,palA))*presence(qa,a),relief(qb,b,render(qb,b,palB))*presence(qb,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=lightField(sp);
+ {float tr=sin(m*PI);vec2 fl=vec2(fb(p*1.7+vec2(t*.05,seed)),fb(p*1.7+vec2(9.1,-t*.06)))-.5;p+=fl*(.12+.5*tr)*melt*(1.9-1.7*clar);}float mask=fb(p*2.5+seed);float blend=clamp(m+(mask-.5)*sin(m*PI)*1.05,0.,1.);blend=smoothstep(0.,1.,blend);// Bend the coordinate field before generating the lines, cells and surfaces.
+ vec2 backdrop=p;
+ p*=1.+bend;
+ vec2 lattice=anchor*(1.+.23*bend);
+ vec2 qa=a==14?lattice:p,qb=b==14?lattice:p;
+ vec3 col=mix(relief(qa,a,render(qa,backdrop,a,palA))*presence(qa,a),relief(qb,b,render(qb,backdrop,b,palB))*presence(qb,b),blend);vec2 sp=(gl_FragCoord.xy-res*.5)/res.y*2.-pool.xy;float v=lightField(sp);
  // Directional light on the changing relief, without shifting the origin.
  col*=1.+fall*(.32*crest*(anchor.y-anchor.x)+.14*avTime.z*diag);
  col*=v*intensity*(.7+.3*arc);if(hdrOut>.5)col=max(col,0.);else col=pow(clamp(col,0.,1.),vec3(.85));frag=vec4(col,1);}`;
@@ -595,16 +629,33 @@ function spatialEdges(mode,T,sound){const rot2=(v,i,j,t)=>{let x=v[i],y=v[j];v[i
 function materialScale(width,height){
  return +$('camera').value===0 ? Math.max(1,.96*height/width) : 1;
 }
+// Same third and fifth harmonics as undulate() in the fragment shader.
+function undulate(x,y,s){
+ const rr=x*x+y*y,inv=1/Math.sqrt(rr+.012);
+ const u=x*inv,v=y*inv,c=u*u-v*v,d=2*u*v;
+ const a=c*u-d*v,b=c*v+d*u,e=c*a-d*b,f=c*b+d*a;
+ const lag=.75-1.55*Math.min(rr,1);
+ return ((a-lag*b)*s.flexX+(b+lag*a)*s.flexY+
+         (e+lag*f)*s.foldX+(f-lag*e)*s.foldY)/(1+1.55*rr*rr);
+}
+// Resolve each metal lobe once per frame rather than at each ray step.
+function lobeStrain(i,s){
+ const k=i*2*PI/5;
+ return 1.14*(Math.cos(3*k)*s.flexX+Math.sin(3*k)*s.flexY)
+       +.78*(Math.cos(k)*s.foldX+Math.sin(k)*s.foldY);
+}
 function cpuFrame(m,arc,sound,bend,attack,contour){
  const fit=materialScale(cpu.width,cpu.height);
  const {body,hit,bounce,tail,sub,bass,flow,voice,edge:treble,grain,air,tone,phase:wavePhase}=sound;
  const {pressure,oval,diagonal}=contour;
  const T=clock,D=val('detail'),I=val('intensity'),cam=cameraAt(T),z=cam.zoom,angle=cam.twist,ca=Math.cos(angle),sa=Math.sin(angle),k=4+Math.floor(D*7);const fixed=+$('palette').value;const colors=[[.12,.4,.65],[.7,.28,.1],[.5,.4,.7],[.8,.78,.7],[.25,.25,.65]];const edges={};for(let mode of [a,b])if(mode===20||mode===21)edges[mode]=spatialEdges(mode,T,sound);
  const {front,middle,rear,deep,held,recede,texture}=sound;
+ const flexing=sound.flexX||sound.flexY||sound.foldX||sound.foldY;
  const activeDepth=front||middle||rear||deep||held||recede||texture;
  const metal=(a===12||b===12)?Array.from({length:5},(_,i)=>{
   const k=i*1.2566,pulse=depthAt(sound,.5-.45*Math.sin(k*2+T*.35));
-  return [.32*Math.cos(k+T*.21),.32*Math.sin(k+T*.21),.31+.035*lo+.04*body+.028*bounce+.055*pulse,
+  const stretch=lobeStrain(i,sound),reach=.32*(1+stretch);
+  return [reach*Math.cos(k+T*.21),reach*Math.sin(k+T*.21),.31+.035*lo+.04*body+.028*bounce+.055*pulse-.08*stretch,
           .19*pulse+.09*held*Math.cos(k*2)];
  }):null;
  const glass=[[0,0,.65+.032*tail,0]],depth=val('materialDepth');
@@ -712,7 +763,10 @@ let A=colors[fixed<0?pa:fixed],B=colors[fixed<0?pb:fixed];for(let y=0;y<small.he
   X=ax*scale+fall*(.085*bend*Math.sin(6*ay)+.06*attack*Math.sin(11*ax)+.011*grain*Math.sin(19*ay));
   Y=ay*scale+fall*(.085*bend*Math.sin(6*ax)+.06*attack*Math.sin(11*ay)+.012*treble*Math.sin(15*ax)+.006*air*Math.sin(25*ax));
  }
- let ma=ease(clamp(m+.35*Math.sin(X*3+Math.sin(Y*4))*Math.sin(m*Math.PI))),fa=a===14?shade(ax,ay,a,A):shade(X,Y,a,A),fb=ma===0||(a===b&&A===B)?fa:b===14?shade(ax,ay,b,B):shade(X,Y,b,B),light=shading*I*(.7+.3*arc)*Math.exp(-.13*(X*X+Y*Y)),j=(y*small.width+x)*4;for(let k=0;k<3;k++)im.data[j+k]=255*clamp((fa[k]*(1-ma)+fb[k]*ma)*light*1.5);im.data[j+3]=255}sc.putImageData(im,0,0);cc.drawImage(small,0,0,cpu.width,cpu.height)}
+ const wave=flexing?undulate(ax,ay,sound):0;
+ X*=1+wave;Y*=1+wave;
+ const lattice=1+.23*wave;
+ let ma=ease(clamp(m+.35*Math.sin(X*3+Math.sin(Y*4))*Math.sin(m*Math.PI))),fa=a===14?shade(ax*lattice,ay*lattice,a,A):shade(X,Y,a,A),fb=ma===0||(a===b&&A===B)?fa:b===14?shade(ax*lattice,ay*lattice,b,B):shade(X,Y,b,B),light=shading*I*(.7+.3*arc)*Math.exp(-.13*(X*X+Y*Y)),j=(y*small.width+x)*4;for(let k=0;k<3;k++)im.data[j+k]=255*clamp((fa[k]*(1-ma)+fb[k]*ma)*light*1.5);im.data[j+3]=255}sc.putImageData(im,0,0);cc.drawImage(small,0,0,cpu.width,cpu.height)}
 
 // Use the same duration and audio permissions in the live dock and encoder.
 function recordingPlan(){
@@ -975,6 +1029,11 @@ function renderScene(m,arc,steps){
  g.uniform4f(loc(P,'avMass'),sound.sub,sound.bass,sound.flow,sound.voice);
  g.uniform4f(loc(P,'avFine'),sound.edge,sound.grain,sound.air,sound.tone);
  g.uniform4f(loc(P,'avDrive'),sound.body,sound.hit,sound.bounce,sound.tail);
+ g.uniform4f(loc(P,'avFlex'),sound.flexX,sound.flexY,sound.foldX,sound.foldY);
+ if(a===12||b===12){
+  g.uniform4f(loc(P,'lobeDrive'),lobeStrain(0,sound),lobeStrain(1,sound),lobeStrain(2,sound),lobeStrain(3,sound));
+  u(P,'fifthLobe',lobeStrain(4,sound));
+ }
  g.uniform4f(loc(P,'avWave'),sound.front,sound.middle,sound.rear,sound.deep);
  g.uniform3f(loc(P,'avTime'),sound.held,sound.recede,sound.texture);
  u(P,'avPhase',sound.phase);
@@ -1372,6 +1431,9 @@ const axiomPulse=(()=>{
   }
   return 0;
  }
+ // Two flexural modes with different nodal patterns. Sound advances
+ // their phases. On release the displacement relaxes in place.
+ let flexPhase=0,foldPhase=0,flexAmp=0,foldAmp=0;
  function depthStep(dt,src){
   const demo=src==='demo';
   const amp=demo?clamp(.55*energy+.25*lo):level;
@@ -1391,10 +1453,20 @@ const axiomPulse=(()=>{
   recede=follow(recede,clamp(2.3*(held-amp)),.105);
   const i=depthCount++%256;
   depthTime[i]=T;depthValue[i]=pressure;
-  return {front:pressure,middle:delayedPressure(.14),rear:delayedPressure(.32),
+  const middle=delayedPressure(.14),rear=delayedPressure(.32);
+  const mid=demo?mi:clamp(.72*bands[2]+bands[3]);
+  const open=clamp(amp*(1.22+.76*bass+.42*mid)+.52*attack);
+  const fold=clamp(amp*(.48+.96*mid+1.37*top)+.32*attack);
+  flexAmp=follow(flexAmp,open,open>flexAmp ? .031 : .19);
+  foldAmp=follow(foldAmp,fold,fold>foldAmp ? .048 : .14);
+  const rate=axiomLumen.params.flow;
+  flexPhase+=dt*rate*(amp*(4.7+1.6*bass)+1.7*attack);
+  foldPhase+=dt*rate*(amp*(6.1+2.8*mid+3.6*top)+2.6*attack);
+  return {flexPhase,foldPhase,flexAmp,foldAmp,front:pressure,middle,rear,
           deep:delayedPressure(.56),held,recede,texture};
  }
  function clearVolume(){
+  flexPhase=foldPhase=flexAmp=foldAmp=0;
   depthCount=pressure=held=recede=texture=brightness=0;
   level=baseline=rise=mean=quiet=sustain=trace=longTrace=previous=spring=velocity=wavePhase=note=0;
   bands.fill(0);hist.length=0;lastOut=null;
@@ -1443,13 +1515,27 @@ const axiomPulse=(()=>{
   wavePhase+=dt*(1.3*level+2.8*rise+.85*sustain+.55*trace*L.memory)*L.flow;
   return {bands:Array.from(bands),wavePhase,trace,longTrace,note,rebound:clamp(spring-level,-.45,.45)};
  }
- const emptyForm={sub:0,bass:0,flow:0,voice:0,edge:0,grain:0,air:0,tone:0,body:0,hit:0,bounce:0,tail:0,phase:0,bend:0,attack:0,front:0,middle:0,rear:0,deep:0,held:0,recede:0,texture:0};
+ const emptyForm={sub:0,bass:0,flow:0,voice:0,edge:0,grain:0,air:0,tone:0,body:0,hit:0,bounce:0,tail:0,phase:0,bend:0,attack:0,front:0,middle:0,rear:0,deep:0,held:0,recede:0,texture:0,flexX:0,flexY:0,foldX:0,foldY:0};
  function form(){
   const L=window.axiomLumen?.params,m=drive.motion;
   if(!L?.on||!L.react||!L.deform||!drive.space)return emptyForm;
   const h=drive.space,k=contourGain(L)*L.depthMotion;
   const late=Math.min(1.5,L.memory);
-  const layers={front:clamp(k*h.front),middle:clamp(k*h.middle*late),
+  // Each pair controls perpendicular components of a single harmonic.
+  // Interference between modes moves the necks without rotating the view.
+  const reach=contourGain(L)*L.undulation;
+  const flex=h.flexAmp+.25*late*h.middle,fold=h.foldAmp+.22*late*h.rear;
+  // Sustained midrange feeds smaller folds, bass transients favour broad lobes.
+  const cross=.5+.5*Math.sin(1.16*h.flexPhase-.65);
+  const broad=flex*(.83-.44*cross);
+  const detail=fold*(.53+.51*cross);
+  const gain=.34*Math.tanh(reach*(broad+detail))/(.00001+broad+detail);
+  const phi=h.flexPhase+.95*late*(h.front-h.rear);
+  const psi=h.foldPhase+.74*late*(h.middle-h.deep);
+  const layers={
+   flexX:gain*broad*Math.cos(phi),flexY:gain*broad*Math.sin(.79*phi+.42),
+   foldX:gain*detail*Math.sin(psi+.65),foldY:gain*detail*Math.cos(1.23*psi),
+   front:clamp(k*h.front),middle:clamp(k*h.middle*late),
    rear:clamp(k*h.rear*late),deep:clamp(k*h.deep*late),held:clamp(k*h.held*late),
    recede:clamp(k*h.recede*late),texture:clamp(k*h.texture)};
   if(!m||mode()==='demo')return {...emptyForm,...layers};
@@ -1530,7 +1616,7 @@ window.pulsePost=pulsePost;window.pulseTick=pulseTick;
 // 光と色・画面全体の音反応・小節で切る編集。
 // GPU：場面を浮動小数（RGBA16F）に描き、自動露出（画面の平均の明るさを GPU 上で追う）→ 多段の発光（ブルーム）→ ACES トーンマップ →
 // 場面の配色（影と光の色）→ 打撃の演出（RGB ずれ・衝撃波・グリッチ・露光・残像）。全体反応：音で画面全体の座標を歪め、明るさと発光を脈打たせる。
-const deformationDefaults={deform:1,elasticity:1,flow:1,memory:1,depthMotion:1};
+const deformationDefaults={deform:1,elasticity:1,flow:1,memory:1,depthMotion:1,undulation:1};
 const validDeformation=v=>Number.isFinite(v)&&v>=0&&v<=2;
 const axiomLumen=(()=>{
  const LOOKS=[
@@ -2118,8 +2204,8 @@ function knob(label,sub,key,min,max,scale,fmt,group=macro){const r=mk('input',{t
 knob('全体反応','REACT','react',0,200,100,v=>v+'%');knob('露出','EXPOSURE','ev',-200,300,100,v=>(v>=0?'+':'')+(v/100).toFixed(1)+' EV');knob('発光','BLOOM','bloom',0,200,100,v=>v+'%');knob('彩度','SATURATION','sat',0,200,100,v=>v+'%');
 const shape=mk('div',{class:'avMacro'});
 card.append(mk('details',{id:'avDeform'},mk('summary',{},'音による変形'),
- mk('p',{class:'avNote'},'奥行きで音が手前から奥に伝わる強さを、余韻で音が消えた後の残り方を調整します。'),shape));
-for(const [label,sub,key] of [['変形量','DEFORM','deform'],['弾み','ELASTICITY','elasticity'],['流れ','FLOW','flow'],['余韻','MEMORY','memory'],['奥行き','DEPTH','depthMotion']])
+ mk('p',{class:'avNote'},'うねりで形のくびれや膨らみを、奥行きで手前から奥への伝わり方を、余韻で音が消えた後の戻り方を調整します。'),shape));
+for(const [label,sub,key] of [['変形量','DEFORM','deform'],['弾み','ELASTICITY','elasticity'],['流れ','FLOW','flow'],['余韻','MEMORY','memory'],['奥行き','DEPTH','depthMotion'],['うねり','UNDULATION','undulation']])
  knob(label,sub,key,0,200,100,v=>v+'%',shape);
 const row=mk('div',{class:'avDir',style:'margin-top:10px'}),cut=mk('button',{type:'button',title:'固定以外では4小節で視点を変え、8 小節で配色が移ろう'});row.append(cut);card.append(row);
 const note=mk('p',{class:'avNote'});card.append(note);
