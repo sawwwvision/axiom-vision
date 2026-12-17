@@ -24,7 +24,7 @@ const axiomLumen=(()=>{
  const save=()=>{try{localStorage.setItem('av.lumen',JSON.stringify(P))}catch(e){}};
  let autoLook=0,autoSoft=false,lookFrom=LOOKS[1],lookTo=LOOKS[1],lookT=1;
  const lookNow=()=>{const k=lookT<1?lookT*lookT*(3-2*lookT):1,mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*k);return {sh:mix(lookFrom.sh,lookTo.sh),hi:mix(lookFrom.hi,lookTo.hi),amt:lookFrom.amt+(lookTo.amt-lookFrom.amt)*k,sat:lookFrom.sat+(lookTo.sat-lookFrom.sat)*k}};
- const autoPick=()=>{const pool=autoSoft?SOFT:HARD;return pool[autoLook%pool.length]};
+ const autoPick=()=>{let pool=autoSoft?SOFT:HARD;const f=pool.filter(L=>!window.axiomFlow||axiomFlow.ok('look',L.id));if(f.length)pool=f;return pool[autoLook%pool.length]};
  function setLook(id){const L=id==='auto'?autoPick():LOOKS.find(x=>x.id===id)||LOOKS[0];if(L===lookTo)return;lookFrom=lookNow();lookFrom.name='';lookTo=L;lookT=0}
  function nextAutoLook(){autoLook++;if(P.look==='auto')setLook('auto')}
  // 音の性格（m15）が柔らかい⇔はっきりで切り替わった時、AUTO の配色をその系統へ

@@ -14,7 +14,7 @@ const axiomDream=(()=>{
  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const W=[0,0,0,0];let autoShape='scatter',barsN=0,lastT=null,lastBar=0,nextAt=0,lastKick=0,lang=0,langT=0,clar=.5,lampEnv=1,shapeChanges=0;
  let last={pool:[0,0,.13],emerge:1,melt:P.melt,shape:[0,0,0,1],lamt:0,lang:0,clarity:.5,shapeName:'scatter'};
- function pickAuto(){const opts=SHAPES.map(s=>s.id).filter(x=>x!==autoShape);autoShape=opts[Math.floor(rng()*opts.length)];langT=rng()*Math.PI;shapeChanges++}
+ function pickAuto(){const opts=SHAPES.map(s=>s.id).filter(x=>x!==autoShape&&(!window.axiomFlow||axiomFlow.ok('light',x)));if(!opts.length)return;autoShape=opts[Math.floor(rng()*opts.length)];langT=rng()*Math.PI;shapeChanges++}
  function frame(){const T=clock,sd=(seed%97)*.37,M=window.axiomMod,soft=M?M.soft():.5,en=M?M.sources.swell:0,mo=M?M.out:{};
   let dt=lastT===null?1/60:T-lastT;if(!(dt>=0)||dt>.25)dt=1/60;lastT=T;
   // AUTO：拍があれば 2 小節ごと、無ければ 5〜9 秒ごと。強いキックでも（最短 1.5 秒）
@@ -33,7 +33,7 @@ const axiomDream=(()=>{
   clar+=(Math.max(0,Math.min(1,ct+(mo.clarity||0)))-clar)*(1-Math.exp(-dt/(P.clarityAuto?2.5:.4)));
   last={pool:[cx,cy,kk2],emerge:em,melt:P.melt,shape:W.slice(),lamt,lang,clarity:clar,shapeName:cur};return last}
  function reset(){autoShape='scatter';barsN=0;lastT=null;lastBar=0;nextAt=0;lastKick=0;lang=langT=0;clar=.5;lampEnv=1;W.fill(0);W[3]=1}
- return {SHAPES,params:P,set(k,v){P[k]=v;save()},frame,reset,stats:()=>({...last,shapeChanges,params:{...P}})};
+ return {SHAPES,next:pickAuto,current:()=>autoShape,params:P,set(k,v){P[k]=v;save()},frame,reset,stats:()=>({...last,shapeChanges,params:{...P}})};
 })();
 window.axiomDream=axiomDream;
 axiomOffline.init=(base=>function(...a){const r=base.apply(this,a);axiomDream.reset();return r})(axiomOffline.init);

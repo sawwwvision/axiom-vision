@@ -30,7 +30,7 @@ const axiomMod=(()=>{
  const off={},out={zoom:0,twist:0,bloom:0,sat:0,hue:0,ev:0,warp:0,trails:0,lineWidth:0,lineSize:0,linePersist:0,impact:0,reverb:0,delay:0,clarity:0,light:0},rawOff={},rawOut={};let fading=[];
  let routes=[],pk=0,ps=0,lastBar=-1,bars=0,since=0,soft=.5,softRaw=.5,onsetRate=0,jag=0,prevE=0,slowE=0,isSoft=false,changes=0,lastLink='';
  const norm={};// 源ごとの自動ゲイン（最近の最大で割る）
- function pickRoutes(){const pool=SOURCES.filter(s=>isSoft?s.soft:s.hard),tg=TARGETS.slice();fading=fading.concat(routes).filter(r=>r.w>.01);routes=[];
+ function pickRoutes(){const pool=SOURCES.filter(s=>isSoft?s.soft:s.hard),tg=TARGETS.filter(t=>!window.axiomFlow||axiomFlow.ok('mod',t.id));fading=fading.concat(routes).filter(r=>r.w>.01);routes=[];
   for(let k=0;k<7&&tg.length;k++){const t=tg.splice(Math.floor(rng()*tg.length),1)[0],s=pool[Math.floor(rng()*pool.length)];routes.push({t,s,sign:rng()<.25?-1:1,v:0,w:0})}changes++}
  function features(dt){const st=window.axiomPulse?axiomPulse.stats():null,e=st?st.env:{low:lo,mid:mi,high:hi,all:energy};
   const tot=e.low+e.mid+e.high+1e-4;

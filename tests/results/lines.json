@@ -10,57 +10,57 @@
    "0": {
     "mode": 0,
     "period": 402,
-    "delay": 92.5,
+    "delay": 86.9,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 8,
+    "frames": 6,
     "path": "gpu",
-    "lit": 0.1273
+    "lit": 0.0631
    },
    "1": {
     "mode": 1,
-    "period": 402,
-    "delay": 100.4,
+    "period": 399,
+    "delay": 100.1,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 40,
+    "frames": 37,
     "path": "gpu",
-    "lit": 0.0614
+    "lit": 0.0529
    },
    "2": {
     "mode": 2,
-    "period": 402,
-    "delay": 100.4,
+    "period": 399,
+    "delay": 100.1,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 70,
+    "frames": 67,
     "path": "gpu",
-    "lit": 0.0994
+    "lit": 0.1159
    },
    "3": {
     "mode": 3,
     "period": 402,
-    "delay": 100.5,
+    "delay": 100.4,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 100,
+    "frames": 97,
     "path": "gpu",
-    "lit": 0.079
+    "lit": 0.0923
    },
    "4": {
     "mode": 4,
     "period": 402,
-    "delay": 100.5,
+    "delay": 100.4,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 130,
+    "frames": 126,
     "path": "gpu",
-    "lit": 0.083
+    "lit": 0.0903
    }
   },
   "trigger": {
@@ -85,57 +85,57 @@
    "0": {
     "mode": 0,
     "period": 402,
-    "delay": 99.6,
+    "delay": 99.3,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 28,
+    "frames": 26,
     "path": "2d",
-    "lit": 0.042
+    "lit": 0.0491
    },
    "1": {
     "mode": 1,
-    "period": 402,
-    "delay": 100.3,
-    "peak": 0.297,
-    "level": 0.8,
-    "solo": 0,
-    "frames": 69,
-    "path": "2d",
-    "lit": 0.0218
-   },
-   "2": {
-    "mode": 2,
-    "period": 402,
-    "delay": 100.5,
-    "peak": 0.297,
-    "level": 0.8,
-    "solo": 0,
-    "frames": 107,
-    "path": "2d",
-    "lit": 0.0651
-   },
-   "3": {
-    "mode": 3,
-    "period": 399,
-    "delay": 100.2,
-    "peak": 0.297,
-    "level": 0.8,
-    "solo": 0,
-    "frames": 153,
-    "path": "2d",
-    "lit": 0.0209
-   },
-   "4": {
-    "mode": 4,
     "period": 402,
     "delay": 100.4,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 191,
+    "frames": 66,
     "path": "2d",
-    "lit": 0.0435
+    "lit": 0.0225
+   },
+   "2": {
+    "mode": 2,
+    "period": 399,
+    "delay": 100.3,
+    "peak": 0.297,
+    "level": 0.8,
+    "solo": 0,
+    "frames": 102,
+    "path": "2d",
+    "lit": 0.0672
+   },
+   "3": {
+    "mode": 3,
+    "period": 402,
+    "delay": 100.4,
+    "peak": 0.297,
+    "level": 0.8,
+    "solo": 0,
+    "frames": 146,
+    "path": "2d",
+    "lit": 0.0216
+   },
+   "4": {
+    "mode": 4,
+    "period": 402,
+    "delay": 100.3,
+    "peak": 0.297,
+    "level": 0.8,
+    "solo": 0,
+    "frames": 181,
+    "path": "2d",
+    "lit": 0.0494
    }
   },
   "trigger": {
