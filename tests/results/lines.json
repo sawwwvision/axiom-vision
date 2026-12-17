@@ -10,13 +10,13 @@
    "0": {
     "mode": 0,
     "period": 402,
-    "delay": 92.5,
+    "delay": 90.2,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 8,
+    "frames": 7,
     "path": "gpu",
-    "lit": 0.1273
+    "lit": 0.0599
    },
    "1": {
     "mode": 1,
@@ -25,20 +25,20 @@
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 40,
+    "frames": 38,
     "path": "gpu",
-    "lit": 0.0614
+    "lit": 0.0413
    },
    "2": {
     "mode": 2,
     "period": 402,
-    "delay": 100.4,
+    "delay": 100.5,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 70,
+    "frames": 66,
     "path": "gpu",
-    "lit": 0.0994
+    "lit": 0.0764
    },
    "3": {
     "mode": 3,
@@ -47,26 +47,26 @@
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 100,
+    "frames": 95,
     "path": "gpu",
-    "lit": 0.079
+    "lit": 0.071
    },
    "4": {
     "mode": 4,
-    "period": 402,
-    "delay": 100.5,
+    "period": 399,
+    "delay": 100.1,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 130,
+    "frames": 122,
     "path": "gpu",
-    "lit": 0.083
+    "lit": 0.0688
    }
   },
   "trigger": {
    "periods": [
-    399,
-    402
+    402,
+    399
    ]
   },
   "offline": {
@@ -85,57 +85,57 @@
    "0": {
     "mode": 0,
     "period": 402,
-    "delay": 99.6,
+    "delay": 99.7,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 28,
+    "frames": 31,
     "path": "2d",
-    "lit": 0.042
+    "lit": 0.0518
    },
    "1": {
     "mode": 1,
-    "period": 402,
-    "delay": 100.3,
-    "peak": 0.297,
-    "level": 0.8,
-    "solo": 0,
-    "frames": 69,
-    "path": "2d",
-    "lit": 0.0218
-   },
-   "2": {
-    "mode": 2,
     "period": 402,
     "delay": 100.5,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 107,
+    "frames": 72,
     "path": "2d",
-    "lit": 0.0651
+    "lit": 0.0306
    },
-   "3": {
-    "mode": 3,
+   "2": {
+    "mode": 2,
     "period": 399,
     "delay": 100.2,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 153,
+    "frames": 108,
     "path": "2d",
-    "lit": 0.0209
+    "lit": 0.0897
+   },
+   "3": {
+    "mode": 3,
+    "period": 402,
+    "delay": 100.5,
+    "peak": 0.297,
+    "level": 0.8,
+    "solo": 0,
+    "frames": 157,
+    "path": "2d",
+    "lit": 0.0341
    },
    "4": {
     "mode": 4,
     "period": 402,
-    "delay": 100.4,
+    "delay": 100.5,
     "peak": 0.297,
     "level": 0.8,
     "solo": 0,
-    "frames": 191,
+    "frames": 194,
     "path": "2d",
-    "lit": 0.0435
+    "lit": 0.0617
    }
   },
   "trigger": {

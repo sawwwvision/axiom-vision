@@ -1,0 +1,10 @@
+/* m18：面白エフェクト・フロー */
+.avFunRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 4px}.avFunName{display:flex;align-items:center;gap:8px;font-size:13px}.avFunName b{font-weight:400;font-size:17px;width:22px;text-align:center;opacity:.9}
+.avFunSeg{display:inline-flex;border:1px solid #39443d;border-radius:999px;overflow:hidden}.avFunSeg button{border:0;border-radius:0;padding:6px 10px;font-size:11px;min-height:0;background:transparent}.avFunSeg button.on{background:#b4d3ba;color:#101212}
+#avFun .avMacro label{grid-template-columns:86px 1fr 74px}
+.avFlowSec{border-top:1px solid #26302b;padding:6px 0}.avFlowSec summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:4px 0}.avFlowSec summary::-webkit-details-marker{display:none}
+.avFlowSec summary b{font-weight:600;font-size:12px}.avFlowSec summary small{opacity:.55;font-size:10.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avFlowCnt{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.avFlowAll{padding:3px 8px;font-size:10.5px;min-height:0;border-radius:999px}
+.avFlowGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0 4px}.avFlowGrid button{padding:6px 4px;font-size:11px;min-height:0;opacity:.45;text-decoration:line-through;text-decoration-color:rgba(224,226,223,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avFlowGrid button.on{opacity:1;text-decoration:none;border-color:#6f8f77;background:#1c2621;color:#e0e2df}.avFlowGrid button{color:#e0e2df;background:#141917}.avFlowGrid button.now{box-shadow:inset 0 0 0 1px #b4d3ba}.avFlowGrid button.avNope{animation:avNope .4s}
+@keyframes avNope{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}

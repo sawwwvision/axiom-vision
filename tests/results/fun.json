@@ -1,0 +1,53 @@
+{
+ "effects": {
+  "none": {
+   "moji": 0,
+   "cat": 0,
+   "path": "2d",
+   "luma": 0.094
+  },
+  "moji": {
+   "moji": 0.73,
+   "cat": 0,
+   "path": "gpu",
+   "luma": 0.226
+  },
+  "cat": {
+   "moji": 0,
+   "cat": 0.78,
+   "path": "gpu",
+   "luma": 0.209
+  }
+ },
+ "flow": {
+  "mojiShare": 0.12,
+  "catShare": 0.07,
+  "maxStepPerFrame": 0.08
+ },
+ "form": {
+  "picks": [
+   14,
+   24,
+   25
+  ],
+  "onlyKept": true
+ },
+ "light": [
+  "ring",
+  "band"
+ ],
+ "mod": {
+  "seen": [
+   "materialDepth",
+   "intensity",
+   "detail"
+  ],
+  "ok": true
+ },
+ "ui": {
+  "toggled": true,
+  "back": true
+ },
+ "errors": [],
+ "pass": true
+}

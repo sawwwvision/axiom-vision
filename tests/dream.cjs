@@ -26,6 +26,8 @@ const URL = process.argv[2] || 'http://127.0.0.1:8799/index.html';
   R.dream = await p.evaluate(() => { const T0 = clock, xs = [], ks = [], es = []; for (let i = 0; i < 240; i++) { clock = T0 + i * .5; const d = axiomDream.frame(); xs.push(d.pool[0]); ks.push(d.pool[2]); es.push(d.emerge) } clock = T0;
     const rng = a => [Math.min(...a), Math.max(...a)].map(v => +v.toFixed(3)); return { poolX: rng(xs), focus: rng(ks), emerge: rng(es), emergeLowShare: +(es.filter(e => e < .5).length / es.length).toFixed(2) } });
   // 移り変わりの連続性：Director の進み具合 m の 1 フレームあたりの跳び（ハードカット・飛ばしが無いこと）
+  // 面白エフェクト（m18）は別の試験で。ここでは描画の重さを揃えるため切る
+  await p.evaluate(() => { if (window.axiomFun) { axiomFun.set('moji', 'mode', 'off'); axiomFun.set('cat', 'mode', 'off') } });
   R.morph = await p.evaluate(async () => { const ms = []; for (let i = 0; i < 160; i++) { await new Promise(r => requestAnimationFrame(r)); ms.push(+$('mix').value / 100) } let jump = 0; for (let i = 1; i < ms.length; i++) { const d = Math.abs(ms[i] - ms[i - 1]); if (d < .9) jump = Math.max(jump, d) } return { maxStep: +jump.toFixed(3), samples: ms.length, cutCode: String(axiomLumen.step).includes('advance()') } });
   await p.evaluate(() => { const f = $('format'); f.value = 'wide'; f.dispatchEvent(new Event('change')); if (axiom.getState().auto) $('auto').click() });
   R.engines = {};
