@@ -1,0 +1,29 @@
+{
+ "noFun": true,
+ "form": {
+  "picks": [
+   14,
+   24,
+   25
+  ],
+  "onlyKept": true
+ },
+ "light": [
+  "ring",
+  "band"
+ ],
+ "mod": {
+  "seen": [
+   "detail",
+   "materialDepth",
+   "intensity"
+  ],
+  "ok": true
+ },
+ "ui": {
+  "toggled": true,
+  "back": true
+ },
+ "errors": [],
+ "pass": true
+}
