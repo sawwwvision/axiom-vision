@@ -3,20 +3,20 @@
   "none": {
    "moji": 0,
    "cat": 0,
-   "path": "gpu",
-   "luma": 0.13
+   "path": "2d",
+   "luma": 0.118
   },
   "moji": {
-   "moji": 0.73,
+   "moji": 0.74,
    "cat": 0,
    "path": "gpu",
-   "luma": 0.249
+   "luma": 0.211
   },
   "cat": {
    "moji": 0,
-   "cat": 0.77,
+   "cat": 0.79,
    "path": "gpu",
-   "luma": 0.165
+   "luma": 0.195
   }
  },
  "flow": {
