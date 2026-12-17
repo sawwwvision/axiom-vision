@@ -15,10 +15,10 @@
    "guard": false,
    "soften": true,
    "frames": 242,
-   "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.097,
+   "flashesPerSecMax": 1.5,
+   "swingAfter1_5s": 0.167,
    "guardStats": {
-    "transitions": 80,
+    "transitions": 79,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 0,
@@ -33,26 +33,26 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.037,
+   "swingAfter1_5s": 0.03,
    "guardStats": {
-    "transitions": 160,
+    "transitions": 159,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 1,
     "on": true,
     "engaged": true,
-    "recentTransitions": 20
+    "recentTransitions": 21
    }
   },
   {
    "hz": 10,
    "guard": true,
    "soften": false,
-   "frames": 240,
+   "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.089,
+   "swingAfter1_5s": 0.049,
    "guardStats": {
-    "transitions": 240,
+    "transitions": 239,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 2,
@@ -67,41 +67,41 @@
    "soften": true,
    "frames": 241,
    "flashesPerSecMax": 4.5,
-   "swingAfter1_5s": 0.222,
+   "swingAfter1_5s": 0.186,
    "guardStats": {
-    "transitions": 272,
+    "transitions": 271,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 2,
     "on": false,
     "engaged": false,
-    "recentTransitions": 8
+    "recentTransitions": 9
    }
   },
   {
    "hz": 4,
    "guard": true,
    "soften": true,
-   "frames": 238,
+   "frames": 241,
    "flashesPerSecMax": 0,
-   "swingAfter1_5s": 0.084,
+   "swingAfter1_5s": 0.058,
    "guardStats": {
-    "transitions": 304,
+    "transitions": 303,
     "engagedMs": 0,
     "maxPerSec": 10.5,
     "engages": 3,
     "on": true,
     "engaged": true,
-    "recentTransitions": 8
+    "recentTransitions": 9
    }
   },
   {
    "hz": 3,
    "guard": true,
    "soften": true,
-   "frames": 239,
+   "frames": 241,
    "flashesPerSecMax": 0.5,
-   "swingAfter1_5s": 0.105,
+   "swingAfter1_5s": 0.09,
    "guardStats": {
     "transitions": 327,
     "engagedMs": 0,
