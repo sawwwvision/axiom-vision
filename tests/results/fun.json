@@ -4,24 +4,24 @@
    "moji": 0,
    "cat": 0,
    "path": "2d",
-   "luma": 0.118
+   "luma": 0.094
   },
   "moji": {
-   "moji": 0.74,
+   "moji": 0.73,
    "cat": 0,
    "path": "gpu",
-   "luma": 0.211
+   "luma": 0.226
   },
   "cat": {
    "moji": 0,
-   "cat": 0.79,
+   "cat": 0.78,
    "path": "gpu",
-   "luma": 0.195
+   "luma": 0.209
   }
  },
  "flow": {
-  "mojiShare": 0.11,
-  "catShare": 0.09,
+  "mojiShare": 0.12,
+  "catShare": 0.07,
   "maxStepPerFrame": 0.08
  },
  "form": {
@@ -33,14 +33,14 @@
   "onlyKept": true
  },
  "light": [
-  "band",
-  "ring"
+  "ring",
+  "band"
  ],
  "mod": {
   "seen": [
    "materialDepth",
-   "detail",
-   "intensity"
+   "intensity",
+   "detail"
   ],
   "ok": true
  },

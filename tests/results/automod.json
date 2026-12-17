@@ -3,171 +3,155 @@
  "seconds": 14,
  "errs": [],
  "nature": {
-  "softEnd": 0.975,
-  "softMeanLastHalf": 0.991,
+  "softEnd": 0.866,
+  "softMeanLastHalf": 0.957,
   "isSoft": true,
-  "onsetRate": 0.87,
+  "onsetRate": 1.1,
   "jag": 6.71,
-  "punchScale": 0.171,
+  "punchScale": 0.264,
   "fxMax": {
-   "shake": 0.0012,
+   "shake": 0,
    "flash": 0,
    "glitch": 0,
-   "rgb": 0.0021,
-   "shockA": 0.345
+   "rgb": 0.0023,
+   "shockA": 0.3207
   },
   "moved": [
    [
-    "materialDepth",
-    0.06
-   ],
-   [
     "optics",
-    0.117
-   ],
-   [
-    "sonicForce",
-    0.238
+    0.161
    ],
    [
     "zoom",
-    0.051
+    0.108
    ],
    [
     "sat",
-    0.06
+    0.12
    ],
    [
     "hue",
-    0.127
+    0.152
    ],
    [
     "ev",
-    0.201
-   ],
-   [
-    "warp",
-    0.069
+    0.351
    ],
    [
     "trails",
-    0.238
+    0.089
    ],
    [
     "lineSize",
-    0.077
+    0.241
    ],
    [
     "linePersist",
-    0.269
+    0.276
    ],
    [
     "reverb",
-    0.342
+    0.381
+   ],
+   [
+    "delay",
+    0.261
    ],
    [
     "clarity",
-    0.071
+    0.189
+   ],
+   [
+    "light",
+    0.139
    ],
    [
     "intensity",
-    0.127
-   ],
-   [
-    "novel",
-    0.127
+    0.148
    ]
   ],
   "routeChanges": 3,
   "routes": [
-   "energy>hue",
-   "swell>zoom",
-   "low>clarity",
-   "energy>intensity",
-   "mid>novel",
-   "high>sonicForce",
-   "high>ev"
+   "mid>sat",
+   "swell>ev",
+   "mid>clarity",
+   "bright>zoom",
+   "high>hue",
+   "bright>intensity",
+   "bar>delay"
   ],
   "look": "MOSS",
   "lookSoft": true
  },
  "beat": {
-  "softEnd": 0.006,
-  "softMeanLastHalf": 0.031,
+  "softEnd": 0.005,
+  "softMeanLastHalf": 0.026,
   "isSoft": false,
-  "onsetRate": 2.79,
-  "jag": 5.11,
-  "punchScale": 0.995,
+  "onsetRate": 2.8,
+  "jag": 5.18,
+  "punchScale": 0.996,
   "fxMax": {
-   "shake": 0.0426,
-   "flash": 0.2785,
-   "glitch": 0.9947,
-   "rgb": 0.0094,
-   "shockA": 0.9947
+   "shake": 0,
+   "flash": 0.2788,
+   "glitch": 0.9957,
+   "rgb": 0.0095,
+   "shockA": 0.9957
   },
   "moved": [
    [
-    "optics",
-    0.207
-   ],
-   [
-    "sonicForce",
-    0.114
-   ],
-   [
     "intensity",
-    0.135
-   ],
-   [
-    "novel",
-    0.091
+    0.162
    ],
    [
     "zoom",
-    0.076
+    0.058
    ],
    [
-    "twist",
-    0.212
+    "sat",
+    0.206
    ],
    [
     "hue",
-    0.135
+    0.072
    ],
    [
     "ev",
-    0.264
+    0.372
    ],
    [
-    "trails",
-    0.23
-   ],
-   [
-    "linePersist",
-    0.394
-   ],
-   [
-    "reverb",
-    0.031
+    "lineWidth",
+    0.171
    ],
    [
     "delay",
-    0.429
+    0.347
    ],
    [
     "clarity",
-    0.232
+    0.324
+   ],
+   [
+    "light",
+    0.668
+   ],
+   [
+    "sonicForce",
+    0.344
+   ],
+   [
+    "pace",
+    0.124
    ]
   ],
   "routeChanges": 4,
   "routes": [
-   "mid>novel",
-   "low>twist",
-   "energy>optics",
-   "bar>linePersist",
-   "high>trails",
-   "energy>sonicForce",
-   "bright>delay"
+   "hat>lineWidth",
+   "bar>sonicForce",
+   "low>zoom",
+   "snare>pace",
+   "bright>light",
+   "bar>ev",
+   "energy>hue"
   ],
   "look": "AURORA",
   "lookSoft": false

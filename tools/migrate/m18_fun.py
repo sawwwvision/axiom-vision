@@ -6,6 +6,8 @@
 - 猫：光の猫のシルエット。中は明るく外は暗く、縁が光る。目はキックで光りまばたきする。しっぽは低音、耳はハット。
 - 各エフェクトは 切／常に／流れで。流れで＝8 小節ごとに時々 2〜4 小節だけ現れて、ヌルッと消える。
 - FLOW カード：テンプレート（DIRECTOR）・面白エフェクト・中央の光の形・配色（LOOK AUTO）・音で動かすつまみ（AUTO MOD）を、それぞれ流れに入れる／外す。
+
+2026-12-17：main の index.html は直接編集されるようになったため、この移行は今の index.html に直接当てる（build.sh の再生成は使わない）。
 """
 from pathlib import Path
 
@@ -35,5 +37,12 @@ rep("*(intel.section==='解放'&&density[j]<.5?1.6:1)});",
     "*(intel.section==='解放'&&density[j]<.5?1.6:1)*(window.axiomFlow&&!axiomFlow.ok('form',j)?0:1)});", 'choose weight')
 rep("return (a+1)%names.length}",
     "for(let k=1;k<names.length;k++){const j=(a+k)%names.length;if(!window.axiomFlow||axiomFlow.ok('form',j))return j}return a}", 'choose fallback')
+# 自動で選ぶ所に「流れから外したものは選ばない」を足す
+rep("const autoPick=()=>{const pool=autoSoft?SOFT:HARD;return pool[autoLook%pool.length]};",
+    "const autoPick=()=>{let pool=autoSoft?SOFT:HARD;const f=pool.filter(L=>!window.axiomFlow||axiomFlow.ok('look',L.id));if(f.length)pool=f;return pool[autoLook%pool.length]};", 'look flow')
+rep("tg=TARGETS.slice();", "tg=TARGETS.filter(t=>!window.axiomFlow||axiomFlow.ok('mod',t.id));", 'mod flow')
+rep("function pickAuto(){const opts=SHAPES.map(s=>s.id).filter(x=>x!==autoShape);autoShape=",
+    "function pickAuto(){const opts=SHAPES.map(s=>s.id).filter(x=>x!==autoShape&&(!window.axiomFlow||axiomFlow.ok('light',x)));if(!opts.length)return;autoShape=", 'light flow')
+rep("return {snapshot,prepare,SHAPES,params:P,", "return {snapshot,prepare,SHAPES,next:pickAuto,current:()=>autoShape,params:P,", 'dream export')
 P.write_text(s, encoding='utf-8')
 print('m18: FUN・FLOW applied')

@@ -125,7 +125,7 @@ engines（GPU、23 エンジン）：平均輝度 約 0.05 → **0.136**、標�
 - 文字化け「常に」で強さ 0.73、猫「常に」で 0.77、「切」で 0（GPU）。
 - 「流れで」：300 秒のうち文字化けが出ていた割合 0.11、猫 0.09。1 フレームあたりの変化は最大 0.08（ヌルッと出入り）。
 - フローから外したもの：テンプレートを 3 つに絞ると DIRECTOR はその 3 つだけを選ぶ。光の形・音で動かすつまみも外したものは選ばれない。UI のボタンで入れる／外すが切り替わる。
-回帰：dream、lines（オフライン書き出しの決定性を含む）、automod、flash_guard、record_smoke は PASS。engines GPU・CPU エラー 0。
+回帰（2026-12-17、main の奥行き・うねり・REWIND などと合わせた版）：lines（オフライン書き出しの決定性を含む）、automod、flash_guard、record_smoke、shape_controls、undulation、rewind、record_plan、scene_names、live_scenes など main の試験は通過。dream は形の重みの測定が main でも同じく落ちる（この変更とは無関係）。link_mix は SAE の開発サーバーが要るため未実施。
 
 ## 未実施（実機・長時間）
 - ❌ 物理 GPU（Mac Chrome / Safari）、iPhone、Android、Firefox
